@@ -1,0 +1,13 @@
+{
+  "ingredient": [
+    {
+      "item": "vaporeora:metal/fishing_net_head/copper"
+    },
+    {
+      "item": "vaporeora:metal/fishing_net/copper"
+    }
+  ],
+  "heat_capacity": 2.857143,
+  "forging_temperature": 648,
+  "welding_temperature": 864
+}

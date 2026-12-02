@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "tfc:basket"
+    },
+    "J": {
+      "item": "tfc:jute_fiber"
+    },
+    "L": {
+      "item": "tfc:burlap_cloth"
+    },
+    "K": {
+      "item": "minecraft:leather"
+    }
+  },
+  "pattern": [
+    "JLJ",
+    "JBJ",
+    "LKL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "vaporeora:woven_backpack"
+  }
+}

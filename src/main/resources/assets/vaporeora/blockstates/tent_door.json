@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "open=false": { "model": "vaporeora:block/tent_door_closed" },
+    "open=true": { "model": "vaporeora:block/tent_door_open" }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Copper Alloy Cold Forging",
+  "category": "vaporeora:metalworking",
+  "icon": "tfc:metal/pickaxe/copper",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "tfc:metal/pickaxe/copper",
+      "title": "Purpose: More Durability",
+      "text": "Cold forge copper, bronze, bismuth bronze, and black bronze tools. The tool must be below 80°C and have less than 75% durability remaining."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Cold Forge on an Anvil",
+      "text": "Hold the tool in your main hand and a TFC hammer in your offhand. Right-click any TFC anvil. Each successful step costs one hammer durability. With a hammer in your offhand, check the tooltip for the durability threshold."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Up to Four Steps",
+      "text": "Each step adds 5% of base durability to the maximum, up to 20% after four steps. It also restores 10% of maximum durability. The tooltip shows cold forging progress."
+    }
+  ]
+}

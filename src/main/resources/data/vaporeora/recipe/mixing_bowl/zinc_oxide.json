@@ -1,0 +1,28 @@
+{
+  "type": "firmalife:mixing_bowl",
+  "fluid_ingredients": {
+    "amount": 100,
+    "fluid": "minecraft:water"
+  },
+  "item_ingredients": [
+    {
+      "tag": "vaporeora:kiln_feed/zinc_oxide"
+    },
+    {
+      "tag": "vaporeora:kiln_feed/zinc_oxide"
+    },
+    {
+      "tag": "vaporeora:kiln_feed/zinc_oxide"
+    },
+    {
+      "tag": "vaporeora:kiln_feed/zinc_oxide"
+    },
+    {
+      "tag": "vaporeora:kiln_binder"
+    }
+  ],
+  "result_item": {
+    "count": 1,
+    "id": "vaporeora:micelle/zinc"
+  }
+}

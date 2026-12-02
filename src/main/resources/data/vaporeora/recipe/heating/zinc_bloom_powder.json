@@ -1,0 +1,11 @@
+{
+  "type": "tfc:heating",
+  "ingredient": {
+    "item": "vaporeora:powder/zinc_bloom"
+  },
+  "result_fluid": {
+    "amount": 8,
+    "id": "tfc:metal/zinc"
+  },
+  "temperature": 420.0
+}

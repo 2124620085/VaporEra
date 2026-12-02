@@ -1,0 +1,6 @@
+{
+  "ingredient": { "item": "vaporeora:wootz_ingot" },
+  "heat_capacity": 0.85,
+  "forging_temperature": 1100.0,
+  "welding_temperature": 1350.0
+}

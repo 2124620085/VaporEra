@@ -1,0 +1,7 @@
+{
+  "order": 45,
+  "icon": "vaporeora:slot/empty_mask_slot",
+  "validators": [
+    "curios:tag"
+  ]
+}

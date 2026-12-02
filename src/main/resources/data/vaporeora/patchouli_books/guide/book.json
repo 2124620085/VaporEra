@@ -1,0 +1,9 @@
+{
+  "name": "vaporeora.guide.book_name",
+  "landing_text": "vaporeora.guide.landing_text",
+  "subtitle": "1.0",
+  "creative_tab": "vaporeora:main",
+  "show_progress": false,
+  "use_resource_pack": true,
+  "macros": {}
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " L ",
+    "LCL",
+    " L "
+  ],
+  "key": {
+    "L": {
+      "tag": "tfc:lumber"
+    },
+    "C": {
+      "item": "tfc:metal/ingot/copper"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "vaporeora:rat_bait_station"
+  }
+}

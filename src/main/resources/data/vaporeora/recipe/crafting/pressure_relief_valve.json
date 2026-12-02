@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "R": {
+      "item": "tfc:metal/rod/brass"
+    },
+    "M": {
+      "item": "tfc:brass_mechanisms"
+    },
+    "S": {
+      "item": "tfc:metal/sheet/wrought_iron"
+    }
+  },
+  "pattern": [
+    " R ",
+    "RMR",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "vaporeora:pressure_relief_valve"
+  }
+}

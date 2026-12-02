@@ -1,0 +1,78 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "palette": "vaporeora:block/large_crucible_palette",
+    "particle": "vaporeora:block/large_crucible_palette"
+  },
+  "elements": [
+    {
+      "from": [
+        -5.88,
+        14.9,
+        0.1667
+      ],
+      "to": [
+        5.88,
+        15.6367,
+        5.8333
+      ],
+      "faces": {
+        "north": {
+          "texture": "#palette",
+          "uv": [
+            1.25,
+            0.25,
+            1.75,
+            0.75
+          ]
+        },
+        "east": {
+          "texture": "#palette",
+          "uv": [
+            1.25,
+            0.25,
+            1.75,
+            0.75
+          ]
+        },
+        "south": {
+          "texture": "#palette",
+          "uv": [
+            1.25,
+            0.25,
+            1.75,
+            0.75
+          ]
+        },
+        "west": {
+          "texture": "#palette",
+          "uv": [
+            1.25,
+            0.25,
+            1.75,
+            0.75
+          ]
+        },
+        "up": {
+          "texture": "#palette",
+          "uv": [
+            1.25,
+            0.25,
+            1.75,
+            0.75
+          ]
+        },
+        "down": {
+          "texture": "#palette",
+          "uv": [
+            1.25,
+            0.25,
+            1.75,
+            0.75
+          ]
+        }
+      }
+    }
+  ]
+}

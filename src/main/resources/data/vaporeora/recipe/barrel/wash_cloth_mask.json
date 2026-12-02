@@ -1,0 +1,16 @@
+{
+  "type": "tfc:barrel_sealed",
+  "duration": 600,
+  "input_fluid": {
+    "amount": 100,
+    "fluid": "minecraft:water"
+  },
+  "input_item": {
+    "count": 1,
+    "item": "vaporeora:dirty_cloth_mask"
+  },
+  "output_item": {
+    "count": 1,
+    "id": "vaporeora:cloth_mask"
+  }
+}

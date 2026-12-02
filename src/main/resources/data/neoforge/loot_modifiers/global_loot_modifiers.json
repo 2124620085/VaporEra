@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "entries": [
+    "vaporeora:animal_byproducts/cow",
+    "vaporeora:animal_byproducts/yak",
+    "vaporeora:animal_byproducts/musk_ox",
+    "vaporeora:animal_byproducts/pig",
+    "vaporeora:animal_byproducts/sheep",
+    "vaporeora:animal_byproducts/goat",
+    "vaporeora:animal_byproducts/alpaca",
+    "vaporeora:animal_byproducts/horse",
+    "vaporeora:animal_byproducts/donkey",
+    "vaporeora:animal_byproducts/mule",
+    "vaporeora:animal_byproducts/dromedary_camel",
+    "vaporeora:animal_byproducts/bactrian_camel",
+    "vaporeora:animal_byproducts/chicken",
+    "vaporeora:animal_byproducts/duck",
+    "vaporeora:animal_byproducts/quail",
+    "vaporeora:animal_byproducts/grouse",
+    "vaporeora:animal_byproducts/pheasant",
+    "vaporeora:animal_byproducts/turkey",
+    "vaporeora:animal_byproducts/peafowl",
+    "vaporeora:animal_byproducts/bison",
+    "vaporeora:animal_byproducts/moose",
+    "vaporeora:animal_byproducts/wildebeest",
+    "vaporeora:animal_byproducts/bongo",
+    "vaporeora:animal_byproducts/gazelle",
+    "vaporeora:animal_byproducts/deer",
+    "vaporeora:animal_byproducts/caribou",
+    "vaporeora:animal_byproducts/boar",
+    "vaporeora:animal_byproducts/rabbit"
+  ]
+}

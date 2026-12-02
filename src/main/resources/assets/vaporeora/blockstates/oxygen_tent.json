@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "vaporeora:block/oxygen_tent" },
+    "facing=east": { "model": "vaporeora:block/oxygen_tent" },
+    "facing=south": { "model": "vaporeora:block/oxygen_tent" },
+    "facing=west": { "model": "vaporeora:block/oxygen_tent" }
+  }
+}

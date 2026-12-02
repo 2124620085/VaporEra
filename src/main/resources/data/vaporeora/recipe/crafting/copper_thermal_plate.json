@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "item": "tfc:metal/sheet/copper"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "vaporeora:copper_thermal_plate"
+  }
+}

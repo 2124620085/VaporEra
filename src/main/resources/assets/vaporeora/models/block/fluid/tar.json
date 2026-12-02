@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "particle": "vaporeora:block/tar_still",
+    "flow": "vaporeora:block/tar_flow"
+  }
+}

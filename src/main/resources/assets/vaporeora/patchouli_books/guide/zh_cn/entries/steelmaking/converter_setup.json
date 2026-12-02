@@ -1,0 +1,34 @@
+{
+  "name": "转炉：搭建与预热",
+  "category": "vaporeora:steelmaking",
+  "icon": "vaporeora:bessemer_converter",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "vaporeora:bessemer_converter",
+      "title": "先看工艺，再开炉",
+      "text": "转炉把生铁水或铸铁水吹炼成熟铁水或钢水，也接受成品钢水直接入炉。$(br2)在 JEI 中把鼠标移到转炉控制器上，按 U，打开“贝塞麦转炉搭建”或“贝塞麦转炉工艺”标签。下文温度和批量均为默认值。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "1. 搭建与装衬",
+      "text": "按 JEI 蓝图搭建 3×3×3 转炉：21 块转炉钢架和 1 个控制器。打开控制器装入炉衬。$(br2)低磷料可用酸性炉衬；需要脱磷时用碱性炉衬。炉衬耐用次数在出锅时扣除。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "2. 摆放坩埚",
+      "text": "面朝控制器，左进右出。两侧端口相对控制器各向外两格，再向炉身方向后移一格。坩埚可放在端口位置或其上一格。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "3. 预热与供风",
+      "text": "用相邻热风炉把转炉预热至 1300°C，转炉才会从输入坩埚吸料。每炉默认 1000–4000 mB。$(br2)保持热风炉供风，或操作朝向控制器的 TFC 风箱补风。缺风或温度不足会暂停吹炼。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "开吹前检查",
+      "text": "确认结构成型、炉衬已装、金属液已入炉、风量与温度达标，并清空输出罐。低于 1100°C 时，本炉金属液可能凝固。$(br2)下一篇：$(l:steelmaking/converter_blow)读碳尺与出锅$()。"
+    }
+  ]
+}

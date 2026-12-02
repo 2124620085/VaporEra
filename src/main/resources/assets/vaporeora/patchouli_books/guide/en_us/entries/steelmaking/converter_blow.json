@@ -1,0 +1,34 @@
+{
+  "name": "Carbon Scale and Tapping",
+  "category": "vaporeora:steelmaking",
+  "icon": "tfc:metal/ingot/steel",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "tfc:metal/ingot/steel",
+      "title": "Watch the Carbon Reading",
+      "text": "Blowing lowers the carbon in the melt. The scale below the phase diagram zooms in on low carbon so you can watch the target bands.$(br2)The bands show where yield is better. Separate carbon cutoffs determine which metal you tap."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "1. Load and Blow",
+      "text": "Once pig iron, cast iron, or steel is drawn from the input crucible, press Blow. Keep air flowing and watch the scale. If the pointer is off the scale at high carbon, use the numeric reading."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "2. Stop in the Target Band",
+      "text": "Default high-yield targets:$(li)Wrought iron: 0.02–0.08%$(li)Steel: 0.35–0.75%$(br2)Press Stop in the desired band and check the result preview. The right metal can still tap outside its band, but yield falls. Overblowing and impurities also reduce yield."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Tap Cutoffs",
+      "text": "Default product cutoffs at tapping:$(li)0.10% or less → wrought iron$(li)Above 0.10%, up to 2.00% → steel$(li)Above 2.00% → cast iron"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "3. Tap and Cast",
+      "text": "Check output tank space and place a crucible on the right, then press Tap. The melt passes through the output tank into the crucible. Cast it to make ingots.$(br2)Making alloy steel? Stop in the steel band but do not tap yet, or pour in finished steel directly. See $(l:steelmaking/converter_alloy)alloying and troubleshooting$()."
+    }
+  ]
+}

@@ -1,0 +1,2509 @@
+{
+  "name": "converting_furnace",
+  "format": "free",
+  "texture_size": [
+    128,
+    128
+  ],
+  "default_color": "#4a4f55",
+  "bones": [
+    {
+      "name": "Root",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "children": [
+        {
+          "name": "Base",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "plinth",
+              "origin": [
+                -8,
+                0,
+                -8
+              ],
+              "size": [
+                16,
+                2,
+                16
+              ],
+              "color": "#4a4a4a"
+            },
+            {
+              "name": "plinth_trim",
+              "origin": [
+                -8,
+                2,
+                -8
+              ],
+              "size": [
+                16,
+                1,
+                16
+              ],
+              "color": "#666666"
+            },
+            {
+              "name": "base_plate",
+              "origin": [
+                -7,
+                3,
+                -7
+              ],
+              "size": [
+                14,
+                1,
+                14
+              ],
+              "color": "#33373c"
+            },
+            {
+              "name": "foot_fl",
+              "origin": [
+                -8,
+                3,
+                -8
+              ],
+              "size": [
+                3,
+                2,
+                3
+              ],
+              "color": "#33373c"
+            },
+            {
+              "name": "foot_cap_fl",
+              "origin": [
+                -7.5,
+                5,
+                -7.5
+              ],
+              "size": [
+                2,
+                1,
+                2
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "foot_bolt_fl",
+              "origin": [
+                -7,
+                5.9,
+                -7
+              ],
+              "size": [
+                0.6,
+                0.2,
+                0.6
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "foot_fr",
+              "origin": [
+                5,
+                3,
+                -8
+              ],
+              "size": [
+                3,
+                2,
+                3
+              ],
+              "color": "#33373c"
+            },
+            {
+              "name": "foot_cap_fr",
+              "origin": [
+                5.5,
+                5,
+                -7.5
+              ],
+              "size": [
+                2,
+                1,
+                2
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "foot_bolt_fr",
+              "origin": [
+                6,
+                5.9,
+                -7
+              ],
+              "size": [
+                0.6,
+                0.2,
+                0.6
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "foot_bl",
+              "origin": [
+                -8,
+                3,
+                5
+              ],
+              "size": [
+                3,
+                2,
+                3
+              ],
+              "color": "#33373c"
+            },
+            {
+              "name": "foot_cap_bl",
+              "origin": [
+                -7.5,
+                5,
+                5.5
+              ],
+              "size": [
+                2,
+                1,
+                2
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "foot_bolt_bl",
+              "origin": [
+                -7,
+                5.9,
+                6
+              ],
+              "size": [
+                0.6,
+                0.2,
+                0.6
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "foot_br",
+              "origin": [
+                5,
+                3,
+                5
+              ],
+              "size": [
+                3,
+                2,
+                3
+              ],
+              "color": "#33373c"
+            },
+            {
+              "name": "foot_cap_br",
+              "origin": [
+                5.5,
+                5,
+                5.5
+              ],
+              "size": [
+                2,
+                1,
+                2
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "foot_bolt_br",
+              "origin": [
+                6,
+                5.9,
+                6
+              ],
+              "size": [
+                0.6,
+                0.2,
+                0.6
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "base_brace_front",
+              "origin": [
+                -5,
+                3,
+                -8
+              ],
+              "size": [
+                10,
+                1,
+                1
+              ],
+              "color": "#4a4f55"
+            },
+            {
+              "name": "base_brace_back",
+              "origin": [
+                -5,
+                3,
+                7
+              ],
+              "size": [
+                10,
+                1,
+                1
+              ],
+              "color": "#4a4f55"
+            },
+            {
+              "name": "base_brace_left",
+              "origin": [
+                -8,
+                3,
+                -5
+              ],
+              "size": [
+                1,
+                1,
+                10
+              ],
+              "color": "#4a4f55"
+            },
+            {
+              "name": "base_brace_right",
+              "origin": [
+                7,
+                3,
+                -5
+              ],
+              "size": [
+                1,
+                1,
+                10
+              ],
+              "color": "#4a4f55"
+            },
+            {
+              "name": "ash_door",
+              "origin": [
+                -2,
+                0.2,
+                -8.1
+              ],
+              "size": [
+                4,
+                1.6,
+                0.4
+              ],
+              "color": "#33373c"
+            },
+            {
+              "name": "ash_handle",
+              "origin": [
+                -0.5,
+                0.8,
+                -8.4
+              ],
+              "size": [
+                1,
+                0.5,
+                0.3
+              ],
+              "color": "#c9a227"
+            },
+            {
+              "name": "ash_hinge_l",
+              "origin": [
+                -2,
+                1.4,
+                -8.35
+              ],
+              "size": [
+                0.4,
+                0.4,
+                0.3
+              ],
+              "color": "#c9a227"
+            },
+            {
+              "name": "ash_hinge_r",
+              "origin": [
+                1.6,
+                1.4,
+                -8.35
+              ],
+              "size": [
+                0.4,
+                0.4,
+                0.3
+              ],
+              "color": "#c9a227"
+            },
+            {
+              "name": "nameplate",
+              "origin": [
+                -4,
+                4,
+                -7.3
+              ],
+              "size": [
+                8,
+                2,
+                0.5
+              ],
+              "color": "#c9a227"
+            },
+            {
+              "name": "nameplate_rivet_-3.6_4.3",
+              "origin": [
+                -3.6,
+                4.3,
+                -7.45
+              ],
+              "size": [
+                0.4,
+                0.4,
+                0.2
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "nameplate_rivet_3.2_4.3",
+              "origin": [
+                3.2,
+                4.3,
+                -7.45
+              ],
+              "size": [
+                0.4,
+                0.4,
+                0.2
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "nameplate_rivet_-3.6_5.3",
+              "origin": [
+                -3.6,
+                5.3,
+                -7.45
+              ],
+              "size": [
+                0.4,
+                0.4,
+                0.2
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "nameplate_rivet_3.2_5.3",
+              "origin": [
+                3.2,
+                5.3,
+                -7.45
+              ],
+              "size": [
+                0.4,
+                0.4,
+                0.2
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "nameplate_text_0",
+              "origin": [
+                -2.6,
+                4.7,
+                -7.45
+              ],
+              "size": [
+                1.5,
+                0.3,
+                0.1
+              ],
+              "color": "#1a1a1a"
+            },
+            {
+              "name": "nameplate_text_1",
+              "origin": [
+                -0.6,
+                4.7,
+                -7.45
+              ],
+              "size": [
+                1.5,
+                0.3,
+                0.1
+              ],
+              "color": "#1a1a1a"
+            },
+            {
+              "name": "nameplate_text_2",
+              "origin": [
+                1.4,
+                4.7,
+                -7.45
+              ],
+              "size": [
+                1.5,
+                0.3,
+                0.1
+              ],
+              "color": "#1a1a1a"
+            }
+          ]
+        },
+        {
+          "name": "Supports",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "saddle_left",
+              "origin": [
+                -6,
+                6,
+                -5
+              ],
+              "size": [
+                2,
+                4,
+                10
+              ],
+              "color": "#6e2f24"
+            },
+            {
+              "name": "saddle_left_plinth",
+              "origin": [
+                -6.5,
+                5.5,
+                -5.5
+              ],
+              "size": [
+                3,
+                0.5,
+                11
+              ],
+              "color": "#33373c"
+            },
+            {
+              "name": "saddle_left_cap",
+              "origin": [
+                -6.5,
+                9,
+                -5.5
+              ],
+              "size": [
+                3,
+                1,
+                11
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "saddle_left_band",
+              "origin": [
+                -6.6,
+                7,
+                -5.6
+              ],
+              "size": [
+                3.2,
+                0.5,
+                11.2
+              ],
+              "color": "#2a2d31"
+            },
+            {
+              "name": "saddle_left_bolt_f",
+              "origin": [
+                -6.2,
+                9.2,
+                -5.7
+              ],
+              "size": [
+                0.5,
+                0.5,
+                0.4
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "saddle_left_bolt_b",
+              "origin": [
+                -6.2,
+                9.2,
+                5.3
+              ],
+              "size": [
+                0.5,
+                0.5,
+                0.4
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "saddle_right",
+              "origin": [
+                4,
+                6,
+                -5
+              ],
+              "size": [
+                2,
+                4,
+                10
+              ],
+              "color": "#6e2f24"
+            },
+            {
+              "name": "saddle_right_plinth",
+              "origin": [
+                3.5,
+                5.5,
+                -5.5
+              ],
+              "size": [
+                3,
+                0.5,
+                11
+              ],
+              "color": "#33373c"
+            },
+            {
+              "name": "saddle_right_cap",
+              "origin": [
+                3.5,
+                9,
+                -5.5
+              ],
+              "size": [
+                3,
+                1,
+                11
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "saddle_right_band",
+              "origin": [
+                3.4,
+                7,
+                -5.6
+              ],
+              "size": [
+                3.2,
+                0.5,
+                11.2
+              ],
+              "color": "#2a2d31"
+            },
+            {
+              "name": "saddle_right_bolt_f",
+              "origin": [
+                3.8,
+                9.2,
+                -5.7
+              ],
+              "size": [
+                0.5,
+                0.5,
+                0.4
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "saddle_right_bolt_b",
+              "origin": [
+                3.8,
+                9.2,
+                5.3
+              ],
+              "size": [
+                0.5,
+                0.5,
+                0.4
+              ],
+              "color": "#e0b93a"
+            }
+          ]
+        },
+        {
+          "name": "Barrel",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "barrel_main",
+              "origin": [
+                -8,
+                11,
+                -5
+              ],
+              "size": [
+                16,
+                10,
+                10
+              ],
+              "color": "#4a4f55"
+            },
+            {
+              "name": "barrel_top",
+              "origin": [
+                -7,
+                21,
+                -4
+              ],
+              "size": [
+                14,
+                1,
+                8
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "barrel_bottom",
+              "origin": [
+                -7,
+                10,
+                -4
+              ],
+              "size": [
+                14,
+                1,
+                8
+              ],
+              "color": "#33373c"
+            },
+            {
+              "name": "barrel_front",
+              "origin": [
+                -7,
+                12,
+                -6
+              ],
+              "size": [
+                14,
+                8,
+                1
+              ],
+              "color": "#4a4f55"
+            },
+            {
+              "name": "barrel_back",
+              "origin": [
+                -7,
+                12,
+                5
+              ],
+              "size": [
+                14,
+                8,
+                1
+              ],
+              "color": "#4a4f55"
+            },
+            {
+              "name": "barrel_seam_top",
+              "origin": [
+                -6,
+                19.4,
+                -6.1
+              ],
+              "size": [
+                12,
+                0.2,
+                0.2
+              ],
+              "color": "#2a2d31"
+            },
+            {
+              "name": "barrel_seam_bottom",
+              "origin": [
+                -6,
+                12.4,
+                -6.1
+              ],
+              "size": [
+                12,
+                0.2,
+                0.2
+              ],
+              "color": "#2a2d31"
+            },
+            {
+              "name": "end_cap_left",
+              "origin": [
+                -8.8,
+                12,
+                -4
+              ],
+              "size": [
+                0.6,
+                8,
+                8
+              ],
+              "color": "#33373c"
+            },
+            {
+              "name": "end_cap_left_top",
+              "origin": [
+                -8.7,
+                20,
+                -3
+              ],
+              "size": [
+                0.4,
+                1,
+                6
+              ],
+              "color": "#33373c"
+            },
+            {
+              "name": "end_cap_left_bottom",
+              "origin": [
+                -8.7,
+                11,
+                -3
+              ],
+              "size": [
+                0.4,
+                1,
+                6
+              ],
+              "color": "#33373c"
+            },
+            {
+              "name": "end_ring_left_top",
+              "origin": [
+                -9,
+                20,
+                -4
+              ],
+              "size": [
+                0.2,
+                1,
+                8
+              ],
+              "color": "#b87333"
+            },
+            {
+              "name": "end_ring_left_bottom",
+              "origin": [
+                -9,
+                11,
+                -4
+              ],
+              "size": [
+                0.2,
+                1,
+                8
+              ],
+              "color": "#b87333"
+            },
+            {
+              "name": "end_ring_left_front",
+              "origin": [
+                -9,
+                12,
+                -5
+              ],
+              "size": [
+                0.2,
+                8,
+                1
+              ],
+              "color": "#b87333"
+            },
+            {
+              "name": "end_ring_left_back",
+              "origin": [
+                -9,
+                12,
+                4
+              ],
+              "size": [
+                0.2,
+                8,
+                1
+              ],
+              "color": "#b87333"
+            },
+            {
+              "name": "end_cap_right",
+              "origin": [
+                8.2,
+                12,
+                -4
+              ],
+              "size": [
+                0.6,
+                8,
+                8
+              ],
+              "color": "#33373c"
+            },
+            {
+              "name": "end_cap_right_top",
+              "origin": [
+                8.3,
+                20,
+                -3
+              ],
+              "size": [
+                0.4,
+                1,
+                6
+              ],
+              "color": "#33373c"
+            },
+            {
+              "name": "end_cap_right_bottom",
+              "origin": [
+                8.3,
+                11,
+                -3
+              ],
+              "size": [
+                0.4,
+                1,
+                6
+              ],
+              "color": "#33373c"
+            },
+            {
+              "name": "end_ring_right_top",
+              "origin": [
+                8.8,
+                20,
+                -4
+              ],
+              "size": [
+                0.2,
+                1,
+                8
+              ],
+              "color": "#b87333"
+            },
+            {
+              "name": "end_ring_right_bottom",
+              "origin": [
+                8.8,
+                11,
+                -4
+              ],
+              "size": [
+                0.2,
+                1,
+                8
+              ],
+              "color": "#b87333"
+            },
+            {
+              "name": "end_ring_right_front",
+              "origin": [
+                8.8,
+                12,
+                -5
+              ],
+              "size": [
+                0.2,
+                8,
+                1
+              ],
+              "color": "#b87333"
+            },
+            {
+              "name": "end_ring_right_back",
+              "origin": [
+                8.8,
+                12,
+                4
+              ],
+              "size": [
+                0.2,
+                8,
+                1
+              ],
+              "color": "#b87333"
+            },
+            {
+              "name": "hoop_0",
+              "origin": [
+                -5,
+                10.5,
+                -6.1
+              ],
+              "size": [
+                0.5,
+                11,
+                11.6
+              ],
+              "color": "#2a2d31"
+            },
+            {
+              "name": "hoop_0_rivet_10",
+              "origin": [
+                -4.9,
+                10,
+                -6.4
+              ],
+              "size": [
+                0.3,
+                0.4,
+                0.3
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "hoop_0_rivet_15",
+              "origin": [
+                -4.9,
+                15,
+                -6.4
+              ],
+              "size": [
+                0.3,
+                0.4,
+                0.3
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "hoop_0_rivet_21",
+              "origin": [
+                -4.9,
+                21,
+                -6.4
+              ],
+              "size": [
+                0.3,
+                0.4,
+                0.3
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "hoop_1",
+              "origin": [
+                -0.25,
+                10.5,
+                -6.1
+              ],
+              "size": [
+                0.5,
+                11,
+                11.6
+              ],
+              "color": "#2a2d31"
+            },
+            {
+              "name": "hoop_1_rivet_10",
+              "origin": [
+                -0.15,
+                10,
+                -6.4
+              ],
+              "size": [
+                0.3,
+                0.4,
+                0.3
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "hoop_1_rivet_15",
+              "origin": [
+                -0.15,
+                15,
+                -6.4
+              ],
+              "size": [
+                0.3,
+                0.4,
+                0.3
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "hoop_1_rivet_21",
+              "origin": [
+                -0.15,
+                21,
+                -6.4
+              ],
+              "size": [
+                0.3,
+                0.4,
+                0.3
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "hoop_2",
+              "origin": [
+                4.5,
+                10.5,
+                -6.1
+              ],
+              "size": [
+                0.5,
+                11,
+                11.6
+              ],
+              "color": "#2a2d31"
+            },
+            {
+              "name": "hoop_2_rivet_10",
+              "origin": [
+                4.6,
+                10,
+                -6.4
+              ],
+              "size": [
+                0.3,
+                0.4,
+                0.3
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "hoop_2_rivet_15",
+              "origin": [
+                4.6,
+                15,
+                -6.4
+              ],
+              "size": [
+                0.3,
+                0.4,
+                0.3
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "hoop_2_rivet_21",
+              "origin": [
+                4.6,
+                21,
+                -6.4
+              ],
+              "size": [
+                0.3,
+                0.4,
+                0.3
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "window_frame_t",
+              "origin": [
+                -2,
+                18,
+                -6.2
+              ],
+              "size": [
+                4,
+                0.5,
+                0.3
+              ],
+              "color": "#b87333"
+            },
+            {
+              "name": "window_frame_b",
+              "origin": [
+                -2,
+                15,
+                -6.2
+              ],
+              "size": [
+                4,
+                0.5,
+                0.3
+              ],
+              "color": "#b87333"
+            },
+            {
+              "name": "window_frame_l",
+              "origin": [
+                -2,
+                15.5,
+                -6.2
+              ],
+              "size": [
+                0.5,
+                2.5,
+                0.3
+              ],
+              "color": "#b87333"
+            },
+            {
+              "name": "window_frame_r",
+              "origin": [
+                1.5,
+                15.5,
+                -6.2
+              ],
+              "size": [
+                0.5,
+                2.5,
+                0.3
+              ],
+              "color": "#b87333"
+            },
+            {
+              "name": "window_glass",
+              "origin": [
+                -1.5,
+                15.6,
+                -6.08
+              ],
+              "size": [
+                3,
+                2.4,
+                0.1
+              ],
+              "color": "#3a2420"
+            },
+            {
+              "name": "window_glow",
+              "origin": [
+                -1.2,
+                15.9,
+                -6.18
+              ],
+              "size": [
+                2.4,
+                1.8,
+                0.1
+              ],
+              "color": "#ffd166"
+            },
+            {
+              "name": "gauge_face",
+              "origin": [
+                3.6,
+                16,
+                -6.2
+              ],
+              "size": [
+                2,
+                2,
+                0.3
+              ],
+              "color": "#c9a227"
+            },
+            {
+              "name": "gauge_dial",
+              "origin": [
+                3.9,
+                16.3,
+                -6.25
+              ],
+              "size": [
+                1.4,
+                1.4,
+                0.1
+              ],
+              "color": "#33373c"
+            },
+            {
+              "name": "gauge_needle_v",
+              "origin": [
+                4.45,
+                16.4,
+                -6.3
+              ],
+              "size": [
+                0.25,
+                1,
+                0.1
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "gauge_needle_h",
+              "origin": [
+                4.05,
+                16.75,
+                -6.3
+              ],
+              "size": [
+                1,
+                0.2,
+                0.1
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "gauge_rim_t",
+              "origin": [
+                3.5,
+                18,
+                -6.25
+              ],
+              "size": [
+                2.2,
+                0.2,
+                0.2
+              ],
+              "color": "#b87333"
+            },
+            {
+              "name": "gauge_rim_b",
+              "origin": [
+                3.5,
+                15.8,
+                -6.25
+              ],
+              "size": [
+                2.2,
+                0.2,
+                0.2
+              ],
+              "color": "#b87333"
+            },
+            {
+              "name": "top_strap_l",
+              "origin": [
+                -6.6,
+                21.8,
+                -4
+              ],
+              "size": [
+                0.8,
+                0.6,
+                8
+              ],
+              "color": "#2a2d31"
+            },
+            {
+              "name": "top_strap_r",
+              "origin": [
+                5.8,
+                21.8,
+                -4
+              ],
+              "size": [
+                0.8,
+                0.6,
+                8
+              ],
+              "color": "#2a2d31"
+            }
+          ]
+        },
+        {
+          "name": "Tuyeres",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "tuyere_0_base",
+              "origin": [
+                -6,
+                12,
+                -6.3
+              ],
+              "size": [
+                2,
+                2,
+                0.4
+              ],
+              "color": "#b87333"
+            },
+            {
+              "name": "tuyere_0_neck",
+              "origin": [
+                -5.6,
+                12.4,
+                -6.9
+              ],
+              "size": [
+                1.2,
+                1.2,
+                0.6
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "tuyere_0_glow",
+              "origin": [
+                -5.4,
+                12.6,
+                -7
+              ],
+              "size": [
+                0.8,
+                0.8,
+                0.2
+              ],
+              "color": "#ff8c00"
+            },
+            {
+              "name": "tuyere_1_base",
+              "origin": [
+                -3,
+                12,
+                -6.3
+              ],
+              "size": [
+                2,
+                2,
+                0.4
+              ],
+              "color": "#b87333"
+            },
+            {
+              "name": "tuyere_1_neck",
+              "origin": [
+                -2.6,
+                12.4,
+                -6.9
+              ],
+              "size": [
+                1.2,
+                1.2,
+                0.6
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "tuyere_1_glow",
+              "origin": [
+                -2.4,
+                12.6,
+                -7
+              ],
+              "size": [
+                0.8,
+                0.8,
+                0.2
+              ],
+              "color": "#ff8c00"
+            },
+            {
+              "name": "tuyere_2_base",
+              "origin": [
+                0,
+                12,
+                -6.3
+              ],
+              "size": [
+                2,
+                2,
+                0.4
+              ],
+              "color": "#b87333"
+            },
+            {
+              "name": "tuyere_2_neck",
+              "origin": [
+                0.4,
+                12.4,
+                -6.9
+              ],
+              "size": [
+                1.2,
+                1.2,
+                0.6
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "tuyere_2_glow",
+              "origin": [
+                0.6,
+                12.6,
+                -7
+              ],
+              "size": [
+                0.8,
+                0.8,
+                0.2
+              ],
+              "color": "#ff8c00"
+            },
+            {
+              "name": "tuyere_3_base",
+              "origin": [
+                3,
+                12,
+                -6.3
+              ],
+              "size": [
+                2,
+                2,
+                0.4
+              ],
+              "color": "#b87333"
+            },
+            {
+              "name": "tuyere_3_neck",
+              "origin": [
+                3.4,
+                12.4,
+                -6.9
+              ],
+              "size": [
+                1.2,
+                1.2,
+                0.6
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "tuyere_3_glow",
+              "origin": [
+                3.6,
+                12.6,
+                -7
+              ],
+              "size": [
+                0.8,
+                0.8,
+                0.2
+              ],
+              "color": "#ff8c00"
+            },
+            {
+              "name": "air_manifold",
+              "origin": [
+                -5.6,
+                10.6,
+                -6.5
+              ],
+              "size": [
+                11.2,
+                1,
+                0.8
+              ],
+              "color": "#b87333"
+            },
+            {
+              "name": "air_elbow_l",
+              "origin": [
+                -6,
+                10.2,
+                -6.5
+              ],
+              "size": [
+                1,
+                1.8,
+                0.8
+              ],
+              "color": "#b87333"
+            },
+            {
+              "name": "air_elbow_r",
+              "origin": [
+                5,
+                10.2,
+                -6.5
+              ],
+              "size": [
+                1,
+                1.8,
+                0.8
+              ],
+              "color": "#b87333"
+            },
+            {
+              "name": "air_valve",
+              "origin": [
+                5.4,
+                11.2,
+                -6.9
+              ],
+              "size": [
+                1.2,
+                1.2,
+                0.3
+              ],
+              "color": "#c9a227"
+            },
+            {
+              "name": "air_valve_hub",
+              "origin": [
+                5.8,
+                11.6,
+                -7.05
+              ],
+              "size": [
+                0.4,
+                0.4,
+                0.2
+              ],
+              "color": "#33373c"
+            },
+            {
+              "name": "air_bracket_l",
+              "origin": [
+                -5.5,
+                10.8,
+                -6.1
+              ],
+              "size": [
+                0.6,
+                0.6,
+                0.6
+              ],
+              "color": "#33373c"
+            },
+            {
+              "name": "air_bracket_r",
+              "origin": [
+                4.9,
+                10.8,
+                -6.1
+              ],
+              "size": [
+                0.6,
+                0.6,
+                0.6
+              ],
+              "color": "#33373c"
+            }
+          ]
+        },
+        {
+          "name": "Mouth",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "mouth_rim_front",
+              "origin": [
+                -5,
+                22,
+                -4
+              ],
+              "size": [
+                10,
+                1,
+                0.8
+              ],
+              "color": "#7a3b2e"
+            },
+            {
+              "name": "mouth_rim_back",
+              "origin": [
+                -5,
+                22,
+                3.2
+              ],
+              "size": [
+                10,
+                1,
+                0.8
+              ],
+              "color": "#7a3b2e"
+            },
+            {
+              "name": "mouth_rim_left",
+              "origin": [
+                -5,
+                22,
+                -3.2
+              ],
+              "size": [
+                0.8,
+                1,
+                6.4
+              ],
+              "color": "#7a3b2e"
+            },
+            {
+              "name": "mouth_rim_right",
+              "origin": [
+                4.2,
+                22,
+                -3.2
+              ],
+              "size": [
+                0.8,
+                1,
+                6.4
+              ],
+              "color": "#7a3b2e"
+            },
+            {
+              "name": "mouth_inner",
+              "origin": [
+                -4.2,
+                21.6,
+                -3.2
+              ],
+              "size": [
+                8.4,
+                0.5,
+                6.4
+              ],
+              "color": "#1a1a1a"
+            },
+            {
+              "name": "mouth_fire",
+              "origin": [
+                -3.5,
+                22.12,
+                -2.5
+              ],
+              "size": [
+                7,
+                0.3,
+                5
+              ],
+              "color": "#ff6a00"
+            },
+            {
+              "name": "mouth_fire_hot",
+              "origin": [
+                -2.5,
+                22.42,
+                -1.5
+              ],
+              "size": [
+                5,
+                0.15,
+                3
+              ],
+              "color": "#ffd166"
+            },
+            {
+              "name": "mouth_lid",
+              "origin": [
+                -5,
+                23.2,
+                0
+              ],
+              "size": [
+                10,
+                0.4,
+                4
+              ],
+              "color": "#33373c"
+            },
+            {
+              "name": "mouth_lid_hinge",
+              "origin": [
+                -5,
+                23,
+                3.6
+              ],
+              "size": [
+                10,
+                0.4,
+                0.4
+              ],
+              "color": "#c9a227"
+            },
+            {
+              "name": "mouth_lid_handle",
+              "origin": [
+                -1,
+                23.6,
+                1.5
+              ],
+              "size": [
+                2,
+                0.4,
+                0.4
+              ],
+              "color": "#c9a227"
+            },
+            {
+              "name": "mouth_lug_l",
+              "origin": [
+                -5.8,
+                21,
+                -0.5
+              ],
+              "size": [
+                0.8,
+                2,
+                1
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "mouth_lug_r",
+              "origin": [
+                5,
+                21,
+                -0.5
+              ],
+              "size": [
+                0.8,
+                2,
+                1
+              ],
+              "color": "#6b7078"
+            }
+          ]
+        },
+        {
+          "name": "Flue",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "flue_neck",
+              "origin": [
+                -3,
+                23,
+                4
+              ],
+              "size": [
+                6,
+                5,
+                2.5
+              ],
+              "color": "#6e2f24"
+            },
+            {
+              "name": "flue_band",
+              "origin": [
+                -3.3,
+                25,
+                3.7
+              ],
+              "size": [
+                6.6,
+                0.5,
+                3.1
+              ],
+              "color": "#b87333"
+            },
+            {
+              "name": "flue_flange",
+              "origin": [
+                -3.5,
+                28,
+                3.5
+              ],
+              "size": [
+                7,
+                1,
+                3.5
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "flue_lid",
+              "origin": [
+                -3,
+                29,
+                4
+              ],
+              "size": [
+                6,
+                0.4,
+                2.5
+              ],
+              "color": "#33373c"
+            },
+            {
+              "name": "flue_lid_bolt_l",
+              "origin": [
+                -2.4,
+                29.4,
+                4.3
+              ],
+              "size": [
+                0.4,
+                0.2,
+                0.4
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "flue_lid_bolt_r",
+              "origin": [
+                2,
+                29.4,
+                4.3
+              ],
+              "size": [
+                0.4,
+                0.2,
+                0.4
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "flue_bolt_l",
+              "origin": [
+                -3.2,
+                28.2,
+                3.3
+              ],
+              "size": [
+                0.4,
+                0.4,
+                0.4
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "flue_bolt_r",
+              "origin": [
+                2.8,
+                28.2,
+                3.3
+              ],
+              "size": [
+                0.4,
+                0.4,
+                0.4
+              ],
+              "color": "#e0b93a"
+            }
+          ]
+        },
+        {
+          "name": "Wheel",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "wheel_shaft",
+              "origin": [
+                8.4,
+                15,
+                -0.5
+              ],
+              "size": [
+                0.6,
+                2,
+                1
+              ],
+              "color": "#c9a227"
+            },
+            {
+              "name": "wheel_hub",
+              "origin": [
+                8.8,
+                15,
+                -1
+              ],
+              "size": [
+                0.6,
+                2,
+                2
+              ],
+              "color": "#c9a227"
+            },
+            {
+              "name": "wheel_hub_face",
+              "origin": [
+                9,
+                15.25,
+                -1.2
+              ],
+              "size": [
+                0.3,
+                1.5,
+                2.4
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "wheel_hub_cap",
+              "origin": [
+                9.3,
+                15.7,
+                -0.5
+              ],
+              "size": [
+                0.2,
+                0.6,
+                1
+              ],
+              "color": "#33373c"
+            },
+            {
+              "name": "wheel_hub_bolt_0",
+              "origin": [
+                9.05,
+                15.2,
+                -1.35
+              ],
+              "size": [
+                0.15,
+                0.3,
+                0.3
+              ],
+              "color": "#2a2d31"
+            },
+            {
+              "name": "wheel_hub_bolt_0_b",
+              "origin": [
+                9.05,
+                15.2,
+                1.05
+              ],
+              "size": [
+                0.15,
+                0.3,
+                0.3
+              ],
+              "color": "#2a2d31"
+            },
+            {
+              "name": "wheel_hub_bolt_1",
+              "origin": [
+                9.05,
+                16.8,
+                -1.35
+              ],
+              "size": [
+                0.15,
+                0.3,
+                0.3
+              ],
+              "color": "#2a2d31"
+            },
+            {
+              "name": "wheel_hub_bolt_1_b",
+              "origin": [
+                9.05,
+                16.8,
+                1.05
+              ],
+              "size": [
+                0.15,
+                0.3,
+                0.3
+              ],
+              "color": "#2a2d31"
+            },
+            {
+              "name": "wheel_ring_top",
+              "origin": [
+                8.8,
+                20,
+                -3
+              ],
+              "size": [
+                0.4,
+                1,
+                6
+              ],
+              "color": "#c9a227"
+            },
+            {
+              "name": "wheel_ring_bottom",
+              "origin": [
+                8.8,
+                11,
+                -3
+              ],
+              "size": [
+                0.4,
+                1,
+                6
+              ],
+              "color": "#c9a227"
+            },
+            {
+              "name": "wheel_ring_front",
+              "origin": [
+                8.8,
+                13,
+                -5
+              ],
+              "size": [
+                0.4,
+                6,
+                1
+              ],
+              "color": "#c9a227"
+            },
+            {
+              "name": "wheel_ring_back",
+              "origin": [
+                8.8,
+                13,
+                4
+              ],
+              "size": [
+                0.4,
+                6,
+                1
+              ],
+              "color": "#c9a227"
+            },
+            {
+              "name": "wheel_ring_corner_0",
+              "origin": [
+                8.8,
+                19,
+                -4
+              ],
+              "size": [
+                0.4,
+                1,
+                1
+              ],
+              "color": "#c9a227"
+            },
+            {
+              "name": "wheel_ring_corner_1",
+              "origin": [
+                8.8,
+                19,
+                3
+              ],
+              "size": [
+                0.4,
+                1,
+                1
+              ],
+              "color": "#c9a227"
+            },
+            {
+              "name": "wheel_ring_corner_2",
+              "origin": [
+                8.8,
+                12,
+                -4
+              ],
+              "size": [
+                0.4,
+                1,
+                1
+              ],
+              "color": "#c9a227"
+            },
+            {
+              "name": "wheel_ring_corner_3",
+              "origin": [
+                8.8,
+                12,
+                3
+              ],
+              "size": [
+                0.4,
+                1,
+                1
+              ],
+              "color": "#c9a227"
+            },
+            {
+              "name": "wheel_spoke_h",
+              "origin": [
+                8.9,
+                15.5,
+                -4
+              ],
+              "size": [
+                0.2,
+                1,
+                8
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "wheel_spoke_v",
+              "origin": [
+                8.9,
+                12,
+                -0.5
+              ],
+              "size": [
+                0.2,
+                8,
+                1
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "wheel_diag_0",
+              "origin": [
+                8.9,
+                17,
+                -2
+              ],
+              "size": [
+                0.2,
+                0.8,
+                0.8
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "wheel_diag_1",
+              "origin": [
+                8.9,
+                18,
+                -3
+              ],
+              "size": [
+                0.2,
+                0.8,
+                0.8
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "wheel_diag_2",
+              "origin": [
+                8.9,
+                19,
+                -4
+              ],
+              "size": [
+                0.2,
+                0.8,
+                0.8
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "wheel_diag_3",
+              "origin": [
+                8.9,
+                14,
+                -2
+              ],
+              "size": [
+                0.2,
+                0.8,
+                0.8
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "wheel_diag_4",
+              "origin": [
+                8.9,
+                13,
+                -3
+              ],
+              "size": [
+                0.2,
+                0.8,
+                0.8
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "wheel_diag_5",
+              "origin": [
+                8.9,
+                12,
+                -4
+              ],
+              "size": [
+                0.2,
+                0.8,
+                0.8
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "wheel_diag_6",
+              "origin": [
+                8.9,
+                17,
+                2
+              ],
+              "size": [
+                0.2,
+                0.8,
+                0.8
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "wheel_diag_7",
+              "origin": [
+                8.9,
+                18,
+                3
+              ],
+              "size": [
+                0.2,
+                0.8,
+                0.8
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "wheel_diag_8",
+              "origin": [
+                8.9,
+                19,
+                4
+              ],
+              "size": [
+                0.2,
+                0.8,
+                0.8
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "wheel_diag_9",
+              "origin": [
+                8.9,
+                14,
+                2
+              ],
+              "size": [
+                0.2,
+                0.8,
+                0.8
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "wheel_diag_10",
+              "origin": [
+                8.9,
+                13,
+                3
+              ],
+              "size": [
+                0.2,
+                0.8,
+                0.8
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "wheel_diag_11",
+              "origin": [
+                8.9,
+                12,
+                4
+              ],
+              "size": [
+                0.2,
+                0.8,
+                0.8
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "wheel_tooth_0",
+              "origin": [
+                8.8,
+                21,
+                -0.5
+              ],
+              "size": [
+                0.4,
+                0.8,
+                0.8
+              ],
+              "color": "#2a2d31"
+            },
+            {
+              "name": "wheel_tooth_1",
+              "origin": [
+                8.8,
+                10.2,
+                -0.5
+              ],
+              "size": [
+                0.4,
+                0.8,
+                0.8
+              ],
+              "color": "#2a2d31"
+            },
+            {
+              "name": "wheel_tooth_2",
+              "origin": [
+                8.8,
+                15.5,
+                -6
+              ],
+              "size": [
+                0.4,
+                0.8,
+                0.8
+              ],
+              "color": "#2a2d31"
+            },
+            {
+              "name": "wheel_tooth_3",
+              "origin": [
+                8.8,
+                15.5,
+                5
+              ],
+              "size": [
+                0.4,
+                0.8,
+                0.8
+              ],
+              "color": "#2a2d31"
+            },
+            {
+              "name": "wheel_tooth_4",
+              "origin": [
+                8.8,
+                19.5,
+                -5.5
+              ],
+              "size": [
+                0.4,
+                0.8,
+                0.8
+              ],
+              "color": "#2a2d31"
+            },
+            {
+              "name": "wheel_tooth_5",
+              "origin": [
+                8.8,
+                19.5,
+                4.5
+              ],
+              "size": [
+                0.4,
+                0.8,
+                0.8
+              ],
+              "color": "#2a2d31"
+            },
+            {
+              "name": "wheel_tooth_6",
+              "origin": [
+                8.8,
+                11.5,
+                -5.5
+              ],
+              "size": [
+                0.4,
+                0.8,
+                0.8
+              ],
+              "color": "#2a2d31"
+            },
+            {
+              "name": "wheel_tooth_7",
+              "origin": [
+                8.8,
+                11.5,
+                4.5
+              ],
+              "size": [
+                0.4,
+                0.8,
+                0.8
+              ],
+              "color": "#2a2d31"
+            }
+          ]
+        },
+        {
+          "name": "Details",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "rear_hatch",
+              "origin": [
+                -3,
+                14,
+                6
+              ],
+              "size": [
+                6,
+                4,
+                0.4
+              ],
+              "color": "#33373c"
+            },
+            {
+              "name": "rear_hatch_handle",
+              "origin": [
+                -1,
+                15.5,
+                6.3
+              ],
+              "size": [
+                2,
+                0.5,
+                0.3
+              ],
+              "color": "#c9a227"
+            },
+            {
+              "name": "rear_hatch_hinge_t",
+              "origin": [
+                -3,
+                17.8,
+                6.25
+              ],
+              "size": [
+                6,
+                0.3,
+                0.3
+              ],
+              "color": "#c9a227"
+            },
+            {
+              "name": "rear_hatch_hinge_b",
+              "origin": [
+                -3,
+                14.1,
+                6.25
+              ],
+              "size": [
+                6,
+                0.3,
+                0.3
+              ],
+              "color": "#c9a227"
+            },
+            {
+              "name": "warning_plate",
+              "origin": [
+                4,
+                3.2,
+                -7.6
+              ],
+              "size": [
+                2,
+                0.4,
+                0.2
+              ],
+              "color": "#e0b93a"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

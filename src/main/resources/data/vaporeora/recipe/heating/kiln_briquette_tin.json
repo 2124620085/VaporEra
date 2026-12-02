@@ -1,0 +1,11 @@
+{
+  "type": "tfc:heating",
+  "ingredient": {
+    "item": "vaporeora:large_micelle/tin"
+  },
+  "result_item": {
+    "count": 1,
+    "id": "vaporeora:kiln_briquette/tin"
+  },
+  "temperature": 800
+}

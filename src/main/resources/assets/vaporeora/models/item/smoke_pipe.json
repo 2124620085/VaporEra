@@ -1,0 +1,27 @@
+{
+  "parent": "vaporeora:block/smoke_pipe",
+  "elements": [
+    {
+      "from": [5, 5, 0.01],
+      "to": [11, 11, 5],
+      "faces": {
+        "north": { "uv": [0, 0, 16, 16], "texture": "#copper" },
+        "east": { "uv": [0, 0, 16, 16], "texture": "#iron" },
+        "west": { "uv": [0, 0, 16, 16], "texture": "#iron" },
+        "up": { "uv": [0, 0, 16, 16], "texture": "#iron" },
+        "down": { "uv": [0, 0, 16, 16], "texture": "#iron" }
+      }
+    },
+    {
+      "from": [5, 5, 11],
+      "to": [11, 11, 15.99],
+      "faces": {
+        "east": { "uv": [0, 0, 16, 16], "texture": "#iron" },
+        "south": { "uv": [0, 0, 16, 16], "texture": "#copper" },
+        "west": { "uv": [0, 0, 16, 16], "texture": "#iron" },
+        "up": { "uv": [0, 0, 16, 16], "texture": "#iron" },
+        "down": { "uv": [0, 0, 16, 16], "texture": "#iron" }
+      }
+    }
+  ]
+}

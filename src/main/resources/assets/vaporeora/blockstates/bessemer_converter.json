@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "facing=north,lit=false,formed=false": {
+      "model": "vaporeora:block/bessemer_converter"
+    },
+    "facing=north,lit=false,formed=true": {
+      "model": "vaporeora:block/bessemer_converter"
+    },
+    "facing=north,lit=true,formed=false": {
+      "model": "vaporeora:block/bessemer_converter"
+    },
+    "facing=north,lit=true,formed=true": {
+      "model": "vaporeora:block/bessemer_converter"
+    },
+    "facing=east,lit=false,formed=false": {
+      "model": "vaporeora:block/bessemer_converter"
+    },
+    "facing=east,lit=false,formed=true": {
+      "model": "vaporeora:block/bessemer_converter"
+    },
+    "facing=east,lit=true,formed=false": {
+      "model": "vaporeora:block/bessemer_converter"
+    },
+    "facing=east,lit=true,formed=true": {
+      "model": "vaporeora:block/bessemer_converter"
+    },
+    "facing=south,lit=false,formed=false": {
+      "model": "vaporeora:block/bessemer_converter"
+    },
+    "facing=south,lit=false,formed=true": {
+      "model": "vaporeora:block/bessemer_converter"
+    },
+    "facing=south,lit=true,formed=false": {
+      "model": "vaporeora:block/bessemer_converter"
+    },
+    "facing=south,lit=true,formed=true": {
+      "model": "vaporeora:block/bessemer_converter"
+    },
+    "facing=west,lit=false,formed=false": {
+      "model": "vaporeora:block/bessemer_converter"
+    },
+    "facing=west,lit=false,formed=true": {
+      "model": "vaporeora:block/bessemer_converter"
+    },
+    "facing=west,lit=true,formed=false": {
+      "model": "vaporeora:block/bessemer_converter"
+    },
+    "facing=west,lit=true,formed=true": {
+      "model": "vaporeora:block/bessemer_converter"
+    }
+  }
+}

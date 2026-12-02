@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "tfc:powder/hematite"
+    },
+    {
+      "item": "tfc:powder/graphite"
+    },
+    {
+      "item": "tfc:powder/flux"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "vaporeora:ferromanganese"
+  }
+}

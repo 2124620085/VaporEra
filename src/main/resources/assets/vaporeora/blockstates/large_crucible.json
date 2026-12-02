@@ -1,0 +1,68 @@
+{
+  "variants": {
+    "facing=north,formed=false,lid_closed=false": {
+      "model": "vaporeora:block/large_crucible",
+      "y": 0
+    },
+    "facing=north,formed=false,lid_closed=true": {
+      "model": "vaporeora:block/large_crucible",
+      "y": 0
+    },
+    "facing=east,formed=false,lid_closed=false": {
+      "model": "vaporeora:block/large_crucible",
+      "y": 90
+    },
+    "facing=east,formed=false,lid_closed=true": {
+      "model": "vaporeora:block/large_crucible",
+      "y": 90
+    },
+    "facing=south,formed=false,lid_closed=false": {
+      "model": "vaporeora:block/large_crucible",
+      "y": 180
+    },
+    "facing=south,formed=false,lid_closed=true": {
+      "model": "vaporeora:block/large_crucible",
+      "y": 180
+    },
+    "facing=west,formed=false,lid_closed=false": {
+      "model": "vaporeora:block/large_crucible",
+      "y": 270
+    },
+    "facing=west,formed=false,lid_closed=true": {
+      "model": "vaporeora:block/large_crucible",
+      "y": 270
+    },
+    "facing=north,formed=true,lid_closed=false": {
+      "model": "vaporeora:block/large_crucible",
+      "y": 0
+    },
+    "facing=north,formed=true,lid_closed=true": {
+      "model": "vaporeora:block/large_crucible",
+      "y": 0
+    },
+    "facing=east,formed=true,lid_closed=false": {
+      "model": "vaporeora:block/large_crucible",
+      "y": 90
+    },
+    "facing=east,formed=true,lid_closed=true": {
+      "model": "vaporeora:block/large_crucible",
+      "y": 90
+    },
+    "facing=south,formed=true,lid_closed=false": {
+      "model": "vaporeora:block/large_crucible",
+      "y": 180
+    },
+    "facing=south,formed=true,lid_closed=true": {
+      "model": "vaporeora:block/large_crucible",
+      "y": 180
+    },
+    "facing=west,formed=true,lid_closed=false": {
+      "model": "vaporeora:block/large_crucible",
+      "y": 270
+    },
+    "facing=west,formed=true,lid_closed=true": {
+      "model": "vaporeora:block/large_crucible",
+      "y": 270
+    }
+  }
+}

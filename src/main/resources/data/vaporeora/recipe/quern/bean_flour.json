@@ -1,0 +1,18 @@
+{
+  "type": "tfc:quern",
+  "ingredient": {
+    "type": "tfc:and",
+    "children": [
+      {
+        "item": "tfc:food/soybean"
+      },
+      {
+        "type": "tfc:not_rotten"
+      }
+    ]
+  },
+  "result": {
+    "count": 1,
+    "id": "vaporeora:bean_flour"
+  }
+}

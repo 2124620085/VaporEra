@@ -1,0 +1,23 @@
+{
+  "type": "vaporeora:smelting",
+  "ingredient": {
+    "item": "tfc:powder/magnetite"
+  },
+  "input_count": 12,
+  "reductant": {
+    "tag": "vaporeora:smelter_reductant"
+  },
+  "reductant_count": 4,
+  "flux": {
+    "tag": "vaporeora:smelter_flux"
+  },
+  "flux_count": 1,
+  "min_air_tier": 1,
+  "temperature": 900.0,
+  "time": 3600,
+  "result_item": {
+    "id": "tfc:raw_iron_bloom",
+    "count": 1
+  },
+  "result_temperature": 1000.0
+}

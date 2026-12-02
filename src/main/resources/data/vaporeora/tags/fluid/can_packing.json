@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:water",
+    "minecraft:flowing_water",
+    "tfc:vinegar",
+    "tfc:flowing_vinegar",
+    "tfc:brine",
+    "tfc:flowing_brine",
+    "tfc:salt_water",
+    "tfc:flowing_salt_water",
+    "tfc:olive_oil",
+    "tfc:flowing_olive_oil",
+    "tfc:canola_oil",
+    "tfc:flowing_canola_oil",
+    "firmalife:sugar_water",
+    "firmalife:flowing_sugar_water"
+  ]
+}

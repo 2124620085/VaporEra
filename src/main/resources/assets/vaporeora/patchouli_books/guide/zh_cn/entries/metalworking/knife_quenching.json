@@ -1,0 +1,34 @@
+{
+  "name": "小刀淬火与屠宰词条",
+  "category": "vaporeora:metalworking",
+  "icon": "tfc:metal/knife/steel",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "tfc:metal/knife/steel",
+      "title": "先选淬火液",
+      "text": "水（淡水、泉水、盐水）给小刀加上$(thing)切割$()；植物油或动物脂给小刀加上$(thing)剥制$()。两种词条不能同时保留。$(br2)石刀与黑曜石刀不能淬火。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "操作：木桶淬火",
+      "text": "把刀烧到锻造温度：铜约 648°C、青铜约 570°C、锻铁和钢约 920°C。手持热刀，对装有淬火液的未密封 TFC 木桶长按右键，直到刀温降到 100°C。处理时不会打开木桶界面。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "降温速度与替代方法",
+      "text": "每次操作降温：淡水或泉水 120°C、盐水 90°C、植物油 45°C、动物脂 30°C。完成后仍可继续冷却。$(br2)没有木桶时，也可直接将达到锻造温度的小刀丢进相应液体方块，立即淬火。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "屠宰时的效果",
+      "text": "每次成功切出物品时，切割默认有 40% 概率多给 1 份该动物的生肉，剥制默认有 40% 概率多给 1 份脂肪。$(br2)仅在屠宰台上，用剥制刀取皮才会独立判定。小皮有 30% 概率变成中皮，10% 变成大皮。中皮有 40% 概率变成大皮。取出大皮时有 40% 概率多给一张小皮。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "更换词条与排错",
+      "text": "在物品提示里确认词条。要更换，重新加热后改用另一类淬火液。带渗碳、回火或泥层状态的刀不会获得淬火词条；先完成$(l:vaporeora:metalworking/carbon_treatment)热处理$()或$(l:vaporeora:metalworking/clay_edge)覆泥开刃$()。"
+    }
+  ]
+}

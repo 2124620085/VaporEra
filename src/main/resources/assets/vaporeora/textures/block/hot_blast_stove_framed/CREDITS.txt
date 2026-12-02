@@ -1,0 +1,9 @@
+Fire Bricks texture from TerraFirmaCraft: The Next Generation (1.12.x).
+Source: https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/23e6a438e5627da1203e0b199e1556db8ed5234f/src/main/resources/assets/tfc/textures/blocks/fire_bricks.png
+Credit: TerraFirmaCraft contributors.
+License: Creative Commons Attribution-ShareAlike 4.0 International.
+https://creativecommons.org/licenses/by-sa/4.0/
+
+The side and back faces show a native-scale crop of the TFC brickwork with a painted iron frame.
+The front uses the same framed brickwork with a painted furnace door.
+The modified brick textures and the previews containing the brickwork are shared under the same CC BY-SA 4.0 license.

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "vaporeora:manure",
+    "vaporeora:rotten_compost",
+    "tfc:compost",
+    "#tfc:compost_greens"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "values": [
+    "#c:ores",
+    "#tfc:ore_pieces",
+    "#tfc:small_ore_pieces",
+    "#c:gems/amethyst",
+    "#c:gems/diamond",
+    "#c:gems/emerald",
+    "#c:gems/lapis",
+    "tfc:gem/opal",
+    "tfc:gem/pyrite",
+    "tfc:gem/ruby",
+    "tfc:gem/sapphire",
+    "tfc:gem/topaz"
+  ]
+}

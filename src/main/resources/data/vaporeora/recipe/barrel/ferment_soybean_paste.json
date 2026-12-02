@@ -1,0 +1,31 @@
+{
+  "type": "tfc:barrel_sealed",
+  "duration": 72000,
+  "input_fluid": {
+    "amount": 1000,
+    "fluid": "minecraft:water"
+  },
+  "input_item": {
+    "type": "tfc:and",
+    "children": [
+      {
+        "item": "firmalife:food/soy_mixture"
+      },
+      {
+        "type": "tfc:not_rotten"
+      }
+    ],
+    "count": 1
+  },
+  "output_item": {
+    "modifiers": [
+      {
+        "type": "tfc:copy_food"
+      }
+    ],
+    "stack": {
+      "count": 1,
+      "id": "firmalife:food/soybean_paste"
+    }
+  }
+}

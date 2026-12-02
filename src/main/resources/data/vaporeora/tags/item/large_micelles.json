@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "vaporeora:large_micelle/copper",
+    "vaporeora:large_micelle/iron",
+    "vaporeora:large_micelle/tin",
+    "vaporeora:large_micelle/bismuth",
+    "vaporeora:large_micelle/zinc",
+    "vaporeora:large_micelle/nickel",
+    "vaporeora:large_micelle/copper_sulfide",
+    "vaporeora:large_micelle/zinc_sulfide",
+    "vaporeora:large_micelle/bismuth_sulfide",
+    "vaporeora:large_micelle/nickel_composite"
+  ]
+}

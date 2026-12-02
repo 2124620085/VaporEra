@@ -1,0 +1,26 @@
+{
+  "type": "vaporeora:fruit_preserve",
+  "ingredients": [
+    {
+      "tag": "c:foods/fruit"
+    },
+    {
+      "tag": "c:foods/fruit"
+    },
+    {
+      "tag": "c:foods/fruit"
+    },
+    {
+      "tag": "c:foods/fruit"
+    },
+    {
+      "tag": "tfc:foods/sweeteners"
+    }
+  ],
+  "fluid_ingredient": {
+    "amount": 100,
+    "fluid": "tfc:vinegar"
+  },
+  "duration": 500,
+  "temperature": 300.0
+}

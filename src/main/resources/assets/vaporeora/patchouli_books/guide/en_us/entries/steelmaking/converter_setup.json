@@ -1,0 +1,34 @@
+{
+  "name": "Converter Setup",
+  "category": "vaporeora:steelmaking",
+  "icon": "vaporeora:bessemer_converter",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "vaporeora:bessemer_converter",
+      "title": "Check JEI First",
+      "text": "The converter blows pig iron or cast iron into wrought iron or steel, and also accepts finished molten steel as feed.$(br2)Hover over the controller in JEI and press U. Open Bessemer Converter Build or Bessemer Processes. Temperatures and batch sizes here are defaults."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "1. Build and Line",
+      "text": "Follow the JEI blueprint: a 3×3×3 converter uses 21 frames and one controller. Install a lining in the controller screen.$(br2)Use acid lining for low-phosphorus feed, or basic lining if you need to remove phosphorus. Tapping wears the lining."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "2. Place Crucibles",
+      "text": "Face the controller: input is left, output is right. Each port is two blocks to the side and one block back toward the furnace. Place a crucible at each port or one block above."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "3. Heat and Supply Air",
+      "text": "Preheat with an adjacent hot blast stove to 1300°C before the converter draws metal. A batch is 1000–4000 mB.$(br2)Keep the stove hot to supply air, or operate TFC bellows aimed at the controller. Blowing pauses without enough air or heat."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Before You Blow",
+      "text": "Check the structure, lining, loaded metal, air, and temperature. Empty the output tank. Below 1100°C, the melt can solidify.$(br2)Next: $(l:steelmaking/converter_blow)carbon scale and tapping$()."
+    }
+  ]
+}

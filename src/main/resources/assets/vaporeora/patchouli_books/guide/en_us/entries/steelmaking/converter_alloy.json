@@ -1,0 +1,29 @@
+{
+  "name": "Alloy Steel and Troubleshooting",
+  "category": "vaporeora:steelmaking",
+  "icon": "tfc:metal/ingot/high_carbon_black_steel",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "tfc:metal/ingot/high_carbon_black_steel",
+      "title": "Alloy the Current Batch",
+      "text": "Black, blue, and red steel need a steel bath. Blow to the default 0.35–0.75% band, or pour finished molten steel straight into the input port. Poured steel already rolls its carbon inside the band, skipping most of the blow; if the bath is below 1400°C, a short blow heats it up. Alloying needs air and at least 1400°C by default."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "1. Choose a Mode",
+      "text": "Select black, blue, or red steel, add ingots as shown by the slot hints, then press Alloy. Check JEI and the converter screen for ratios.$(br2)Blue steel uses sterling silver, not pure silver."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "2. Adjust Carbon and Tap",
+      "text": "Before alloying, fill carbon up to the 0.75% steel-band cap; +C cannot go higher, so the Alloy button will not grey out. Press Alloy and wait about 5 seconds. The stir dilutes carbon by the added ingot volume; only then put charcoal or charcoal powder in the carburizer slot and use +C to reach 0.80–1.20% (it stops at 1.20%, so you cannot overshoot). The band gives high-carbon alloy; outside it you get weak alloy.$(br2)Before alloying, +C is for filling carbon into the 0.35–0.75% steel band. Cast high-carbon ingots, then finish them at a TFC anvil."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Button Unavailable?",
+      "text": "Hover over the Alloy button for the cause. If ratios are off, adjust for the selected mode. Restore heat or air if low, and clear any leftover output. If tapped metal will not drain, check the output crucible position, capacity, and contents.$(br2)Back to $(l:steelmaking/converter_setup)setup and preheating$()."
+    }
+  ]
+}

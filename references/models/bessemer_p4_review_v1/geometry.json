@@ -1,0 +1,33 @@
+{
+  "units": "16 px/block",
+  "front": "-Z",
+  "output": "-X",
+  "pivot": [
+    24,
+    22,
+    24
+  ],
+  "rotation_axis": "+Z",
+  "pour_angle_deg": 55,
+  "lip": [
+    14,
+    46,
+    24
+  ],
+  "tilted_lip": [
+    -1.395,
+    27.574,
+    24
+  ],
+  "sweep_bounds": [
+    -1.395,
+    14.929,
+    10,
+    31.071,
+    47.598,
+    38
+  ],
+  "checked_interval_deg": 0.25,
+  "frame_cubes": 62,
+  "vessel_cubes": 50
+}

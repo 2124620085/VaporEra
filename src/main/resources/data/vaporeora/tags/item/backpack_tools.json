@@ -1,0 +1,10 @@
+{
+  "values": [
+    "#c:tools",
+    "#c:tools/mining_tool",
+    "#c:tools/melee_weapon",
+    "#c:tools/ranged_weapon",
+    "#c:tools/spear",
+    "#c:tools/shield"
+  ]
+}

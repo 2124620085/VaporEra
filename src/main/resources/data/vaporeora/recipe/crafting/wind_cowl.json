@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "CLC",
+    " W "
+  ],
+  "key": {
+    "C": {
+      "item": "tfc:metal/ingot/copper"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "W": {
+      "item": "tfc:wood/lumber/oak"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "vaporeora:wind_cowl"
+  }
+}

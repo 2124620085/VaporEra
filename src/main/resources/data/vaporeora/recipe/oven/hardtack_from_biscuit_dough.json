@@ -1,0 +1,12 @@
+{
+  "type": "firmalife:oven",
+  "duration": 1000,
+  "ingredient": {
+    "item": "vaporeora:biscuit_dough"
+  },
+  "result": {
+    "count": 1,
+    "id": "firmalife:food/hardtack"
+  },
+  "temperature": 400.0
+}

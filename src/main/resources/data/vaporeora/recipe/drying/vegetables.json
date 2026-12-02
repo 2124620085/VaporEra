@@ -1,0 +1,33 @@
+{
+  "type": "firmalife:drying",
+  "ingredient": {
+    "type": "tfc:and",
+    "children": [
+      {
+        "tag": "vaporeora:kiln_dryable_vegetables"
+      },
+      {
+        "type": "tfc:not_rotten"
+      },
+      {
+        "type": "tfc:lacks_trait",
+        "trait": "vaporeora:dried"
+      },
+      {
+        "type": "tfc:lacks_trait",
+        "trait": "vaporeora:dehydrated_pickled"
+      }
+    ]
+  },
+  "result": {
+    "modifiers": [
+      {
+        "type": "tfc:copy_input"
+      },
+      {
+        "type": "tfc:add_trait",
+        "trait": "firmalife:dried"
+      }
+    ]
+  }
+}

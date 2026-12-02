@@ -1,0 +1,7 @@
+{
+  "parent": "tfc:block/wood/support/horizontal",
+  "textures": {
+    "texture": "tfc:block/metal/exposed_block/copper",
+    "particle": "tfc:block/metal/exposed_block/copper"
+  }
+}

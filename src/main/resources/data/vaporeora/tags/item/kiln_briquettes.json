@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "vaporeora:kiln_briquette/copper",
+    "vaporeora:kiln_briquette/iron",
+    "vaporeora:kiln_briquette/tin",
+    "vaporeora:kiln_briquette/bismuth",
+    "vaporeora:kiln_briquette/zinc",
+    "vaporeora:kiln_briquette/nickel",
+    "vaporeora:kiln_briquette/copper_sulfide",
+    "vaporeora:kiln_briquette/zinc_sulfide",
+    "vaporeora:kiln_briquette/bismuth_sulfide",
+    "vaporeora:kiln_briquette/nickel_composite"
+  ]
+}

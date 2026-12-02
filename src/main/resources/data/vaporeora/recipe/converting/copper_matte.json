@@ -1,0 +1,28 @@
+{
+  "type": "vaporeora:converting",
+  "ingredient": {
+    "item": "vaporeora:copper_matte"
+  },
+  "input_count": 10,
+  "flux": {
+    "tag": "vaporeora:smelter_flux"
+  },
+  "flux_count": 2,
+  "min_air_tier": 2,
+  "temperature": 1250.0,
+  "time": 300,
+  "result_item": {
+    "id": "vaporeora:sponge_copper",
+    "count": 1
+  },
+  "slag": {
+    "metal": "copper",
+    "metal_mb": 20,
+    "source": "matte",
+    "count": 1
+  },
+  "hazard": "sulfur_dioxide",
+  "gas": 1200,
+  "dust": "iron",
+  "dust_count": 8
+}

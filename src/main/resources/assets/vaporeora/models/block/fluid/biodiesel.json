@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "particle": "vaporeora:block/biodiesel_still",
+    "flow": "vaporeora:block/biodiesel_flow"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "vaporeora:roasting",
+  "ingredient": {
+    "item": "tfc:powder/garnierite"
+  },
+  "result": {
+    "id": "vaporeora:nickel_calcine",
+    "count": 1
+  },
+  "time": 200,
+  "min_air_tier": 1
+}

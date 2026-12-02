@@ -1,0 +1,8 @@
+{
+  "forging_temperature": 232.0,
+  "heat_capacity": 2.0,
+  "ingredient": {
+    "item": "vaporeora:tinned_can"
+  },
+  "welding_temperature": 300.0
+}

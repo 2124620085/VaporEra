@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {"particle": "minecraft:block/coarse_dirt", "pile": "minecraft:block/coarse_dirt"},
+  "elements": [{
+    "from": [0, 0, 0], "to": [16, 8, 16],
+    "faces": {
+      "down": {"texture": "#pile", "cullface": "down"}, "up": {"texture": "#pile"},
+      "north": {"texture": "#pile"}, "south": {"texture": "#pile"},
+      "west": {"texture": "#pile"}, "east": {"texture": "#pile"}
+    }
+  }]
+}

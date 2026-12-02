@@ -1,0 +1,7 @@
+{
+  "type": "vaporeora:sawmill",
+  "ingredient": {"item": "tfc:rock/cobble/marble"},
+  "result": {"id": "tfc:brick/marble", "count": 4},
+  "duration": 100,
+  "residue": {"id": "tfc:powder/flux"}
+}

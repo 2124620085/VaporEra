@@ -1,0 +1,12 @@
+{
+  "type": "firmalife:oven",
+  "duration": 1000,
+  "ingredient": {
+    "item": "vaporeora:bean_flour"
+  },
+  "result": {
+    "count": 1,
+    "id": "vaporeora:roasted_bean_flour"
+  },
+  "temperature": 200.0
+}

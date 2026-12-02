@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "particle": "vaporeora:block/potassium_brine_still",
+    "flow": "vaporeora:block/potassium_brine_flow"
+  }
+}

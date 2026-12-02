@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "vaporeora:block/air_vent"
+    },
+    "active=true": {
+      "model": "vaporeora:block/air_vent_active"
+    }
+  }
+}

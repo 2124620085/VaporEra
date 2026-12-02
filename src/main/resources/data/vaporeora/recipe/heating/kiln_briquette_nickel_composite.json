@@ -1,0 +1,11 @@
+{
+  "type": "tfc:heating",
+  "ingredient": {
+    "item": "vaporeora:large_micelle/nickel_composite"
+  },
+  "result_item": {
+    "count": 1,
+    "id": "vaporeora:kiln_briquette/nickel_composite"
+  },
+  "temperature": 800
+}

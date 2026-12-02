@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "ICI",
+    "IBI"
+  ],
+  "key": {
+    "I": {
+      "tag": "c:ingots/wrought_iron"
+    },
+    "C": {
+      "item": "tfc:metal/ingot/copper"
+    },
+    "B": {
+      "item": "tfc:ceramic/fire_brick"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "vaporeora:metal_condenser"
+  }
+}

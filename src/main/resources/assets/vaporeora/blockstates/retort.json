@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,broken=false,lit=false": {
+      "model": "vaporeora:block/retort"
+    },
+    "facing=north,broken=false,lit=true": {
+      "model": "vaporeora:block/retort_lit"
+    },
+    "facing=north,broken=true,lit=false": {
+      "model": "vaporeora:block/retort_broken"
+    },
+    "facing=north,broken=true,lit=true": {
+      "model": "vaporeora:block/retort_broken"
+    },
+    "facing=east,broken=false,lit=false": {
+      "model": "vaporeora:block/retort",
+      "y": 90
+    },
+    "facing=east,broken=false,lit=true": {
+      "model": "vaporeora:block/retort_lit",
+      "y": 90
+    },
+    "facing=east,broken=true,lit=false": {
+      "model": "vaporeora:block/retort_broken",
+      "y": 90
+    },
+    "facing=east,broken=true,lit=true": {
+      "model": "vaporeora:block/retort_broken",
+      "y": 90
+    },
+    "facing=south,broken=false,lit=false": {
+      "model": "vaporeora:block/retort",
+      "y": 180
+    },
+    "facing=south,broken=false,lit=true": {
+      "model": "vaporeora:block/retort_lit",
+      "y": 180
+    },
+    "facing=south,broken=true,lit=false": {
+      "model": "vaporeora:block/retort_broken",
+      "y": 180
+    },
+    "facing=south,broken=true,lit=true": {
+      "model": "vaporeora:block/retort_broken",
+      "y": 180
+    },
+    "facing=west,broken=false,lit=false": {
+      "model": "vaporeora:block/retort",
+      "y": 270
+    },
+    "facing=west,broken=false,lit=true": {
+      "model": "vaporeora:block/retort_lit",
+      "y": 270
+    },
+    "facing=west,broken=true,lit=false": {
+      "model": "vaporeora:block/retort_broken",
+      "y": 270
+    },
+    "facing=west,broken=true,lit=true": {
+      "model": "vaporeora:block/retort_broken",
+      "y": 270
+    }
+  }
+}

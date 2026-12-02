@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "vaporeora:micelle/iron"
+    },
+    {
+      "item": "vaporeora:micelle/iron"
+    },
+    {
+      "item": "vaporeora:micelle/iron"
+    },
+    {
+      "item": "vaporeora:micelle/iron"
+    },
+    {
+      "item": "vaporeora:micelle/iron"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "vaporeora:large_micelle/iron"
+  }
+}

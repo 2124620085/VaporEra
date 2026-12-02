@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SFS",
+    "FFF",
+    "SFS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:sands/silica"
+    },
+    "F": {
+      "item": "tfc:ceramic/fire_brick"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "vaporeora:acid_converter_lining"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "vaporeora:fertilizer_pipe",
+    "vaporeora:fertigation_tank",
+    "vaporeora:drip_emitter",
+    "vaporeora:greenhouse_port"
+  ]
+}

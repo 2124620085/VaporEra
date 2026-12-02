@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "CBC",
+    "LLL"
+  ],
+  "key": {
+    "C": {
+      "item": "tfc:metal/ingot/copper"
+    },
+    "B": {
+      "item": "tfc:burlap_cloth"
+    },
+    "L": {
+      "item": "tfc:wood/lumber/oak"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "vaporeora:air_vent"
+  }
+}

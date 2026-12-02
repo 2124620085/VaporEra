@@ -1,0 +1,31 @@
+{
+  "type": "tfc:barrel_sealed",
+  "duration": 12000,
+  "input_fluid": {
+    "amount": 1000,
+    "fluid": "tfc:salt_water"
+  },
+  "input_item": {
+    "type": "tfc:and",
+    "children": [
+      {
+        "item": "firmalife:food/dehydrated_soybeans"
+      },
+      {
+        "type": "tfc:not_rotten"
+      }
+    ],
+    "count": 1
+  },
+  "output_item": {
+    "modifiers": [
+      {
+        "type": "tfc:copy_food"
+      }
+    ],
+    "stack": {
+      "count": 1,
+      "id": "firmalife:food/soy_mixture"
+    }
+  }
+}

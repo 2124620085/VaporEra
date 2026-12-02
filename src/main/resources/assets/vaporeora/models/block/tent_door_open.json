@@ -1,0 +1,20 @@
+{
+  "textures": {
+    "particle": "vaporeora:block/tent_door",
+    "door": "vaporeora:block/tent_door"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [4, 16, 16],
+      "faces": {
+        "north": { "uv": [0, 0, 16, 16], "texture": "#door" },
+        "east": { "uv": [0, 0, 16, 16], "texture": "#door" },
+        "south": { "uv": [0, 0, 16, 16], "texture": "#door" },
+        "west": { "uv": [0, 0, 16, 16], "texture": "#door" },
+        "up": { "uv": [0, 0, 16, 16], "texture": "#door" },
+        "down": { "uv": [0, 0, 16, 16], "texture": "#door" }
+      }
+    }
+  ]
+}

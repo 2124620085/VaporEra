@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "tfc:metal/sheet/steel"
+    },
+    "B": {
+      "item": "tfc:brass_mechanisms"
+    },
+    "G": {
+      "item": "tfc:lamp_glass"
+    }
+  },
+  "pattern": [
+    " S ",
+    "BGB",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "vaporeora:oil_filler"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Knife Quenching and Butchering Traits",
+  "category": "vaporeora:metalworking",
+  "icon": "tfc:metal/knife/steel",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "tfc:metal/knife/steel",
+      "title": "Choose a Quenching Fluid",
+      "text": "Fresh, spring, or salt water gives a knife $(thing)Cutting$(). Plant oil or tallow gives it $(thing)Skinning$(). A knife can hold only one trait.$(br2)Stone and obsidian knives cannot be quenched."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Quench in a Barrel",
+      "text": "Heat the knife to forging temperature: about 648°C for copper, 570°C for bronze, and 920°C for wrought iron or steel. Hold right-click on an unsealed TFC barrel of quenching fluid until the knife reaches 100°C. The barrel screen does not open."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Cooling Rates",
+      "text": "Each cooling step removes 120°C in fresh or spring water, 90°C in salt water, 45°C in plant oil, or 30°C in tallow. Keep holding to cool further.$(br2)You can also throw a knife at forging temperature into a matching liquid block to quench it instantly."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Butchering Rewards",
+      "text": "Each successful cut has a 40% base chance for extra raw meat with Cutting or extra fat with Skinning.$(br2)Only at a butcher's block does Skinning roll separately for hides. A small hide has a 30% chance to become medium and a 10% chance to become large. A medium hide has a 40% chance to become large. A large hide has a 40% chance to yield an extra small hide."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Change a Trait",
+      "text": "Check the knife tooltip. To replace the trait, reheat the knife and quench it in the other kind of fluid. A knife undergoing $(l:vaporeora:metalworking/carbon_treatment)carburizing or tempering$() or $(l:vaporeora:metalworking/clay_edge)clay edge finishing$() cannot gain a quench trait until the treatment is finished."
+    }
+  ]
+}

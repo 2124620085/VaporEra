@@ -1,0 +1,34 @@
+{
+  "name": "覆泥开刃",
+  "category": "vaporeora:metalworking",
+  "icon": "tfc:fire_clay",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "tfc:fire_clay",
+      "title": "用途：强化刀刃和工具",
+      "text": "有热量定义的金属工具可覆泥开刃。剑和刀获得$(thing)锋利$()，其他工具获得$(thing)效率$()。泥料决定附魔等级。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "1. 选择泥料并覆泥",
+      "text": "主手持工具，副手持泥料，右键任意 TFC 砧。消耗 1 份泥料：$(br)$(li)黏土球 → I$(li)高岭土 → II$(li)耐火黏土 → III"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "2. 加热并淬火",
+      "text": "把覆泥工具烧到锻造温度，对装有淬火液的未密封木桶长按右键。降到 100°C 时，物品提示显示“已淬火”。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "3. 砧上开刃",
+      "text": "工具低于 210°C 时，主手持工具右键任意 TFC 砧，无需副手材料。开刃后泥层消失，获得对应的附魔。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "升级与排错",
+      "text": "想提高等级，可以用更高级的泥料重做。刀上有泥层时，要先完成开刃，才能获得$(l:vaporeora:metalworking/knife_quenching)剥制或切割$()词条。"
+    }
+  ]
+}

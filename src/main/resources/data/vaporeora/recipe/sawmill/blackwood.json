@@ -1,0 +1,7 @@
+{
+  "type": "vaporeora:sawmill",
+  "ingredient": {"tag": "tfc:blackwood_logs"},
+  "result": {"id": "tfc:wood/lumber/blackwood", "count": 8},
+  "duration": 100,
+  "residue": {"id": "vaporeora:wood_chips"}
+}

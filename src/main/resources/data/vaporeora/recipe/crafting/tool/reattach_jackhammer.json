@@ -1,0 +1,25 @@
+{
+  "type": "tfc:advanced_shapeless_crafting",
+  "ingredients": [
+    {
+      "item": "vaporeora:headless_jackhammer"
+    },
+    {
+      "item": "vaporeora:jackhammer_head"
+    }
+  ],
+  "primary_ingredient": {
+    "item": "vaporeora:jackhammer_head"
+  },
+  "result": {
+    "modifiers": [
+      {
+        "type": "tfc:copy_forging_bonus"
+      }
+    ],
+    "stack": {
+      "count": 1,
+      "id": "vaporeora:jackhammer"
+    }
+  }
+}

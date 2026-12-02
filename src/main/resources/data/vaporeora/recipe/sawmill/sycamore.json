@@ -1,0 +1,7 @@
+{
+  "type": "vaporeora:sawmill",
+  "ingredient": {"tag": "tfc:sycamore_logs"},
+  "result": {"id": "tfc:wood/lumber/sycamore", "count": 8},
+  "duration": 100,
+  "residue": {"id": "vaporeora:wood_chips"}
+}

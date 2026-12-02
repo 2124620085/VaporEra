@@ -1,0 +1,39 @@
+{
+  "name": "动物脂肪与灯油",
+  "category": "vaporeora:animal_byproducts",
+  "icon": "vaporeora:animal_fat",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "vaporeora:animal_fat",
+      "title": "从脂肪到灯油",
+      "text": "屠宰所得的动物脂肪可以熬成动物脂，再精炼成更耐烧的灯油。带$(l:vaporeora:metalworking/knife_quenching)剥制词条$()的小刀有机会额外切出脂肪。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "1. 熬制动物脂",
+      "text": "在 TFC 锅里加入 1000 mB 水和 5 份动物脂肪，加热到 600°C，烹煮 2400 tick。产出 1000 mB 动物脂。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "2. 精炼脂油",
+      "text": "在锅里加入 1000 mB 动物脂和 1 份木炭粉，加热到 600°C，烹煮 1200 tick。产出 1000 mB 精炼脂油。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "3. 给灯加油",
+      "text": "用装有精炼脂油的桶右键 TFC 金属灯。灯默认可装 250 mB。精炼脂油也可用桶、储罐或木桶储存。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "燃烧时长",
+      "text": "每 mB 燃料的燃烧时间：$(br)$(li)精炼脂油：9600 tick$(li)橄榄油：7200 tick$(li)大豆油：7000 tick$(li)菜籽油：6000 tick$(li)动物脂：2400 tick"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "另一用途：蜡烛",
+      "text": "在木桶里将 40 mB 动物脂与 1 份线密封处理，可制作 TFC 蜡烛。不必先把动物脂精炼成灯油。"
+    }
+  ]
+}

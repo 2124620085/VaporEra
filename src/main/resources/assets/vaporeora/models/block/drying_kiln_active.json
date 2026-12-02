@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "firmalife:block/brick_oven_side",
+    "down": "firmalife:block/brick_oven_bottom",
+    "up": "firmalife:block/brick_oven_top",
+    "north": "firmalife:block/brick_oven_surface",
+    "south": "firmalife:block/brick_oven_side",
+    "east": "firmalife:block/brick_oven_side",
+    "west": "firmalife:block/brick_oven_side"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 16, 16],
+      "faces": {
+        "down": {"texture": "#down", "cullface": "down"},
+        "up": {"texture": "#up", "cullface": "up"},
+        "north": {"texture": "#north", "cullface": "north"},
+        "south": {"texture": "#south", "cullface": "south"},
+        "west": {"texture": "#west", "cullface": "west"},
+        "east": {"texture": "#east", "cullface": "east"}
+      }
+    }
+  ]
+}

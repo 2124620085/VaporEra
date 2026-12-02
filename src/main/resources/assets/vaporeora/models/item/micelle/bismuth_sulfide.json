@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "vaporeora:item/micelle/bismuth_sulfide"
+  }
+}

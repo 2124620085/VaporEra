@@ -1,0 +1,5 @@
+{
+  "multipart": [
+    { "apply": { "model": "vaporeora:block/carcass_part" } }
+  ]
+}

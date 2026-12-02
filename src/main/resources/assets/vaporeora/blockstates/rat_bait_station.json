@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "filled=false": {
+      "model": "vaporeora:block/rat_bait_station"
+    },
+    "filled=true": {
+      "model": "vaporeora:block/rat_bait_station_filled"
+    }
+  }
+}

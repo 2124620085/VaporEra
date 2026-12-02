@@ -1,0 +1,21 @@
+{
+  "type": "firmalife:mixing_bowl",
+  "item_ingredients": [
+    {
+      "item": "vaporeora:biscuit_dough"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "vaporeora:dried_fish"
+    },
+    {
+      "tag": "firmalife:foods/raw_eggs"
+    }
+  ],
+  "result_item": {
+    "count": 2,
+    "id": "vaporeora:travel_biscuit_dough"
+  }
+}

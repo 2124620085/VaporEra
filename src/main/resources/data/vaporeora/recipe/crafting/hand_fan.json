@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ICI",
+    "CWC",
+    " L "
+  ],
+  "key": {
+    "I": {
+      "tag": "c:ingots/wrought_iron"
+    },
+    "C": {
+      "item": "tfc:metal/ingot/copper"
+    },
+    "W": {
+      "item": "tfc:wood/lumber/oak"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "vaporeora:hand_fan"
+  }
+}

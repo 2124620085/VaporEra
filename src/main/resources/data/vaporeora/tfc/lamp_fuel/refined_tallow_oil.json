@@ -1,0 +1,7 @@
+{
+  "burn_rate": 9600,
+  "fluid": {
+    "fluid": "vaporeora:refined_tallow_oil"
+  },
+  "lamps": "#tfc:lamps"
+}

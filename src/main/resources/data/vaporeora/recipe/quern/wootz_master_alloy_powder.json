@@ -1,0 +1,5 @@
+{
+  "type": "tfc:quern",
+  "ingredient": { "item": "vaporeora:wootz_master_alloy" },
+  "result": { "id": "vaporeora:wootz_master_alloy_powder", "count": 1 }
+}

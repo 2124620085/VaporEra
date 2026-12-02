@@ -1,0 +1,12 @@
+{
+  "type": "vaporeora:roasting",
+  "ingredient": {
+    "item": "tfc:powder/malachite"
+  },
+  "result": {
+    "id": "vaporeora:powder/copper_oxide",
+    "count": 1
+  },
+  "time": 200,
+  "min_air_tier": 1
+}

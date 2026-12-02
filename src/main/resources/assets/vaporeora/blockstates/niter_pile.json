@@ -1,0 +1,31 @@
+{
+  "variants": {
+    "stage=0": {
+      "model": "vaporeora:block/niter_pile_0"
+    },
+    "stage=1": {
+      "model": "vaporeora:block/niter_pile_1"
+    },
+    "stage=2": {
+      "model": "vaporeora:block/niter_pile_2"
+    },
+    "stage=3": {
+      "model": "vaporeora:block/niter_pile_3"
+    },
+    "stage=4": {
+      "model": "vaporeora:block/niter_pile_4"
+    },
+    "stage=5": {
+      "model": "vaporeora:block/niter_pile_5"
+    },
+    "stage=6": {
+      "model": "vaporeora:block/niter_pile_6"
+    },
+    "stage=7": {
+      "model": "vaporeora:block/niter_pile_7"
+    },
+    "stage=8": {
+      "model": "vaporeora:block/niter_pile_8"
+    }
+  }
+}

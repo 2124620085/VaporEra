@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/bucket",
+    "layer1": "vaporeora:item/liquid_fertilizer_bucket_overlay"
+  }
+}

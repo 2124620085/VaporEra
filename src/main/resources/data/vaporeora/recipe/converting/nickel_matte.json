@@ -1,0 +1,18 @@
+{
+  "type": "vaporeora:converting",
+  "ingredient": {
+    "item": "vaporeora:nickel_matte"
+  },
+  "input_count": 10,
+  "min_air_tier": 1,
+  "temperature": 900.0,
+  "time": 300,
+  "result_item": {
+    "id": "vaporeora:powder/nickel_oxide",
+    "count": 20
+  },
+  "hazard": "sulfur_dioxide",
+  "gas": 1000,
+  "dust": "iron",
+  "dust_count": 8
+}

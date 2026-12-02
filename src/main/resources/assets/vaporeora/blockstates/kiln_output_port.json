@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=true": {
+      "model": "vaporeora:block/kiln_output_port"
+    },
+    "active=false": {
+      "model": "vaporeora:block/kiln_output_port_off"
+    }
+  }
+}

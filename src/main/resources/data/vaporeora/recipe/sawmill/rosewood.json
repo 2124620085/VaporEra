@@ -1,0 +1,7 @@
+{
+  "type": "vaporeora:sawmill",
+  "ingredient": {"tag": "tfc:rosewood_logs"},
+  "result": {"id": "tfc:wood/lumber/rosewood", "count": 8},
+  "duration": 100,
+  "residue": {"id": "vaporeora:wood_chips"}
+}

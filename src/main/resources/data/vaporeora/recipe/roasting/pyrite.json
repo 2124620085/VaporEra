@@ -1,0 +1,15 @@
+{
+  "type": "vaporeora:roasting",
+  "ingredient": {
+    "item": "tfc:powder/pyrite"
+  },
+  "result": {
+    "id": "vaporeora:iron_calcine",
+    "count": 1
+  },
+  "time": 200,
+  "min_air_tier": 1,
+  "hazard": "sulfur_dioxide",
+  "dust": "iron",
+  "dust_count": 8
+}

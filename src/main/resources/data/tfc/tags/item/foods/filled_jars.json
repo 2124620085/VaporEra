@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "vaporeora:dairy_can",
+    "vaporeora:meat_can",
+    "vaporeora:vegetable_can",
+    "vaporeora:bread_can",
+    "vaporeora:fruit_can"
+  ]
+}

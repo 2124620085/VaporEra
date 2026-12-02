@@ -1,0 +1,30 @@
+{
+  "type": "tfc:advanced_shaped_crafting",
+  "key": {
+    "X": {
+      "item": "vaporeora:chainsaw_head"
+    },
+    "S": {
+      "tag": "c:rods/wooden"
+    },
+    "B": {
+      "item": "tfc:brass_mechanisms"
+    }
+  },
+  "pattern": [
+    "X",
+    "S",
+    "B"
+  ],
+  "result": {
+    "modifiers": [
+      {
+        "type": "tfc:copy_forging_bonus"
+      }
+    ],
+    "stack": {
+      "count": 1,
+      "id": "vaporeora:chainsaw"
+    }
+  }
+}

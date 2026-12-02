@@ -1,0 +1,20 @@
+{
+  "type": "tfc:sewing",
+  "result": {
+    "count": 1,
+    "id": "tfcambiental:wool_boots"
+  },
+  "squares": [
+    "WWWWWWWW",
+    "WWWWWWWW",
+    "WWWWWWWW",
+    "WWWWWWWW"
+  ],
+  "stitches": [
+    "   #     ",
+    "   #     ",
+    "   ##### ",
+    "        #",
+    "         "
+  ]
+}

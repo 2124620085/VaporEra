@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "vaporeora:block/metal_condenser"
+    },
+    "facing=east": {
+      "model": "vaporeora:block/metal_condenser",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "vaporeora:block/metal_condenser",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "vaporeora:block/metal_condenser",
+      "y": 270
+    }
+  }
+}

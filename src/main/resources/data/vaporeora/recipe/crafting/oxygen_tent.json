@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "BLB",
+    "L L",
+    "BIB"
+  ],
+  "key": {
+    "B": {
+      "item": "tfc:burlap_cloth"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "I": {
+      "tag": "c:ingots/wrought_iron"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "vaporeora:oxygen_tent"
+  }
+}

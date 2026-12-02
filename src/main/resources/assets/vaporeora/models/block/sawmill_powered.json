@@ -1,0 +1,4 @@
+{
+  "parent": "vaporeora:block/sawmill",
+  "textures": {"lamp": "minecraft:block/redstone_lamp_on"}
+}

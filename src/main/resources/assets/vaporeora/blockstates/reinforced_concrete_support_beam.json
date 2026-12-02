@@ -1,0 +1,25 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "vaporeora:block/wood/support/reinforced_concrete_beam"
+      }
+    },
+    {
+      "when": { "north": true },
+      "apply": { "model": "vaporeora:block/wood/support/reinforced_concrete_beam_connection", "y": 270 }
+    },
+    {
+      "when": { "east": true },
+      "apply": { "model": "vaporeora:block/wood/support/reinforced_concrete_beam_connection" }
+    },
+    {
+      "when": { "south": true },
+      "apply": { "model": "vaporeora:block/wood/support/reinforced_concrete_beam_connection", "y": 90 }
+    },
+    {
+      "when": { "west": true },
+      "apply": { "model": "vaporeora:block/wood/support/reinforced_concrete_beam_connection", "y": 180 }
+    }
+  ]
+}

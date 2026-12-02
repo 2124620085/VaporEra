@@ -1,0 +1,20 @@
+{
+  "type": "tfc:pot",
+  "duration": 6000,
+  "temperature": 300.0,
+  "fluid_ingredient": {
+    "amount": 1000,
+    "fluid": "minecraft:water"
+  },
+  "ingredients": [
+    { "item": "vaporeora:potash" },
+    { "item": "vaporeora:potash" },
+    { "item": "vaporeora:potash" },
+    { "item": "tfc:powder/wood_ash" },
+    { "tag": "c:foods/flour" }
+  ],
+  "fluid_output": {
+    "amount": 1000,
+    "id": "vaporeora:potassium_fertilizer"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "forging_temperature": 252.0,
+  "heat_capacity": 1.0,
+  "ingredient": {
+    "item": "vaporeora:powder/zinc_bloom"
+  },
+  "welding_temperature": 336.0
+}

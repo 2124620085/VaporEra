@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "vaporeora:kiln_fragment/copper",
+    "vaporeora:kiln_fragment/iron",
+    "vaporeora:kiln_fragment/tin",
+    "vaporeora:kiln_fragment/bismuth",
+    "vaporeora:kiln_fragment/zinc",
+    "vaporeora:kiln_fragment/nickel"
+  ]
+}

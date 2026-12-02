@@ -1,0 +1,51 @@
+{
+  "type": "tfc:barrel_sealed",
+  "duration": 3600,
+  "input_fluid": {
+    "amount": 125,
+    "fluid": "tfc:vinegar"
+  },
+  "input_item": {
+    "type": "tfc:and",
+    "children": [
+      {
+        "tag": "c:foods/vegetable"
+      },
+      {
+        "type": "tfc:not_rotten"
+      },
+      {
+        "type": "tfc:has_trait",
+        "trait": "tfc:brined"
+      },
+      {
+        "type": "tfc:lacks_trait",
+        "trait": "tfc:pickled"
+      },
+      {
+        "type": "tfc:lacks_trait",
+        "trait": "vaporeora:dried"
+      },
+      {
+        "type": "tfc:lacks_trait",
+        "trait": "firmalife:dried"
+      },
+      {
+        "type": "tfc:lacks_trait",
+        "trait": "vaporeora:dehydrated_pickled"
+      }
+    ],
+    "count": 1
+  },
+  "output_item": {
+    "modifiers": [
+      {
+        "type": "tfc:copy_input"
+      },
+      {
+        "type": "tfc:add_trait",
+        "trait": "tfc:pickled"
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "vaporeora:hammer_anvil",
+  "input": {
+    "item": "vaporeora:kiln_briquette/tin"
+  },
+  "tool": {
+    "tag": "c:tools/hammer"
+  },
+  "byproduct": {
+    "count": 1,
+    "id": "tfc:powder/magnetite"
+  },
+  "tool_damage": 1,
+  "hits": 3,
+  "rounds": 3,
+  "round_slag": {
+    "metal": "tin",
+    "metal_mb": 0,
+    "source": "kiln"
+  },
+  "round_byproduct_chance": 0.5,
+  "result": {
+    "count": 1,
+    "id": "vaporeora:kiln_fragment/tin"
+  }
+}

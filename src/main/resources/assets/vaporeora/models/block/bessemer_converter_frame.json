@@ -1,0 +1,21 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "tfc:block/metal/smooth/steel",
+    "steel": "tfc:block/metal/smooth/steel"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 16, 16],
+      "faces": {
+        "down": { "texture": "#steel", "cullface": "down" },
+        "up": { "texture": "#steel", "cullface": "up" },
+        "north": { "texture": "#steel", "cullface": "north" },
+        "south": { "texture": "#steel", "cullface": "south" },
+        "west": { "texture": "#steel", "cullface": "west" },
+        "east": { "texture": "#steel", "cullface": "east" }
+      }
+    }
+  ]
+}

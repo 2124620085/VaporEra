@@ -1,0 +1,13 @@
+{
+  "ingredient": [
+    {
+      "item": "vaporeora:metal/fishing_net_head/black_bronze"
+    },
+    {
+      "item": "vaporeora:metal/fishing_net/black_bronze"
+    }
+  ],
+  "heat_capacity": 2.857143,
+  "forging_temperature": 642,
+  "welding_temperature": 856
+}

@@ -1,0 +1,17 @@
+{
+  "type": "vaporeora:roasting",
+  "ingredient": {
+    "item": "tfc:powder/hematite"
+  },
+  "result": {
+    "id": "tfc:powder/magnetite",
+    "count": 2
+  },
+  "secondary_result": {
+    "id": "tfc:powder/magnetite",
+    "count": 1
+  },
+  "secondary_chance": 0.5,
+  "time": 200,
+  "min_air_tier": 1
+}

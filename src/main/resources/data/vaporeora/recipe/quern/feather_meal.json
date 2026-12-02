@@ -1,0 +1,10 @@
+{
+  "type": "tfc:quern",
+  "ingredient": {
+    "item": "vaporeora:dried_feather"
+  },
+  "result": {
+    "count": 1,
+    "id": "vaporeora:feather_meal"
+  }
+}

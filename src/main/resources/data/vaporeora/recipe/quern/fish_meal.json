@@ -1,0 +1,10 @@
+{
+  "type": "tfc:quern",
+  "ingredient": {
+    "item": "vaporeora:fish_bundle"
+  },
+  "result": {
+    "count": 1,
+    "id": "vaporeora:fish_meal"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "vaporeora:block/wood/support/copper_pillar"
+      }
+    },
+    {
+      "when": { "north": true },
+      "apply": { "model": "vaporeora:block/wood/support/copper_pillar_connection", "y": 270 }
+    },
+    {
+      "when": { "east": true },
+      "apply": { "model": "vaporeora:block/wood/support/copper_pillar_connection" }
+    },
+    {
+      "when": { "south": true },
+      "apply": { "model": "vaporeora:block/wood/support/copper_pillar_connection", "y": 90 }
+    },
+    {
+      "when": { "west": true },
+      "apply": { "model": "vaporeora:block/wood/support/copper_pillar_connection", "y": 180 }
+    }
+  ]
+}

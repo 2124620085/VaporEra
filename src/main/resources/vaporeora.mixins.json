@@ -1,0 +1,38 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.vaporeora.vaporeoramod.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "CarcassDeathMixin",
+    "HorizontalSupportBlockMixin",
+    "DrinkableMixin",
+    "ClimateMixin",
+    "FarmlandTooltipMixin",
+    "CropHelpersGrowthMixin",
+    "CropClimateBypassMixin",
+    "CropYieldProviderMixin",
+    "TickCounterGrowthMixin",
+    "SeasonalPlantGrowthMixin",
+    "SeasonalPlantSeasonMixin",
+    "StationaryBushSeasonGrowthMixin",
+    "BananaPlantSeasonGrowthMixin",
+    "FruitTreeSaplingSeasonMixin",
+    "FruitTreeBranchSeasonMixin",
+    "PickableCropYieldMixin",
+    "PickableClimbingCropYieldMixin",
+    "IceCellarShelfMixin",
+    "IceCellarHangerMixin",
+    "IceCellarSlotMixin",
+    "IceCellarContainerMixin",
+    "IceCellarMenuMixin",
+    "IceCellarInventoryDropMixin",
+    "FirmalifeDryingPreserveMixin",
+    "FirmalifeDryingMatMixin",
+    "FirmalifeSimpleItemRecipeAccessor"
+  ],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

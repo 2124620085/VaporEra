@@ -1,0 +1,7 @@
+{
+  "type": "vaporeora:sawmill",
+  "ingredient": {"tag": "tfc:kapok_logs"},
+  "result": {"id": "tfc:wood/lumber/kapok", "count": 8},
+  "duration": 100,
+  "residue": {"id": "vaporeora:wood_chips"}
+}

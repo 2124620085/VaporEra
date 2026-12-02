@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "tfc:block/trip_hammer",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "tfc:block/trip_hammer"
+    },
+    "facing=south": {
+      "model": "tfc:block/trip_hammer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "tfc:block/trip_hammer",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "I I",
+    "ICI",
+    "I I"
+  ],
+  "key": {
+    "I": {
+      "tag": "c:ingots/wrought_iron"
+    },
+    "C": {
+      "item": "tfc:metal/ingot/copper"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "vaporeora:smoke_pipe"
+  }
+}

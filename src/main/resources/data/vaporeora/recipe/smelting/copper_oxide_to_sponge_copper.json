@@ -1,0 +1,28 @@
+{
+  "type": "vaporeora:smelting",
+  "ingredient": {
+    "item": "vaporeora:powder/copper_oxide"
+  },
+  "input_count": 12,
+  "reductant": {
+    "tag": "vaporeora:smelter_reductant"
+  },
+  "reductant_count": 4,
+  "flux": {
+    "tag": "vaporeora:smelter_flux"
+  },
+  "flux_count": 2,
+  "min_air_tier": 2,
+  "temperature": 1100.0,
+  "time": 300,
+  "result_item": {
+    "id": "vaporeora:sponge_copper",
+    "count": 1
+  },
+  "slag": {
+    "metal": "copper",
+    "metal_mb": 20,
+    "source": "oxide",
+    "count": 1
+  }
+}

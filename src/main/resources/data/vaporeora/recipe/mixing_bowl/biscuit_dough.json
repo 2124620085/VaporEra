@@ -1,0 +1,30 @@
+{
+  "type": "firmalife:mixing_bowl",
+  "fluid_ingredients": {
+    "amount": 100,
+    "tag": "firmalife:oils"
+  },
+  "item_ingredients": [
+    {
+      "type": "tfc:and",
+      "children": [
+        {
+          "tag": "c:foods/flour"
+        },
+        {
+          "type": "tfc:not_rotten"
+        }
+      ]
+    },
+    {
+      "item": "vaporeora:roasted_bean_flour"
+    },
+    {
+      "item": "tfc:powder/salt"
+    }
+  ],
+  "result_item": {
+    "count": 4,
+    "id": "vaporeora:biscuit_dough"
+  }
+}

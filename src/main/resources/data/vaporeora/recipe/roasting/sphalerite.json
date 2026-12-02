@@ -1,0 +1,15 @@
+{
+  "type": "vaporeora:roasting",
+  "ingredient": {
+    "item": "tfc:powder/sphalerite"
+  },
+  "result": {
+    "id": "vaporeora:zinc_calcine",
+    "count": 1
+  },
+  "time": 200,
+  "min_air_tier": 1,
+  "hazard": "zinc_fume",
+  "dust": "zinc",
+  "dust_count": 8
+}

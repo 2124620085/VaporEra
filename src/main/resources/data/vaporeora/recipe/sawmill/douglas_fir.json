@@ -1,0 +1,7 @@
+{
+  "type": "vaporeora:sawmill",
+  "ingredient": {"tag": "tfc:douglas_fir_logs"},
+  "result": {"id": "tfc:wood/lumber/douglas_fir", "count": 8},
+  "duration": 100,
+  "residue": {"id": "vaporeora:wood_chips"}
+}

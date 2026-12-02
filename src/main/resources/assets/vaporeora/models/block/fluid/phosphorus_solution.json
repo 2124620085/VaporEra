@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "particle": "vaporeora:block/liquid_fertilizer_still",
+    "flow": "vaporeora:block/liquid_fertilizer_flow"
+  }
+}

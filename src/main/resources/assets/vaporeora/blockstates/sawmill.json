@@ -1,0 +1,16 @@
+{
+  "multipart": [
+    {"when":{"half":"upper","facing":"north"},"apply":{"model":"vaporeora:block/sawmill_table"}},
+    {"when":{"half":"upper","facing":"east"},"apply":{"model":"vaporeora:block/sawmill_table","y":90}},
+    {"when":{"half":"upper","facing":"south"},"apply":{"model":"vaporeora:block/sawmill_table","y":180}},
+    {"when":{"half":"upper","facing":"west"},"apply":{"model":"vaporeora:block/sawmill_table","y":270}},
+    {"when":{"half":"lower","facing":"north","powered":"false"},"apply":{"model":"vaporeora:block/sawmill"}},
+    {"when":{"half":"lower","facing":"east","powered":"false"},"apply":{"model":"vaporeora:block/sawmill","y":90}},
+    {"when":{"half":"lower","facing":"south","powered":"false"},"apply":{"model":"vaporeora:block/sawmill","y":180}},
+    {"when":{"half":"lower","facing":"west","powered":"false"},"apply":{"model":"vaporeora:block/sawmill","y":270}},
+    {"when":{"half":"lower","facing":"north","powered":"true"},"apply":{"model":"vaporeora:block/sawmill_powered"}},
+    {"when":{"half":"lower","facing":"east","powered":"true"},"apply":{"model":"vaporeora:block/sawmill_powered","y":90}},
+    {"when":{"half":"lower","facing":"south","powered":"true"},"apply":{"model":"vaporeora:block/sawmill_powered","y":180}},
+    {"when":{"half":"lower","facing":"west","powered":"true"},"apply":{"model":"vaporeora:block/sawmill_powered","y":270}}
+  ]
+}

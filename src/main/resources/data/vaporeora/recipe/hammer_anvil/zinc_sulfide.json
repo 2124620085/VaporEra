@@ -1,0 +1,26 @@
+{
+  "type": "vaporeora:hammer_anvil",
+  "input": {
+    "item": "vaporeora:kiln_briquette/zinc_sulfide"
+  },
+  "tool": {
+    "tag": "c:tools/hammer"
+  },
+  "byproduct": {
+    "count": 1,
+    "id": "vaporeora:powder/lead_oxide"
+  },
+  "tool_damage": 1,
+  "hits": 3,
+  "rounds": 3,
+  "round_slag": {
+    "metal": "zinc",
+    "metal_mb": 0,
+    "source": "kiln"
+  },
+  "round_byproduct_chance": 0.5,
+  "result": {
+    "count": 20,
+    "id": "vaporeora:powder/zinc_bloom"
+  }
+}

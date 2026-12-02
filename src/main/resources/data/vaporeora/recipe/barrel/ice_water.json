@@ -1,0 +1,16 @@
+{
+  "type": "tfc:barrel_sealed",
+  "duration": 2400,
+  "input_fluid": {
+    "amount": 1000,
+    "fluid": "minecraft:water"
+  },
+  "input_item": {
+    "count": 1,
+    "item": "minecraft:packed_ice"
+  },
+  "output_fluid": {
+    "amount": 1000,
+    "id": "vaporeora:ice_water"
+  }
+}

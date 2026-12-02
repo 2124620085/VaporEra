@@ -1,0 +1,7 @@
+{
+  "parent": "vaporeora:block/charcoal_kiln_base",
+  "textures": {
+    "base": "minecraft:block/bricks",
+    "overlay": "vaporeora:block/charcoal_kiln_door"
+  }
+}

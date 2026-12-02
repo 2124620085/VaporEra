@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CSC",
+    "SFS",
+    "CSC"
+  ],
+  "key": {
+    "C": {
+      "item": "tfc:metal/sheet/copper"
+    },
+    "S": {
+      "item": "minecraft:stone"
+    },
+    "F": {
+      "item": "tfc:brass_mechanisms"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "vaporeora:firebox"
+  }
+}

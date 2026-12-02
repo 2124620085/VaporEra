@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_table",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "tfc:entities/dromedary_camel"
+    }
+  ],
+  "table": "vaporeora:entities/butcher/equine_camelid"
+}

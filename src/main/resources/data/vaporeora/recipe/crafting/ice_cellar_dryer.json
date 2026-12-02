@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ICI",
+    "CFC",
+    "ISI"
+  ],
+  "key": {
+    "I": {
+      "item": "tfc:metal/sheet/wrought_iron"
+    },
+    "C": {
+      "item": "tfc:metal/sheet/copper"
+    },
+    "F": {
+      "item": "minecraft:charcoal"
+    },
+    "S": {
+      "item": "firmalife:sealed_bricks"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "vaporeora:ice_cellar_dryer"
+  }
+}

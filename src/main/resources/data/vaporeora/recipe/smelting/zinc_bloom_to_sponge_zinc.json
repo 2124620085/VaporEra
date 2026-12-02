@@ -1,0 +1,28 @@
+{
+  "type": "vaporeora:smelting",
+  "ingredient": {
+    "item": "vaporeora:powder/zinc_bloom"
+  },
+  "input_count": 10,
+  "reductant": {
+    "tag": "vaporeora:smelter_reductant"
+  },
+  "reductant_count": 4,
+  "flux": {
+    "tag": "vaporeora:smelter_flux"
+  },
+  "flux_count": 1,
+  "min_air_tier": 2,
+  "temperature": 1100.0,
+  "time": 300,
+  "result_item": {
+    "id": "vaporeora:sponge_zinc",
+    "count": 1
+  },
+  "slag": {
+    "metal": "zinc",
+    "metal_mb": 10,
+    "source": "bloom",
+    "count": 1
+  }
+}

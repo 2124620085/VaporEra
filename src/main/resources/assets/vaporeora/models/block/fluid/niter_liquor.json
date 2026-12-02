@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "particle": "vaporeora:block/niter_liquor_still",
+    "flow": "vaporeora:block/niter_liquor_flow"
+  }
+}

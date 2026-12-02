@@ -1,0 +1,34 @@
+{
+  "name": "渗碳、硬化与回火",
+  "category": "vaporeora:metalworking",
+  "icon": "tfc:metal/sword/steel",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "tfc:metal/sword/steel",
+      "title": "用途：提高耐久",
+      "text": "锻铁和钢制工具可以通过渗碳、硬化和回火获得$(thing)耐久$()附魔，最高 III。铜和青铜工具请看$(l:vaporeora:metalworking/cold_working)铜合金冷锻$()。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "1. 渗碳",
+      "text": "主手拿烧到锻造温度的工具，副手拿木炭或木炭粉，右键任意 TFC 砧。消耗 1 份材料，获得耐久 I，物品提示显示“已渗碳”。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "2. 硬化",
+      "text": "再次将工具烧到锻造温度，对装有淬火液的未密封木桶长按右键。水、盐水、油、动物脂均可；降到 100°C 后完成硬化，不提升附魔等级。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "3. 回火两次",
+      "text": "将已硬化的工具烧到“非常热”（210–480°C），再在木桶中淬火。第一次升到耐久 II，第二次升到 III。$(br2)超过 480°C 再淬火只会重新硬化。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "如何确认进度",
+      "text": "物品提示显示处理阶段与回火次数。工具已有泥层时不能开始渗碳；需要锋利或效率时请看$(l:vaporeora:metalworking/clay_edge)覆泥开刃$()。"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "vaporeora:hammer_anvil",
+  "input": {
+    "item": "tfc:raw_iron_bloom"
+  },
+  "tool": {
+    "tag": "c:tools/hammer"
+  },
+  "hits": 3,
+  "rounds": 8,
+  "round_slag": {
+    "metal": "iron",
+    "metal_mb": 5,
+    "source": "sponge_iron"
+  },
+  "round_byproduct_chance": 0.5,
+  "min_temperature": 921.0,
+  "min_anvil_tier": 2,
+  "tool_damage": 1,
+  "result": {
+    "count": 1,
+    "id": "tfc:refined_iron_bloom"
+  }
+}

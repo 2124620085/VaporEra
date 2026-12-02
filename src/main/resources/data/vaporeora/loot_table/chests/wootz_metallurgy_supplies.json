@@ -1,0 +1,63 @@
+{
+    "pools":  [
+                  {
+                      "functions":  [
+                                        {
+                                            "function":  "minecraft:set_count",
+                                            "count":  {
+                                                          "min":  12,
+                                                          "type":  "minecraft:uniform",
+                                                          "max":  24
+                                                      }
+                                        }
+                                    ],
+                      "entries":  [
+                                      {
+                                          "name":  "minecraft:charcoal",
+                                          "type":  "minecraft:item"
+                                      }
+                                  ],
+                      "rolls":  1
+                  },
+                  {
+                      "functions":  [
+                                        {
+                                            "function":  "minecraft:set_count",
+                                            "count":  {
+                                                          "min":  4,
+                                                          "type":  "minecraft:uniform",
+                                                          "max":  8
+                                                      }
+                                        }
+                                    ],
+                      "entries":  [
+                                      {
+                                          "name":  "tfc:ore/normal_native_copper",
+                                          "type":  "minecraft:item"
+                                      },
+                                      {
+                                          "name":  "tfc:ore/normal_cassiterite",
+                                          "type":  "minecraft:item"
+                                      },
+                                      {
+                                          "name":  "tfc:ore/normal_sphalerite",
+                                          "type":  "minecraft:item"
+                                      },
+                                      {
+                                          "name":  "tfc:ore/normal_bismuthinite",
+                                          "type":  "minecraft:item"
+                                      },
+                                      {
+                                          "name":  "tfc:ore/normal_hematite",
+                                          "type":  "minecraft:item"
+                                      }
+                                  ],
+                      "rolls":  {
+                                    "min":  3,
+                                    "type":  "minecraft:uniform",
+                                    "max":  5
+                                }
+                  }
+              ],
+    "type":  "minecraft:chest"
+}

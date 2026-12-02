@@ -1,0 +1,75 @@
+### Gradle ###
+.gradle
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/**/build/
+
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/**/out/
+
+.run/
+
+### Eclipse ###
+.apt_generated
+.classpath
+.eclipse/
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/**/bin/
+
+### VS Code ###
+.vscode/
+
+### Mac OS ###
+.DS_Store
+
+### Minecraft Modding ###
+run/
+!**/src/**/run/
+**/src/generated/**/.cache/
+repo/
+!**/src/**/repo/
+
+### Local backups and scratch output ###
+/_cleanup_backup_*/
+/_feature_backup_*/
+/.tmp/
+/build-p4*.log
+/server-p4.log
+
+### Local-only material ###
+/.local/
+/.claude/
+/docs/用户专用计划/
+/tools/firmalifeenhance_decompiled/
+/tools/rcon_test.ps1
+/.env
+/.env.*
+!/.env.example
+
+### Blockbench work files and regenerable previews ###
+/blockbench-workspace/.bb/
+/blockbench-workspace/artifacts/
+/blockbench-workspace/logs/
+/blockbench-workspace/models/
+/references/models/bessemer_p4_preview/
+
+### Loose reports from one-off model checks ###
+/build_firebox*.json
+/render_firebox*.json
+/render_final.json
+/compost_audit.json
+
+### Local project maps (kept outside GitHub upload)
+/README.md
+/CODE_MAP.md
+/SOURCE_MAP.md

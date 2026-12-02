@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " C ",
+    "GTG",
+    " C "
+  ],
+  "key": {
+    "C": {
+      "item": "tfc:metal/ingot/copper"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "T": {
+      "item": "tfc:torch"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "vaporeora:safety_lamp"
+  }
+}

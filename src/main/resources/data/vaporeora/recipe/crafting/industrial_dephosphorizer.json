@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "vaporeora:converter_flux"
+    },
+    {
+      "item": "tfc:powder/soda_ash"
+    },
+    {
+      "item": "tfc:powder/lime"
+    },
+    {
+      "item": "tfc:powder/hematite"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "vaporeora:industrial_dephosphorizer"
+  }
+}

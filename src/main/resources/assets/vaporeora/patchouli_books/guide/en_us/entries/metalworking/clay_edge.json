@@ -1,0 +1,34 @@
+{
+  "name": "Clay Edge Finishing",
+  "category": "vaporeora:metalworking",
+  "icon": "tfc:fire_clay",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "tfc:fire_clay",
+      "title": "Purpose: A Better Edge",
+      "text": "Clay edge finishing works on metal tools with a heat definition. Swords and knives gain $(thing)Sharpness$(); other tools gain $(thing)Efficiency$(). The clay sets the level."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "1. Coat the Tool",
+      "text": "Hold the tool in your main hand and clay in your offhand. Right-click any TFC anvil to use one piece of clay:$(br)$(li)Clay ball → I$(li)Kaolin clay → II$(li)Fire clay → III"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "2. Heat and Quench",
+      "text": "Heat the coated tool to forging temperature. Hold right-click on an unsealed barrel of quenching fluid. At 100°C the tooltip shows that the tool is quenched."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "3. Finish on an Anvil",
+      "text": "Below 210°C, hold the tool and right-click any TFC anvil. No offhand material is needed. Finishing removes the clay and applies the enchantment."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Upgrades and Knife Traits",
+      "text": "Repeat with a higher grade of clay to upgrade the enchantment. Finish the coating before trying to give the knife $(l:vaporeora:metalworking/knife_quenching)Cutting or Skinning$()."
+    }
+  ]
+}

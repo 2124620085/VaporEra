@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "BCB",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "firmalife:sealed_bricks"
+    },
+    "B": {
+      "item": "tfc:brass_mechanisms"
+    },
+    "C": {
+      "item": "tfc:metal/sheet/copper"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "vaporeora:ice_cellar_controller"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "name": "compost_tower",
+  "format": "free",
+  "texture_size": [128, 128],
+  "default_color": "#4a3a28",
+  "save": true,
+  "bones": [
+    {
+      "name": "Root",
+      "pivot": [0, 0, 0],
+      "children": [
+        {
+          "name": "Base",
+          "pivot": [0, 0, 0],
+          "cubes": [
+            { "name": "plinth", "origin": [-8, 0, -8], "size": [16, 2, 16], "color": "#4a4a4a" },
+            { "name": "plinth_trim", "origin": [-8, 2, -8], "size": [16, 1, 16], "color": "#666666" },
+            { "name": "base_plate", "origin": [-7, 3, -7], "size": [14, 1, 14], "color": "#33373c" },
+            { "name": "ash_door", "origin": [-4, 0.4, -8.25], "size": [8, 2, 0.2], "color": "#2a2d31" },
+            { "name": "ash_handle", "origin": [-1, 1.1, -8.5], "size": [2, 0.5, 0.25], "color": "#c9a227" },
+            { "name": "ash_hinge_l", "origin": [-3.5, 1.7, -8.5], "size": [0.5, 0.5, 0.25], "color": "#c9a227" },
+            { "name": "ash_hinge_r", "origin": [3.0, 1.7, -8.5], "size": [0.5, 0.5, 0.25], "color": "#c9a227" }
+          ]
+        },
+        {
+          "name": "Firebox",
+          "pivot": [0, 0, 0],
+          "cubes": [
+            { "name": "fb_floor", "origin": [-7, 4, -7], "size": [14, 1, 14], "color": "#33373c" },
+            { "name": "fb_left", "origin": [-7, 5, -7], "size": [1, 5, 14], "color": "#33373c" },
+            { "name": "fb_right", "origin": [6, 5, -7], "size": [1, 5, 14], "color": "#33373c" },
+            { "name": "fb_back", "origin": [-6, 5, 6], "size": [12, 5, 1], "color": "#33373c" },
+            { "name": "fb_top", "origin": [-7, 10, -7], "size": [14, 1, 14], "color": "#4a4a4a" },
+            { "name": "fb_frame_bottom", "origin": [-6, 4.5, -7.4], "size": [12, 0.8, 0.4], "color": "#2a2d31" },
+            { "name": "fb_frame_top", "origin": [-6, 9.2, -7.4], "size": [12, 0.8, 0.4], "color": "#2a2d31" },
+            { "name": "fb_frame_left", "origin": [-6, 5.3, -7.4], "size": [0.8, 3.9, 0.4], "color": "#2a2d31" },
+            { "name": "fb_frame_right", "origin": [5.2, 5.3, -7.4], "size": [0.8, 3.9, 0.4], "color": "#2a2d31" },
+            { "name": "fb_ash", "origin": [-5.5, 5.0, -5.5], "size": [11, 0.15, 11], "color": "#2a2d31" },
+            { "name": "fb_grate_1", "origin": [-4.4, 5.2, -5], "size": [0.8, 0.4, 10], "color": "#33373c" },
+            { "name": "fb_grate_2", "origin": [-0.4, 5.2, -5], "size": [0.8, 0.4, 10], "color": "#33373c" },
+            { "name": "fb_grate_3", "origin": [3.6, 5.2, -5], "size": [0.8, 0.4, 10], "color": "#33373c" },
+            { "name": "fb_log_1", "origin": [-4, 5.65, -4.5], "size": [3, 1.2, 3], "color": "#2a2d31" },
+            { "name": "fb_log_2", "origin": [0.5, 5.65, -3.0], "size": [3.5, 1.0, 4], "color": "#2a2d31" },
+            { "name": "fb_ember_1", "origin": [-3.2, 6.9, -3.7], "size": [2, 0.8, 2], "color": "#ff6a00" },
+            { "name": "fb_ember_2", "origin": [1.2, 6.7, -2.3], "size": [2, 0.8, 2.5], "color": "#ff6a00" },
+            { "name": "fb_ember_3", "origin": [-0.5, 5.7, -4.8], "size": [2, 0.8, 1.5], "color": "#ff6a00" },
+            { "name": "fb_flame_1", "origin": [-1.5, 7.75, -3.0], "size": [1.5, 1.8, 1.5], "color": "#ffb347" },
+            { "name": "fb_flame_2", "origin": [2.5, 7.55, -1.0], "size": [1.0, 1.2, 1.0], "color": "#ffb347" },
+            { "name": "fb_back_glow", "origin": [-5, 5.5, 5.8], "size": [10, 3.5, 0.1], "color": "#7a1f00" },
+            { "name": "fb_back_ember", "origin": [-3, 5.8, 5.69], "size": [6, 1.5, 0.1], "color": "#ff6a00" },
+            { "name": "fb_bar_1", "origin": [-3, 5.3, -7.0], "size": [0.4, 3.9, 0.1], "color": "#2a2d31" },
+            { "name": "fb_bar_2", "origin": [-0.2, 5.3, -7.0], "size": [0.4, 3.9, 0.1], "color": "#2a2d31" },
+            { "name": "fb_bar_3", "origin": [2.6, 5.3, -7.0], "size": [0.4, 3.9, 0.1], "color": "#2a2d31" },
+            { "name": "fb_bar_h", "origin": [-5.2, 7.0, -7.1], "size": [10.4, 0.4, 0.1], "color": "#2a2d31" }
+          ]
+        },
+        {
+          "name": "Fermenter",
+          "pivot": [0, 0, 0],
+          "cubes": [
+            { "name": "body_lower", "origin": [-7, 11, -7], "size": [14, 5, 14], "color": "#4a3a28" },
+            { "name": "band_low_front", "origin": [-7.2, 13, -7.4], "size": [14.4, 1, 0.3], "color": "#b87333" },
+            { "name": "band_low_back_left", "origin": [-7.2, 13, 7.1], "size": [3.2, 1, 0.3], "color": "#b87333" },
+            { "name": "band_low_back_right", "origin": [4.0, 13, 7.1], "size": [3.2, 1, 0.3], "color": "#b87333" },
+            { "name": "hatch", "origin": [-4, 11.5, -7.7], "size": [8, 4, 0.4], "color": "#33373c" },
+            { "name": "hatch_window", "origin": [-2.5, 12.8, -7.9], "size": [5, 1.4, 0.2], "color": "#6b8f3a" },
+            { "name": "hatch_handle", "origin": [-1, 11.7, -7.95], "size": [2, 0.6, 0.25], "color": "#c9a227" },
+            { "name": "water_pipe", "origin": [7, 11, -2], "size": [1, 5, 4], "color": "#c9a227" },
+            { "name": "pipe_cap", "origin": [7.05, 15, -2.5], "size": [1.3, 0.8, 5], "color": "#b87333" },
+            { "name": "pipe_bracket", "origin": [6.5, 10.5, -2.5], "size": [1.8, 1, 5], "color": "#33373c" },
+            { "name": "pipe_brace", "origin": [6.5, 11.5, -0.4], "size": [1.8, 4, 0.8], "color": "#33373c" }
+          ]
+        },
+        {
+          "name": "Drive",
+          "pivot": [0, 0, 0],
+          "cubes": [
+            { "name": "fan_plate", "origin": [-4, 8, 7], "size": [8, 8, 0.6], "color": "#33373c" },
+            { "name": "fan_recess", "origin": [-2.5, 10, 7.6], "size": [5, 5, 0.2], "color": "#2a2d31" },
+            { "name": "fan_hub", "origin": [-1.5, 11.5, 7.85], "size": [3, 3, 0.5], "color": "#b87333" },
+            { "name": "axle", "origin": [-1.25, 11.75, 8.4], "size": [2.5, 2.5, 1.2], "color": "#c9a227" },
+            { "name": "axle_flange", "origin": [-2, 10.5, 8.3], "size": [4, 5, 0.2], "color": "#666666" },
+            { "name": "blade_top", "origin": [-2, 14.55, 7.9], "size": [4, 1.45, 0.35], "color": "#b87333" },
+            { "name": "blade_bottom", "origin": [-2, 10.0, 7.9], "size": [4, 1.45, 0.35], "color": "#b87333" },
+            { "name": "blade_left", "origin": [-4, 11.5, 7.9], "size": [2.45, 3, 0.35], "color": "#b87333" },
+            { "name": "blade_right", "origin": [1.55, 11.5, 7.9], "size": [2.45, 3, 0.35], "color": "#b87333" }
+          ]
+        },
+        {
+          "name": "UpperTower",
+          "pivot": [0, 16, 0],
+          "cubes": [
+            { "name": "body_upper", "origin": [-6.5, 16, -6.5], "size": [13, 8, 13], "color": "#4a3a28" },
+            { "name": "band_upper_front", "origin": [-6.7, 20, -6.9], "size": [13.4, 1, 0.3], "color": "#b87333" },
+            { "name": "band_upper_back", "origin": [-6.7, 20, 6.6], "size": [13.4, 1, 0.3], "color": "#b87333" },
+            { "name": "upper_hatch", "origin": [-3, 18, -7.2], "size": [6, 3, 0.3], "color": "#666666" },
+            { "name": "upper_slat_1", "origin": [-2.2, 18.3, -7.4], "size": [0.5, 2.4, 0.2], "color": "#2a2d31" },
+            { "name": "upper_slat_2", "origin": [-0.25, 18.3, -7.4], "size": [0.5, 2.4, 0.2], "color": "#2a2d31" },
+            { "name": "upper_slat_3", "origin": [1.7, 18.3, -7.4], "size": [0.5, 2.4, 0.2], "color": "#2a2d31" },
+            { "name": "vent_left", "origin": [-6.8, 19, -2], "size": [0.3, 3, 4], "color": "#2a2d31" },
+            { "name": "vent_right", "origin": [6.5, 19, -2], "size": [0.3, 3, 4], "color": "#2a2d31" },
+            { "name": "upper_gauge", "origin": [-2, 21.5, -6.8], "size": [4, 1, 0.3], "color": "#c9a227" }
+          ]
+        },
+        {
+          "name": "Roof",
+          "pivot": [0, 24, 0],
+          "cubes": [
+            { "name": "roof_1", "origin": [-7, 24, -7], "size": [14, 1, 14], "color": "#666666" },
+            { "name": "roof_2", "origin": [-6, 25, -6], "size": [12, 2, 12], "color": "#33373c" },
+            { "name": "roof_3", "origin": [-5, 27, -5], "size": [10, 2, 10], "color": "#666666" }
+          ]
+        },
+        {
+          "name": "Vent",
+          "pivot": [0, 30, 0],
+          "cubes": [
+            { "name": "chimney_base", "origin": [-3, 29, -3], "size": [6, 1, 6], "color": "#33373c" },
+            { "name": "chimney", "origin": [-2.5, 30, -2.5], "size": [5, 1, 5], "color": "#33373c" },
+            { "name": "chimney_cap", "origin": [-4, 31, -4], "size": [8, 0.5, 8], "color": "#b87333" },
+            { "name": "chimney_pipe", "origin": [-2, 31.5, -2], "size": [4, 0.5, 4], "color": "#b87333" },
+            { "name": "chimney_hole", "origin": [-1.5, 31.9, -1.5], "size": [3, 0.08, 3], "color": "#2a2d31" }
+          ]
+        }
+      ]
+    }
+  ]
+}

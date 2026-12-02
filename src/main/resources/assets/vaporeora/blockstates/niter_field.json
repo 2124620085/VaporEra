@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "nitrate=0,working=false": {
+      "model": "vaporeora:block/niter_field_0"
+    },
+    "nitrate=0,working=true": {
+      "model": "vaporeora:block/niter_field_0"
+    },
+    "nitrate=1,working=false": {
+      "model": "vaporeora:block/niter_field_1"
+    },
+    "nitrate=1,working=true": {
+      "model": "vaporeora:block/niter_field_1"
+    },
+    "nitrate=2,working=false": {
+      "model": "vaporeora:block/niter_field_2"
+    },
+    "nitrate=2,working=true": {
+      "model": "vaporeora:block/niter_field_2"
+    },
+    "nitrate=3,working=false": {
+      "model": "vaporeora:block/niter_field_3"
+    },
+    "nitrate=3,working=true": {
+      "model": "vaporeora:block/niter_field_3"
+    }
+  }
+}

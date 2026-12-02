@@ -1,0 +1,28 @@
+{
+  "type": "vaporeora:smelting",
+  "ingredient": {
+    "item": "vaporeora:copper_calcine"
+  },
+  "input_count": 12,
+  "reductant": {
+    "tag": "vaporeora:smelter_reductant"
+  },
+  "reductant_count": 4,
+  "flux": {
+    "tag": "vaporeora:smelter_flux"
+  },
+  "flux_count": 2,
+  "min_air_tier": 2,
+  "temperature": 1200.0,
+  "time": 300,
+  "result_item": {
+    "id": "vaporeora:copper_matte",
+    "count": 12
+  },
+  "slag": {
+    "metal": "copper",
+    "metal_mb": 20,
+    "source": "calcine",
+    "count": 1
+  }
+}

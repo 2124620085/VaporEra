@@ -1,0 +1,12 @@
+{
+  "type": "firmalife:oven",
+  "duration": 1000,
+  "ingredient": {
+    "item": "vaporeora:travel_biscuit_dough"
+  },
+  "result": {
+    "count": 1,
+    "id": "vaporeora:travel_biscuit"
+  },
+  "temperature": 400.0
+}

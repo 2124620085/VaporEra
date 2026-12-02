@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SS",
+    "FF"
+  ],
+  "key": {
+    "S": {
+      "item": "tfc:metal/sheet/steel"
+    },
+    "F": {
+      "item": "tfc:ceramic/fire_brick"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "vaporeora:bessemer_converter_frame"
+  }
+}

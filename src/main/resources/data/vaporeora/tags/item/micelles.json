@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "vaporeora:micelle/copper",
+    "vaporeora:micelle/iron",
+    "vaporeora:micelle/tin",
+    "vaporeora:micelle/bismuth",
+    "vaporeora:micelle/zinc",
+    "vaporeora:micelle/nickel",
+    "vaporeora:micelle/copper_sulfide",
+    "vaporeora:micelle/zinc_sulfide",
+    "vaporeora:micelle/bismuth_sulfide",
+    "vaporeora:micelle/nickel_composite"
+  ]
+}

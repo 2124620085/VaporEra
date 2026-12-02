@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "vaporeora:liquid_fertilizer",
+    "vaporeora:flowing_liquid_fertilizer",
+    "vaporeora:fish_fertilizer",
+    "vaporeora:flowing_fish_fertilizer",
+    "vaporeora:feather_fertilizer",
+    "vaporeora:flowing_feather_fertilizer",
+    "vaporeora:manure_fertilizer",
+    "vaporeora:flowing_manure_fertilizer",
+    "vaporeora:mixed_fertilizer",
+    "vaporeora:flowing_mixed_fertilizer",
+    "vaporeora:potassium_fertilizer",
+    "vaporeora:flowing_potassium_fertilizer"
+  ]
+}

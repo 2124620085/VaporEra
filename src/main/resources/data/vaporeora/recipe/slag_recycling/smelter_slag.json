@@ -1,0 +1,18 @@
+{
+  "type": "vaporeora:slag_recycling",
+  "ingredient": {
+    "item": "vaporeora:smelter_slag"
+  },
+  "input_count": 5,
+  "reductant": {
+    "tag": "vaporeora:smelter_reductant"
+  },
+  "reductant_count": 1,
+  "flux": {
+    "tag": "vaporeora:smelter_flux"
+  },
+  "flux_count": 1,
+  "min_air_tier": 1,
+  "temperature": 900.0,
+  "time": 200
+}

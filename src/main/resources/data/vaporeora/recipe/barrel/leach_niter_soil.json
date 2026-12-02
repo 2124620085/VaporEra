@@ -1,0 +1,20 @@
+{
+  "type": "tfc:barrel_sealed",
+  "duration": 6000,
+  "input_fluid": {
+    "amount": 1000,
+    "fluid": "minecraft:water"
+  },
+  "input_item": {
+    "count": 4,
+    "item": "vaporeora:niter_soil"
+  },
+  "output_fluid": {
+    "amount": 1000,
+    "id": "vaporeora:niter_liquor"
+  },
+  "output_item": {
+    "count": 1,
+    "id": "minecraft:dirt"
+  }
+}

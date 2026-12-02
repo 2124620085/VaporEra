@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CGC",
+    "GSG",
+    "CGC"
+  ],
+  "key": {
+    "C": {
+      "item": "tfc:metal/sheet/copper"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "S": {
+      "item": "tfc:brass_mechanisms"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "vaporeora:cold_tank"
+  }
+}

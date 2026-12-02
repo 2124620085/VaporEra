@@ -1,0 +1,8 @@
+{
+  "forging_temperature": 921.0,
+  "heat_capacity": 1.0,
+  "ingredient": {
+    "item": "tfc:powder/hematite"
+  },
+  "welding_temperature": 1228.0
+}

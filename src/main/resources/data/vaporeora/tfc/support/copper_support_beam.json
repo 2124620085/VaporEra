@@ -1,0 +1,8 @@
+{
+  "ingredient": [
+    "vaporeora:copper_support_beam"
+  ],
+  "support_up": 3,
+  "support_down": 3,
+  "support_horizontal": 5
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": {
+      "item": "tfc:jute_fiber"
+    },
+    "S": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "pattern": [
+    "F F",
+    "FSF",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "vaporeora:wooden_fishing_net"
+  }
+}

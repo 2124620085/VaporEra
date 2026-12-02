@@ -1,0 +1,25 @@
+{
+  "type": "tfc:advanced_shapeless_crafting",
+  "ingredients": [
+    {
+      "item": "vaporeora:headless_chainsaw"
+    },
+    {
+      "item": "vaporeora:chainsaw_head"
+    }
+  ],
+  "primary_ingredient": {
+    "item": "vaporeora:chainsaw_head"
+  },
+  "result": {
+    "modifiers": [
+      {
+        "type": "tfc:copy_forging_bonus"
+      }
+    ],
+    "stack": {
+      "count": 1,
+      "id": "vaporeora:chainsaw"
+    }
+  }
+}

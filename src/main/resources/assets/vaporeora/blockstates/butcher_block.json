@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "filled=false": {
+      "model": "vaporeora:block/butcher_block"
+    },
+    "filled=true": {
+      "model": "vaporeora:block/butcher_block"
+    }
+  }
+}

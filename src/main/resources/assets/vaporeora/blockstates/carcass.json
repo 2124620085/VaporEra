@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=south,rotten=false": {
+      "model": "vaporeora:block/carcass",
+      "y": 0
+    },
+    "facing=south,rotten=true": {
+      "model": "vaporeora:block/carcass_rotten",
+      "y": 0
+    },
+    "facing=west,rotten=false": {
+      "model": "vaporeora:block/carcass",
+      "y": 90
+    },
+    "facing=west,rotten=true": {
+      "model": "vaporeora:block/carcass_rotten",
+      "y": 90
+    },
+    "facing=north,rotten=false": {
+      "model": "vaporeora:block/carcass",
+      "y": 180
+    },
+    "facing=north,rotten=true": {
+      "model": "vaporeora:block/carcass_rotten",
+      "y": 180
+    },
+    "facing=east,rotten=false": {
+      "model": "vaporeora:block/carcass",
+      "y": 270
+    },
+    "facing=east,rotten=true": {
+      "model": "vaporeora:block/carcass_rotten",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "formed=false": {
+      "model": "vaporeora:block/large_crucible_basin"
+    },
+    "formed=true": {
+      "model": "vaporeora:block/large_crucible_basin"
+    }
+  }
+}

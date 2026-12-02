@@ -1,0 +1,11 @@
+{
+  "type": "tfc:heating",
+  "ingredient": {
+    "item": "vaporeora:large_micelle/copper"
+  },
+  "result_item": {
+    "count": 1,
+    "id": "vaporeora:kiln_briquette/copper"
+  },
+  "temperature": 800
+}

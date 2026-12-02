@@ -1,0 +1,5 @@
+{
+  "type": "tfc:quern",
+  "ingredient": { "item": "vaporeora:wootz_fragment" },
+  "result": { "id": "vaporeora:wootz_powder", "count": 1 }
+}

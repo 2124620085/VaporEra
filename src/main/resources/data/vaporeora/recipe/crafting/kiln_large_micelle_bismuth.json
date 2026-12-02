@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "vaporeora:micelle/bismuth"
+    },
+    {
+      "item": "vaporeora:micelle/bismuth"
+    },
+    {
+      "item": "vaporeora:micelle/bismuth"
+    },
+    {
+      "item": "vaporeora:micelle/bismuth"
+    },
+    {
+      "item": "vaporeora:micelle/bismuth"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "vaporeora:large_micelle/bismuth"
+  }
+}

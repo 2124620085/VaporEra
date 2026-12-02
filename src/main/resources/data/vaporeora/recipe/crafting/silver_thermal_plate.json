@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "tfc:metal/sheet/silver"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "vaporeora:silver_thermal_plate"
+  }
+}

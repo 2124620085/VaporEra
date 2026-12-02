@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "tfc:powder/lime"
+    },
+    {
+      "item": "tfc:powder/lime"
+    },
+    {
+      "item": "tfc:powder/hematite"
+    },
+    {
+      "item": "tfc:powder/flux"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "vaporeora:converter_flux"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "north": "minecraft:block/bricks",
+    "east": "minecraft:block/bricks",
+    "south": "vaporeora:block/charcoal_kiln_front",
+    "west": "minecraft:block/bricks",
+    "up": "minecraft:block/bricks",
+    "down": "minecraft:block/bricks",
+    "particle": "minecraft:block/bricks"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "tfc:barrel_sealed",
+  "duration": 3000,
+  "input_fluid": {
+    "amount": 500,
+    "fluid": "minecraft:water"
+  },
+  "input_item": {
+    "count": 4,
+    "item": "vaporeora:crude_potash"
+  },
+  "output_item": {
+    "count": 4,
+    "id": "vaporeora:potash"
+  }
+}

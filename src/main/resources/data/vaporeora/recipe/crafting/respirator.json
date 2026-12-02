@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " L ",
+    "BCB",
+    " L "
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "B": {
+      "item": "tfc:burlap_cloth"
+    },
+    "C": {
+      "item": "tfc:metal/ingot/copper"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "vaporeora:respirator"
+  }
+}

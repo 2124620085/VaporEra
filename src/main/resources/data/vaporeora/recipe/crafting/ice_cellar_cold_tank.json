@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CGC",
+    "BSB",
+    "CGC"
+  ],
+  "key": {
+    "C": {
+      "item": "tfc:metal/sheet/copper"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "B": {
+      "item": "tfc:brass_mechanisms"
+    },
+    "S": {
+      "item": "firmalife:sealed_bricks"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "vaporeora:ice_cellar_cold_tank"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "particle": "vaporeora:block/blood_still",
+    "flow": "vaporeora:block/blood_flow"
+  }
+}

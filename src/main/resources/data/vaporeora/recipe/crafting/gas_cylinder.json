@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " I ",
+    "C C",
+    " I "
+  ],
+  "key": {
+    "I": {
+      "tag": "c:ingots/wrought_iron"
+    },
+    "C": {
+      "item": "tfc:metal/ingot/copper"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "vaporeora:gas_cylinder"
+  }
+}

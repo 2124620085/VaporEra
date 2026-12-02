@@ -1,0 +1,1375 @@
+{
+  "name": "hot_blast_stove_v2",
+  "format": "free",
+  "texture_size": [
+    128,
+    128
+  ],
+  "default_color": "#8a4a33",
+  "save": true,
+  "bones": [
+    {
+      "name": "Root",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "children": [
+        {
+          "name": "Base",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#3a3f44",
+          "cubes": [
+            {
+              "name": "foot_fl",
+              "origin": [
+                -8,
+                0,
+                -8
+              ],
+              "size": [
+                4,
+                3,
+                4
+              ],
+              "color": "#3a3f44"
+            },
+            {
+              "name": "foot_fr",
+              "origin": [
+                4,
+                0,
+                -8
+              ],
+              "size": [
+                4,
+                3,
+                4
+              ],
+              "color": "#3a3f44"
+            },
+            {
+              "name": "foot_bl",
+              "origin": [
+                -8,
+                0,
+                4
+              ],
+              "size": [
+                4,
+                3,
+                4
+              ],
+              "color": "#3a3f44"
+            },
+            {
+              "name": "foot_br",
+              "origin": [
+                4,
+                0,
+                4
+              ],
+              "size": [
+                4,
+                3,
+                4
+              ],
+              "color": "#3a3f44"
+            },
+            {
+              "name": "foot_cap_fl",
+              "origin": [
+                -8,
+                3,
+                -8
+              ],
+              "size": [
+                4,
+                1,
+                4
+              ],
+              "color": "#6f7780"
+            },
+            {
+              "name": "foot_cap_fr",
+              "origin": [
+                4,
+                3,
+                -8
+              ],
+              "size": [
+                4,
+                1,
+                4
+              ],
+              "color": "#6f7780"
+            },
+            {
+              "name": "foot_cap_bl",
+              "origin": [
+                -8,
+                3,
+                4
+              ],
+              "size": [
+                4,
+                1,
+                4
+              ],
+              "color": "#6f7780"
+            },
+            {
+              "name": "foot_cap_br",
+              "origin": [
+                4,
+                3,
+                4
+              ],
+              "size": [
+                4,
+                1,
+                4
+              ],
+              "color": "#6f7780"
+            },
+            {
+              "name": "base_front",
+              "origin": [
+                -7,
+                4,
+                -7
+              ],
+              "size": [
+                14,
+                1,
+                3
+              ],
+              "color": "#5e3427"
+            },
+            {
+              "name": "base_back",
+              "origin": [
+                -7,
+                4,
+                4
+              ],
+              "size": [
+                14,
+                1,
+                3
+              ],
+              "color": "#5e3427"
+            },
+            {
+              "name": "base_left",
+              "origin": [
+                -7,
+                4,
+                -4
+              ],
+              "size": [
+                3,
+                1,
+                8
+              ],
+              "color": "#5e3427"
+            },
+            {
+              "name": "base_right",
+              "origin": [
+                4,
+                4,
+                -4
+              ],
+              "size": [
+                3,
+                1,
+                8
+              ],
+              "color": "#5e3427"
+            },
+            {
+              "name": "base_grate_a",
+              "origin": [
+                -4,
+                4.3,
+                -1.5
+              ],
+              "size": [
+                8,
+                0.5,
+                1
+              ],
+              "color": "#3a3f44"
+            },
+            {
+              "name": "base_grate_b",
+              "origin": [
+                -4,
+                4.3,
+                0.5
+              ],
+              "size": [
+                8,
+                0.5,
+                1
+              ],
+              "color": "#3a3f44"
+            },
+            {
+              "name": "base_ember_a",
+              "origin": [
+                -3.5,
+                4,
+                -3.5
+              ],
+              "size": [
+                2,
+                0.3,
+                2
+              ],
+              "color": "#ff8c00"
+            },
+            {
+              "name": "base_ember_b",
+              "origin": [
+                1.5,
+                4,
+                -3.5
+              ],
+              "size": [
+                2,
+                0.3,
+                2
+              ],
+              "color": "#ffd166"
+            },
+            {
+              "name": "base_ember_c",
+              "origin": [
+                -3.5,
+                4,
+                1.5
+              ],
+              "size": [
+                2,
+                0.3,
+                2
+              ],
+              "color": "#c22b00"
+            },
+            {
+              "name": "base_ember_d",
+              "origin": [
+                1.5,
+                4,
+                1.5
+              ],
+              "size": [
+                2,
+                0.3,
+                2
+              ],
+              "color": "#ff8c00"
+            }
+          ]
+        },
+        {
+          "name": "Body",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#8a4a33",
+          "cubes": [
+            {
+              "name": "post_fl",
+              "origin": [
+                -7,
+                5,
+                -7
+              ],
+              "size": [
+                2,
+                9,
+                2
+              ],
+              "color": "#3a3f44"
+            },
+            {
+              "name": "post_fr",
+              "origin": [
+                5,
+                5,
+                -7
+              ],
+              "size": [
+                2,
+                9,
+                2
+              ],
+              "color": "#3a3f44"
+            },
+            {
+              "name": "post_bl",
+              "origin": [
+                -7,
+                5,
+                5
+              ],
+              "size": [
+                2,
+                9,
+                2
+              ],
+              "color": "#3a3f44"
+            },
+            {
+              "name": "post_br",
+              "origin": [
+                5,
+                5,
+                5
+              ],
+              "size": [
+                2,
+                9,
+                2
+              ],
+              "color": "#3a3f44"
+            },
+            {
+              "name": "fw_left",
+              "origin": [
+                -5,
+                5,
+                -7
+              ],
+              "size": [
+                1,
+                9,
+                1
+              ],
+              "color": "#8a4a33"
+            },
+            {
+              "name": "fw_right",
+              "origin": [
+                4,
+                5,
+                -7
+              ],
+              "size": [
+                1,
+                9,
+                1
+              ],
+              "color": "#8a4a33"
+            },
+            {
+              "name": "fw_below",
+              "origin": [
+                -4,
+                5,
+                -7
+              ],
+              "size": [
+                8,
+                1,
+                1
+              ],
+              "color": "#8a4a33"
+            },
+            {
+              "name": "fw_above",
+              "origin": [
+                -4,
+                11,
+                -7
+              ],
+              "size": [
+                8,
+                3,
+                1
+              ],
+              "color": "#8a4a33"
+            },
+            {
+              "name": "back_wall",
+              "origin": [
+                -5,
+                5,
+                6
+              ],
+              "size": [
+                10,
+                9,
+                1
+              ],
+              "color": "#8a4a33"
+            },
+            {
+              "name": "left_wall",
+              "origin": [
+                -7,
+                5,
+                -5
+              ],
+              "size": [
+                1,
+                9,
+                10
+              ],
+              "color": "#8a4a33"
+            },
+            {
+              "name": "right_wall",
+              "origin": [
+                6,
+                5,
+                -5
+              ],
+              "size": [
+                1,
+                9,
+                10
+              ],
+              "color": "#8a4a33"
+            },
+            {
+              "name": "left_patch",
+              "origin": [
+                -7.25,
+                10.5,
+                -4
+              ],
+              "size": [
+                0.25,
+                3.5,
+                4
+              ],
+              "color": "#5e3427"
+            },
+            {
+              "name": "right_patch",
+              "origin": [
+                7,
+                10,
+                -5
+              ],
+              "size": [
+                0.25,
+                3,
+                4
+              ],
+              "color": "#a65e3f"
+            },
+            {
+              "name": "back_patch",
+              "origin": [
+                -3,
+                12,
+                7
+              ],
+              "size": [
+                6,
+                2,
+                0.25
+              ],
+              "color": "#5e3427"
+            }
+          ],
+          "children": [
+            {
+              "name": "Door",
+              "pivot": [
+                0,
+                8,
+                -8
+              ],
+              "color": "#3a3f44",
+              "cubes": [
+                {
+                  "name": "door_frame_top",
+                  "origin": [
+                    -5,
+                    11,
+                    -8
+                  ],
+                  "size": [
+                    10,
+                    1,
+                    1
+                  ],
+                  "color": "#3a3f44"
+                },
+                {
+                  "name": "door_frame_bottom",
+                  "origin": [
+                    -5,
+                    5,
+                    -8
+                  ],
+                  "size": [
+                    10,
+                    1,
+                    1
+                  ],
+                  "color": "#3a3f44"
+                },
+                {
+                  "name": "door_frame_left",
+                  "origin": [
+                    -5,
+                    6,
+                    -8
+                  ],
+                  "size": [
+                    1,
+                    5,
+                    1
+                  ],
+                  "color": "#3a3f44"
+                },
+                {
+                  "name": "door_frame_right",
+                  "origin": [
+                    4,
+                    6,
+                    -8
+                  ],
+                  "size": [
+                    1,
+                    5,
+                    1
+                  ],
+                  "color": "#3a3f44"
+                },
+                {
+                  "name": "door_hinge_a",
+                  "origin": [
+                    -6,
+                    7,
+                    -9
+                  ],
+                  "size": [
+                    2,
+                    1.5,
+                    1
+                  ],
+                  "color": "#6f7780"
+                },
+                {
+                  "name": "door_hinge_b",
+                  "origin": [
+                    -6,
+                    9.5,
+                    -9
+                  ],
+                  "size": [
+                    2,
+                    1.5,
+                    1
+                  ],
+                  "color": "#6f7780"
+                },
+                {
+                  "name": "door_latch",
+                  "origin": [
+                    4.5,
+                    8,
+                    -9
+                  ],
+                  "size": [
+                    1.5,
+                    2,
+                    1
+                  ],
+                  "color": "#d1a13a"
+                },
+                {
+                  "name": "door_back_soot",
+                  "origin": [
+                    -4,
+                    6,
+                    -1
+                  ],
+                  "size": [
+                    8,
+                    5,
+                    1
+                  ],
+                  "color": "#171717"
+                },
+                {
+                  "name": "door_left_soot",
+                  "origin": [
+                    -4,
+                    6,
+                    -6
+                  ],
+                  "size": [
+                    1,
+                    5,
+                    5
+                  ],
+                  "color": "#171717"
+                },
+                {
+                  "name": "door_right_soot",
+                  "origin": [
+                    3,
+                    6,
+                    -6
+                  ],
+                  "size": [
+                    1,
+                    5,
+                    5
+                  ],
+                  "color": "#171717"
+                },
+                {
+                  "name": "hearth",
+                  "origin": [
+                    -4,
+                    5,
+                    -6
+                  ],
+                  "size": [
+                    8,
+                    1,
+                    5
+                  ],
+                  "color": "#5e3427"
+                },
+                {
+                  "name": "log_a",
+                  "origin": [
+                    -2.5,
+                    6,
+                    -5
+                  ],
+                  "size": [
+                    3,
+                    1.5,
+                    2
+                  ],
+                  "color": "#2b1a14"
+                },
+                {
+                  "name": "log_b",
+                  "origin": [
+                    0.5,
+                    6,
+                    -4
+                  ],
+                  "size": [
+                    2.5,
+                    1.5,
+                    2
+                  ],
+                  "color": "#2b1a14"
+                },
+                {
+                  "name": "glow_a",
+                  "origin": [
+                    -2.5,
+                    7.5,
+                    -5
+                  ],
+                  "size": [
+                    1.4,
+                    0.8,
+                    1
+                  ],
+                  "color": "#ff8c00"
+                },
+                {
+                  "name": "glow_b",
+                  "origin": [
+                    1.2,
+                    7.5,
+                    -4
+                  ],
+                  "size": [
+                    1.4,
+                    0.8,
+                    1
+                  ],
+                  "color": "#ffd166"
+                },
+                {
+                  "name": "glow_c",
+                  "origin": [
+                    -0.8,
+                    6,
+                    -3
+                  ],
+                  "size": [
+                    1.2,
+                    0.8,
+                    1
+                  ],
+                  "color": "#c22b00"
+                },
+                {
+                  "name": "fire_bar_l",
+                  "origin": [
+                    -2.5,
+                    6,
+                    -5.5
+                  ],
+                  "size": [
+                    0.5,
+                    2,
+                    0.5
+                  ],
+                  "color": "#3a3f44"
+                },
+                {
+                  "name": "fire_bar_r",
+                  "origin": [
+                    2,
+                    6,
+                    -5.5
+                  ],
+                  "size": [
+                    0.5,
+                    2,
+                    0.5
+                  ],
+                  "color": "#3a3f44"
+                },
+                {
+                  "name": "fire_bar_top",
+                  "origin": [
+                    -3,
+                    8,
+                    -5.5
+                  ],
+                  "size": [
+                    6,
+                    0.5,
+                    0.5
+                  ],
+                  "color": "#3a3f44"
+                }
+              ]
+            },
+            {
+              "name": "SidePort",
+              "pivot": [
+                8,
+                8,
+                3
+              ],
+              "color": "#b87333",
+              "cubes": [
+                {
+                  "name": "side_port_plate",
+                  "origin": [
+                    7,
+                    5.5,
+                    1
+                  ],
+                  "size": [
+                    0.5,
+                    3.5,
+                    4
+                  ],
+                  "color": "#3a3f44"
+                },
+                {
+                  "name": "side_port_pipe",
+                  "origin": [
+                    7.5,
+                    6.5,
+                    2
+                  ],
+                  "size": [
+                    1.7,
+                    2.5,
+                    2
+                  ],
+                  "color": "#b87333"
+                },
+                {
+                  "name": "side_port_flange",
+                  "origin": [
+                    9.2,
+                    6,
+                    1.5
+                  ],
+                  "size": [
+                    0.6,
+                    3,
+                    3
+                  ],
+                  "color": "#d1a13a"
+                },
+                {
+                  "name": "valve_plate",
+                  "origin": [
+                    7,
+                    9,
+                    1
+                  ],
+                  "size": [
+                    1,
+                    5,
+                    6
+                  ],
+                  "color": "#3a3f44"
+                },
+                {
+                  "name": "valve_stem",
+                  "origin": [
+                    8,
+                    9,
+                    3
+                  ],
+                  "size": [
+                    1,
+                    0.5,
+                    1
+                  ],
+                  "color": "#b87333"
+                },
+                {
+                  "name": "valve_rim_top",
+                  "origin": [
+                    8,
+                    12.5,
+                    1.5
+                  ],
+                  "size": [
+                    1.5,
+                    1,
+                    4
+                  ],
+                  "color": "#d1a13a"
+                },
+                {
+                  "name": "valve_rim_bottom",
+                  "origin": [
+                    8,
+                    9.5,
+                    1.5
+                  ],
+                  "size": [
+                    1.5,
+                    1,
+                    4
+                  ],
+                  "color": "#d1a13a"
+                },
+                {
+                  "name": "valve_rim_left",
+                  "origin": [
+                    8,
+                    10.5,
+                    1.5
+                  ],
+                  "size": [
+                    1.5,
+                    2,
+                    1
+                  ],
+                  "color": "#d1a13a"
+                },
+                {
+                  "name": "valve_rim_right",
+                  "origin": [
+                    8,
+                    10.5,
+                    4.5
+                  ],
+                  "size": [
+                    1.5,
+                    2,
+                    1
+                  ],
+                  "color": "#d1a13a"
+                },
+                {
+                  "name": "valve_hub",
+                  "origin": [
+                    8,
+                    10.5,
+                    2.5
+                  ],
+                  "size": [
+                    1.5,
+                    2,
+                    2
+                  ],
+                  "color": "#6f7780"
+                },
+                {
+                  "name": "valve_hub_cap",
+                  "origin": [
+                    9.5,
+                    11,
+                    3
+                  ],
+                  "size": [
+                    1,
+                    1,
+                    1
+                  ],
+                  "color": "#d1a13a"
+                }
+              ]
+            },
+            {
+              "name": "Bellows",
+              "pivot": [
+                -8,
+                7,
+                0
+              ],
+              "color": "#3a3f44",
+              "cubes": [
+                {
+                  "name": "bellows_top",
+                  "origin": [
+                    -8,
+                    9,
+                    -3
+                  ],
+                  "size": [
+                    1,
+                    1,
+                    6
+                  ],
+                  "color": "#3a3f44"
+                },
+                {
+                  "name": "bellows_bottom",
+                  "origin": [
+                    -8,
+                    5,
+                    -3
+                  ],
+                  "size": [
+                    1,
+                    1,
+                    6
+                  ],
+                  "color": "#3a3f44"
+                },
+                {
+                  "name": "bellows_left",
+                  "origin": [
+                    -8,
+                    6,
+                    -3
+                  ],
+                  "size": [
+                    1,
+                    3,
+                    1
+                  ],
+                  "color": "#3a3f44"
+                },
+                {
+                  "name": "bellows_right",
+                  "origin": [
+                    -8,
+                    6,
+                    2
+                  ],
+                  "size": [
+                    1,
+                    3,
+                    1
+                  ],
+                  "color": "#3a3f44"
+                },
+                {
+                  "name": "bellows_throat_top",
+                  "origin": [
+                    -7.5,
+                    7.5,
+                    -2
+                  ],
+                  "size": [
+                    0.5,
+                    1.5,
+                    4
+                  ],
+                  "color": "#171717"
+                },
+                {
+                  "name": "bellows_throat_bottom",
+                  "origin": [
+                    -7.5,
+                    6,
+                    -2
+                  ],
+                  "size": [
+                    0.5,
+                    1.5,
+                    4
+                  ],
+                  "color": "#c22b00"
+                },
+                {
+                  "name": "bellows_bar",
+                  "origin": [
+                    -8,
+                    6,
+                    -0.5
+                  ],
+                  "size": [
+                    0.5,
+                    3,
+                    1
+                  ],
+                  "color": "#6f7780"
+                }
+              ]
+            },
+            {
+              "name": "Rear",
+              "pivot": [
+                0,
+                8,
+                7
+              ],
+              "color": "#3a3f44",
+              "cubes": [
+                {
+                  "name": "rear_plate",
+                  "origin": [
+                    -3,
+                    6,
+                    7
+                  ],
+                  "size": [
+                    6,
+                    6,
+                    0.5
+                  ],
+                  "color": "#3a3f44"
+                },
+                {
+                  "name": "rear_hinge_a",
+                  "origin": [
+                    -3,
+                    10.5,
+                    7.5
+                  ],
+                  "size": [
+                    1.5,
+                    1,
+                    1
+                  ],
+                  "color": "#6f7780"
+                },
+                {
+                  "name": "rear_hinge_b",
+                  "origin": [
+                    -3,
+                    6.5,
+                    7.5
+                  ],
+                  "size": [
+                    1.5,
+                    1,
+                    1
+                  ],
+                  "color": "#6f7780"
+                },
+                {
+                  "name": "rear_handle",
+                  "origin": [
+                    2,
+                    8,
+                    7.5
+                  ],
+                  "size": [
+                    1,
+                    1.5,
+                    1
+                  ],
+                  "color": "#d1a13a"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Top",
+          "pivot": [
+            0,
+            15,
+            0
+          ],
+          "color": "#3a3f44",
+          "cubes": [
+            {
+              "name": "top_pad_fl",
+              "origin": [
+                -8,
+                14,
+                -8
+              ],
+              "size": [
+                5,
+                2,
+                5
+              ],
+              "color": "#3a3f44"
+            },
+            {
+              "name": "top_pad_fr",
+              "origin": [
+                3,
+                14,
+                -8
+              ],
+              "size": [
+                5,
+                2,
+                5
+              ],
+              "color": "#3a3f44"
+            },
+            {
+              "name": "top_pad_bl",
+              "origin": [
+                -8,
+                14,
+                3
+              ],
+              "size": [
+                5,
+                2,
+                5
+              ],
+              "color": "#3a3f44"
+            },
+            {
+              "name": "top_pad_br",
+              "origin": [
+                3,
+                14,
+                3
+              ],
+              "size": [
+                5,
+                2,
+                5
+              ],
+              "color": "#3a3f44"
+            },
+            {
+              "name": "top_rim_n",
+              "origin": [
+                -3,
+                14,
+                -8
+              ],
+              "size": [
+                6,
+                2,
+                2
+              ],
+              "color": "#3a3f44"
+            },
+            {
+              "name": "top_rim_s",
+              "origin": [
+                -3,
+                14,
+                6
+              ],
+              "size": [
+                6,
+                2,
+                2
+              ],
+              "color": "#3a3f44"
+            },
+            {
+              "name": "top_rim_w",
+              "origin": [
+                -8,
+                14,
+                -3
+              ],
+              "size": [
+                2,
+                2,
+                6
+              ],
+              "color": "#3a3f44"
+            },
+            {
+              "name": "top_rim_e",
+              "origin": [
+                6,
+                14,
+                -3
+              ],
+              "size": [
+                2,
+                2,
+                6
+              ],
+              "color": "#3a3f44"
+            },
+            {
+              "name": "top_grate_h1",
+              "origin": [
+                -3,
+                15,
+                -2.5
+              ],
+              "size": [
+                6,
+                0.5,
+                1
+              ],
+              "color": "#6f7780"
+            },
+            {
+              "name": "top_grate_h2",
+              "origin": [
+                -3,
+                15,
+                -0.5
+              ],
+              "size": [
+                6,
+                0.5,
+                1
+              ],
+              "color": "#6f7780"
+            },
+            {
+              "name": "top_grate_h3",
+              "origin": [
+                -3,
+                15,
+                1.5
+              ],
+              "size": [
+                6,
+                0.5,
+                1
+              ],
+              "color": "#6f7780"
+            },
+            {
+              "name": "top_grate_v1",
+              "origin": [
+                -2.5,
+                14.5,
+                -3
+              ],
+              "size": [
+                1,
+                0.5,
+                6
+              ],
+              "color": "#6f7780"
+            },
+            {
+              "name": "top_grate_v2",
+              "origin": [
+                -0.5,
+                14.5,
+                -3
+              ],
+              "size": [
+                1,
+                0.5,
+                6
+              ],
+              "color": "#6f7780"
+            },
+            {
+              "name": "top_grate_v3",
+              "origin": [
+                1.5,
+                14.5,
+                -3
+              ],
+              "size": [
+                1,
+                0.5,
+                6
+              ],
+              "color": "#6f7780"
+            },
+            {
+              "name": "top_glow_a",
+              "origin": [
+                -3,
+                14,
+                -3
+              ],
+              "size": [
+                3,
+                0.5,
+                3
+              ],
+              "color": "#ff8c00"
+            },
+            {
+              "name": "top_glow_b",
+              "origin": [
+                0,
+                14,
+                -3
+              ],
+              "size": [
+                3,
+                0.5,
+                3
+              ],
+              "color": "#ffd166"
+            },
+            {
+              "name": "top_glow_c",
+              "origin": [
+                -3,
+                14,
+                0
+              ],
+              "size": [
+                3,
+                0.5,
+                3
+              ],
+              "color": "#c22b00"
+            },
+            {
+              "name": "top_glow_d",
+              "origin": [
+                0,
+                14,
+                0
+              ],
+              "size": [
+                3,
+                0.5,
+                3
+              ],
+              "color": "#ff8c00"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

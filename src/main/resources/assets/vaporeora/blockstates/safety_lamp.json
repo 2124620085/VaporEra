@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "air=0,pulse=false": { "model": "vaporeora:block/safety_lamp_safe" },
+    "air=0,pulse=true": { "model": "vaporeora:block/safety_lamp_safe" },
+    "air=1,pulse=false": { "model": "vaporeora:block/safety_lamp_thin" },
+    "air=1,pulse=true": { "model": "vaporeora:block/safety_lamp_thin" },
+    "air=2,pulse=false": { "model": "vaporeora:block/safety_lamp_low" },
+    "air=2,pulse=true": { "model": "vaporeora:block/safety_lamp_low" },
+    "air=3,pulse=false": { "model": "vaporeora:block/safety_lamp_anoxic" },
+    "air=3,pulse=true": { "model": "vaporeora:block/safety_lamp_anoxic" }
+  }
+}

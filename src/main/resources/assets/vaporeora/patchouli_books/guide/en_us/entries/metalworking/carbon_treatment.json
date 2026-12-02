@@ -1,0 +1,34 @@
+{
+  "name": "Carburizing, Hardening and Tempering",
+  "category": "vaporeora:metalworking",
+  "icon": "tfc:metal/sword/steel",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "tfc:metal/sword/steel",
+      "title": "Purpose: Unbreaking",
+      "text": "Carburize, harden, and temper wrought iron or steel tools to earn $(thing)Unbreaking$() up to III. For copper or bronze tools, see $(l:vaporeora:metalworking/cold_working)cold forging$()."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "1. Carburize",
+      "text": "Hold a tool at forging temperature in your main hand and charcoal or charcoal powder in your offhand. Right-click any TFC anvil. It uses one piece of material, grants Unbreaking I, and marks the tool as carburized."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "2. Harden",
+      "text": "Reheat the tool to forging temperature. Hold right-click on an unsealed barrel of water, brine, oil, or tallow. Hardening completes at 100°C without increasing the enchantment."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "3. Temper Twice",
+      "text": "Heat the hardened tool to Very Hot (210–480°C) and quench it in the barrel again. The first temper raises Unbreaking to II; the second raises it to III.$(br2)Quenching above 480°C only hardens it again."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Check the Tool",
+      "text": "The tooltip shows the treatment stage and number of tempers. A clay-coated tool cannot begin carburizing. For Sharpness or Efficiency, see $(l:vaporeora:metalworking/clay_edge)clay edge finishing$()."
+    }
+  ]
+}

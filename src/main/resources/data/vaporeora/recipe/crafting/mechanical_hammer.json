@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "tfc:trip_hammer"
+    },
+    {
+      "item": "vaporeora:hammer_anvil"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "vaporeora:mechanical_hammer"
+  }
+}

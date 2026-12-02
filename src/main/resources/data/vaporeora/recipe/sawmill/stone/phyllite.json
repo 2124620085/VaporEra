@@ -1,0 +1,7 @@
+{
+  "type": "vaporeora:sawmill",
+  "ingredient": {"item": "tfc:rock/cobble/phyllite"},
+  "result": {"id": "tfc:brick/phyllite", "count": 4},
+  "duration": 100,
+  "residue": {"id": "vaporeora:stone_powder"}
+}

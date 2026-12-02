@@ -1,0 +1,20 @@
+{
+  "type": "tfc:barrel_sealed",
+  "duration": 6000,
+  "input_fluid": {
+    "amount": 1000,
+    "fluid": "minecraft:water"
+  },
+  "input_item": {
+    "count": 4,
+    "item": "tfc:powder/sylvite"
+  },
+  "output_fluid": {
+    "amount": 1000,
+    "id": "vaporeora:potassium_brine"
+  },
+  "output_item": {
+    "count": 1,
+    "id": "tfc:powder/salt"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "vaporeora:micelle/zinc_sulfide"
+    },
+    {
+      "item": "vaporeora:micelle/zinc_sulfide"
+    },
+    {
+      "item": "vaporeora:micelle/zinc_sulfide"
+    },
+    {
+      "item": "vaporeora:micelle/zinc_sulfide"
+    },
+    {
+      "item": "vaporeora:micelle/zinc_sulfide"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "vaporeora:large_micelle/zinc_sulfide"
+  }
+}

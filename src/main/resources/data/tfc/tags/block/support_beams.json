@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "vaporeora:copper_support_pillar",
+    "vaporeora:steel_support_pillar",
+    "vaporeora:reinforced_concrete_support_pillar",
+    "vaporeora:copper_support_beam",
+    "vaporeora:steel_support_beam",
+    "vaporeora:reinforced_concrete_support_beam",
+    "vaporeora:broken_copper_support_beam",
+    "vaporeora:broken_steel_support_beam",
+    "vaporeora:broken_reinforced_concrete_support_beam",
+    "vaporeora:broken_wooden_support_beam"
+  ]
+}

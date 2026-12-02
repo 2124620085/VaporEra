@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "active=false,has_cylinder=false": {
+      "model": "vaporeora:block/hand_fan"
+    },
+    "active=true,has_cylinder=false": {
+      "model": "vaporeora:block/hand_fan"
+    },
+    "active=false,has_cylinder=true": {
+      "model": "vaporeora:block/hand_fan_with_cylinder"
+    },
+    "active=true,has_cylinder=true": {
+      "model": "vaporeora:block/hand_fan_with_cylinder"
+    }
+  }
+}

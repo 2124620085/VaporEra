@@ -1,0 +1,8 @@
+{
+  "structures": [{"structure": "vaporeora:wootz_ancient_city", "weight": 1}],
+  "placement": {
+    "type": "tfc:climate", "salt": 20261128,
+    "spacing": 48, "separation": 32, "spread_type": "linear",
+    "climate": {"min_temperature": 22, "max_temperature": 40, "min_groundwater": 340, "max_groundwater": 500}
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "formed=false": {
+      "model": "vaporeora:block/bessemer_converter_frame"
+    },
+    "formed=true": {
+      "model": "vaporeora:block/bessemer_converter_frame"
+    }
+  }
+}

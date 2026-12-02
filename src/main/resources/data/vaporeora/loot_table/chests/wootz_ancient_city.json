@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {"type": "minecraft:uniform", "min": 2, "max": 4},
+      "entries": [{"type": "minecraft:loot_table", "value": "vaporeora:chests/wootz_city_supplies"}]
+    },
+    {"rolls": 1, "entries": [{"type": "vaporeora:city_metals"}]},
+    {
+      "rolls": 1,
+      "conditions": [{"condition": "minecraft:random_chance", "chance": 0.25}],
+      "entries": [{"type": "minecraft:item", "name": "vaporeora:wootz_fragment", "functions": [
+        {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 2}}
+      ]}]
+    },
+    {
+      "rolls": 1,
+      "conditions": [{"condition": "minecraft:random_chance", "chance": 0.1}],
+      "entries": [{"type": "minecraft:item", "name": "vaporeora:wootz_master_alloy"}]
+    }
+  ]
+}

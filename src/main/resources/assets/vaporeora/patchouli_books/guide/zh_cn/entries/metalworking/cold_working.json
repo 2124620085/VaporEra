@@ -1,0 +1,24 @@
+{
+  "name": "铜合金冷锻",
+  "category": "vaporeora:metalworking",
+  "icon": "tfc:metal/pickaxe/copper",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "tfc:metal/pickaxe/copper",
+      "title": "用途：延长工具寿命",
+      "text": "铜、青铜、铋青铜和黑青铜工具可冷锻，提高最大耐久。工具要低于 80°C，且剩余耐久低于 75%。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "操作：用锤冷锻",
+      "text": "主手持工具，副手持 TFC 锤，右键任意 TFC 砧。每次成功消耗 1 点锤耐久。若工具耐久过高，副手持锤查看物品提示可见门槛。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "结果：最多四次",
+      "text": "每次增加相当于基础耐久 5% 的最大耐久，四次共增加 20%。每次成功还会修复 10% 最大耐久。物品提示会显示冷锻进度。"
+    }
+  ]
+}

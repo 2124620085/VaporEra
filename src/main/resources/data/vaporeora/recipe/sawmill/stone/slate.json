@@ -1,0 +1,7 @@
+{
+  "type": "vaporeora:sawmill",
+  "ingredient": {"item": "tfc:rock/cobble/slate"},
+  "result": {"id": "tfc:brick/slate", "count": 4},
+  "duration": 100,
+  "residue": {"id": "vaporeora:stone_powder"}
+}

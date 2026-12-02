@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:block/block",
+  "gui_light": "front",
+  "ambientocclusion": false,
+  "textures": {
+    "sheet": "minecraft:block/blue_concrete",
+    "ink": "minecraft:block/light_blue_concrete",
+    "seal": "minecraft:block/gold_block",
+    "particle": "minecraft:block/blue_concrete"
+  },
+  "display": { "gui": { "rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [1, 1, 1] } },
+  "elements": [
+    { "from": [2, 1, 7], "to": [14, 15, 8], "faces": { "north": {"texture":"#sheet"}, "south": {"texture":"#sheet"}, "east": {"texture":"#sheet"}, "west": {"texture":"#sheet"}, "up": {"texture":"#sheet"}, "down": {"texture":"#sheet"} } },
+    { "from": [4, 12, 8], "to": [12, 13, 8.1], "faces": { "south": {"texture":"#ink"} } },
+    { "from": [5, 9, 8], "to": [11, 10, 8.1], "faces": { "south": {"texture":"#ink"} } },
+    { "from": [6, 6, 8], "to": [10, 7, 8.1], "faces": { "south": {"texture":"#ink"} } },
+    { "from": [7, 7, 8], "to": [9, 9, 8.1], "faces": { "south": {"texture":"#ink"} } },
+    { "from": [10, 2, 8], "to": [13, 5, 8.2], "faces": { "south": {"texture":"#seal"} } }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "particle": "vaporeora:block/anhydrous_ethanol_still",
+    "flow": "vaporeora:block/anhydrous_ethanol_flow"
+  }
+}

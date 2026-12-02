@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "GCG",
+    "GGG"
+  ],
+  "key": {
+    "G": {
+      "item": "tfc:powder/graphite"
+    },
+    "C": {
+      "item": "tfc:metal/sheet/copper"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "vaporeora:graphite_thermal_plate"
+  }
+}

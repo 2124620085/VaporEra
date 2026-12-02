@@ -1,0 +1,28 @@
+{
+  "type": "vaporeora:smelting",
+  "ingredient": {
+    "item": "vaporeora:bismuth_calcine"
+  },
+  "input_count": 10,
+  "reductant": {
+    "tag": "vaporeora:smelter_reductant"
+  },
+  "reductant_count": 2,
+  "flux": {
+    "tag": "vaporeora:smelter_flux"
+  },
+  "flux_count": 1,
+  "min_air_tier": 1,
+  "temperature": 300.0,
+  "time": 200,
+  "result_item": {
+    "id": "vaporeora:powder/bismite",
+    "count": 10
+  },
+  "slag": {
+    "metal": "bismuth",
+    "metal_mb": 20,
+    "source": "calcine",
+    "count": 1
+  }
+}

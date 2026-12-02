@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "vaporeora:tar",
+    "vaporeora:urine",
+    "vaporeora:blood",
+    "vaporeora:refined_tallow_oil",
+    "vaporeora:niter_liquor",
+    "vaporeora:potassium_brine",
+    "vaporeora:liquid_fertilizer",
+    "vaporeora:fish_fertilizer",
+    "vaporeora:feather_fertilizer",
+    "vaporeora:manure_fertilizer",
+    "vaporeora:mixed_fertilizer",
+    "vaporeora:potassium_fertilizer",
+    "vaporeora:cold_water",
+    "vaporeora:ice_water"
+  ]
+}

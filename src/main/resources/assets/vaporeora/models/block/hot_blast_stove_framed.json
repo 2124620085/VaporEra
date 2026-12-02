@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "vaporeora:block/hot_blast_stove_framed/framed_fire_bricks",
+    "up": "vaporeora:block/hot_blast_stove_framed/top",
+    "down": "vaporeora:block/hot_blast_stove_framed/bottom",
+    "north": "vaporeora:block/hot_blast_stove_framed/front",
+    "east": "vaporeora:block/hot_blast_stove_framed/framed_fire_bricks",
+    "south": "vaporeora:block/hot_blast_stove_framed/framed_fire_bricks",
+    "west": "vaporeora:block/hot_blast_stove_framed/framed_fire_bricks"
+  }
+}

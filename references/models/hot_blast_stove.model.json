@@ -1,0 +1,1768 @@
+{
+  "name": "hot_blast_stove",
+  "format": "free",
+  "texture_size": [
+    128,
+    128
+  ],
+  "default_color": "#33373c",
+  "save": true,
+  "bones": [
+    {
+      "name": "Root",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "children": [
+        {
+          "name": "Base",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "plinth",
+              "origin": [
+                -8,
+                0,
+                -8
+              ],
+              "size": [
+                16,
+                2,
+                16
+              ],
+              "color": "#4a4a4a"
+            },
+            {
+              "name": "plinth_trim",
+              "origin": [
+                -7.5,
+                2,
+                -7.5
+              ],
+              "size": [
+                15,
+                1,
+                15
+              ],
+              "color": "#666666"
+            }
+          ]
+        },
+        {
+          "name": "Body",
+          "pivot": [
+            0,
+            8,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "body",
+              "origin": [
+                -7,
+                3,
+                -7
+              ],
+              "size": [
+                14,
+                9,
+                14
+              ],
+              "color": "#33373c"
+            },
+            {
+              "name": "band_bottom_n",
+              "origin": [
+                -7.5,
+                3.05,
+                -7.4
+              ],
+              "size": [
+                15,
+                0.9,
+                0.8
+              ],
+              "color": "#4a4f55"
+            },
+            {
+              "name": "band_bottom_s",
+              "origin": [
+                -7.5,
+                3.05,
+                6.6
+              ],
+              "size": [
+                15,
+                0.9,
+                0.8
+              ],
+              "color": "#4a4f55"
+            },
+            {
+              "name": "band_bottom_w",
+              "origin": [
+                -7.4,
+                3.05,
+                -6.6
+              ],
+              "size": [
+                0.8,
+                0.9,
+                13.2
+              ],
+              "color": "#4a4f55"
+            },
+            {
+              "name": "band_bottom_e",
+              "origin": [
+                6.6,
+                3.05,
+                -6.6
+              ],
+              "size": [
+                0.8,
+                0.9,
+                13.2
+              ],
+              "color": "#4a4f55"
+            },
+            {
+              "name": "band_top_n",
+              "origin": [
+                -7.5,
+                11.15,
+                -7.4
+              ],
+              "size": [
+                15,
+                0.9,
+                0.8
+              ],
+              "color": "#4a4f55"
+            },
+            {
+              "name": "band_top_s",
+              "origin": [
+                -7.5,
+                11.15,
+                6.6
+              ],
+              "size": [
+                15,
+                0.9,
+                0.8
+              ],
+              "color": "#4a4f55"
+            },
+            {
+              "name": "band_top_w",
+              "origin": [
+                -7.4,
+                11.15,
+                -6.6
+              ],
+              "size": [
+                0.8,
+                0.9,
+                13.2
+              ],
+              "color": "#4a4f55"
+            },
+            {
+              "name": "band_top_e",
+              "origin": [
+                6.6,
+                11.15,
+                -6.6
+              ],
+              "size": [
+                0.8,
+                0.9,
+                13.2
+              ],
+              "color": "#4a4f55"
+            },
+            {
+              "name": "mortar_front_l",
+              "origin": [
+                -5.9,
+                3.9,
+                -7.15
+              ],
+              "size": [
+                0.25,
+                7,
+                0.15
+              ],
+              "color": "#b8a78f"
+            },
+            {
+              "name": "mortar_front_r",
+              "origin": [
+                5.65,
+                3.9,
+                -7.15
+              ],
+              "size": [
+                0.25,
+                7,
+                0.15
+              ],
+              "color": "#b8a78f"
+            },
+            {
+              "name": "mortar_front_l1",
+              "origin": [
+                -7,
+                5.6,
+                -7.15
+              ],
+              "size": [
+                2,
+                0.25,
+                0.15
+              ],
+              "color": "#b8a78f"
+            },
+            {
+              "name": "mortar_front_l2",
+              "origin": [
+                -7,
+                8.2,
+                -7.15
+              ],
+              "size": [
+                2,
+                0.25,
+                0.15
+              ],
+              "color": "#b8a78f"
+            },
+            {
+              "name": "mortar_front_r1",
+              "origin": [
+                5,
+                5.6,
+                -7.15
+              ],
+              "size": [
+                2,
+                0.25,
+                0.15
+              ],
+              "color": "#b8a78f"
+            },
+            {
+              "name": "mortar_front_r2",
+              "origin": [
+                5,
+                8.2,
+                -7.15
+              ],
+              "size": [
+                2,
+                0.25,
+                0.15
+              ],
+              "color": "#b8a78f"
+            },
+            {
+              "name": "mortar_east_h1",
+              "origin": [
+                7,
+                5.6,
+                -6.5
+              ],
+              "size": [
+                0.15,
+                0.25,
+                13
+              ],
+              "color": "#b8a78f"
+            },
+            {
+              "name": "mortar_east_h2",
+              "origin": [
+                7,
+                8.2,
+                -6.5
+              ],
+              "size": [
+                0.15,
+                0.25,
+                13
+              ],
+              "color": "#b8a78f"
+            },
+            {
+              "name": "mortar_east_v1",
+              "origin": [
+                7,
+                3.9,
+                -3.8
+              ],
+              "size": [
+                0.15,
+                7,
+                0.25
+              ],
+              "color": "#b8a78f"
+            },
+            {
+              "name": "mortar_east_v2",
+              "origin": [
+                7,
+                3.9,
+                1
+              ],
+              "size": [
+                0.15,
+                7,
+                0.25
+              ],
+              "color": "#b8a78f"
+            },
+            {
+              "name": "mortar_west_h1",
+              "origin": [
+                -7.15,
+                5.6,
+                -6.5
+              ],
+              "size": [
+                0.15,
+                0.25,
+                13
+              ],
+              "color": "#b8a78f"
+            },
+            {
+              "name": "mortar_west_h2",
+              "origin": [
+                -7.15,
+                8.2,
+                -6.5
+              ],
+              "size": [
+                0.15,
+                0.25,
+                13
+              ],
+              "color": "#b8a78f"
+            },
+            {
+              "name": "mortar_west_v1",
+              "origin": [
+                -7.15,
+                3.9,
+                -3.8
+              ],
+              "size": [
+                0.15,
+                7,
+                0.25
+              ],
+              "color": "#b8a78f"
+            },
+            {
+              "name": "mortar_west_v2",
+              "origin": [
+                -7.15,
+                3.9,
+                1
+              ],
+              "size": [
+                0.15,
+                7,
+                0.25
+              ],
+              "color": "#b8a78f"
+            },
+            {
+              "name": "rivet_bn_1",
+              "origin": [
+                -6.4,
+                3.3,
+                -7.55
+              ],
+              "size": [
+                0.3,
+                0.3,
+                0.3
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "rivet_bn_2",
+              "origin": [
+                -0.15,
+                3.3,
+                -7.55
+              ],
+              "size": [
+                0.3,
+                0.3,
+                0.3
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "rivet_bn_3",
+              "origin": [
+                6.1,
+                3.3,
+                -7.55
+              ],
+              "size": [
+                0.3,
+                0.3,
+                0.3
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "rivet_tn_1",
+              "origin": [
+                -6.4,
+                11.4,
+                -7.55
+              ],
+              "size": [
+                0.3,
+                0.3,
+                0.3
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "rivet_tn_2",
+              "origin": [
+                -0.15,
+                11.4,
+                -7.55
+              ],
+              "size": [
+                0.3,
+                0.3,
+                0.3
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "rivet_tn_3",
+              "origin": [
+                6.1,
+                11.4,
+                -7.55
+              ],
+              "size": [
+                0.3,
+                0.3,
+                0.3
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "rivet_be_1",
+              "origin": [
+                7.15,
+                3.3,
+                -4
+              ],
+              "size": [
+                0.3,
+                0.3,
+                0.3
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "rivet_be_2",
+              "origin": [
+                7.15,
+                3.3,
+                4
+              ],
+              "size": [
+                0.3,
+                0.3,
+                0.3
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "rivet_te_1",
+              "origin": [
+                7.15,
+                11.4,
+                -4
+              ],
+              "size": [
+                0.3,
+                0.3,
+                0.3
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "rivet_te_2",
+              "origin": [
+                7.15,
+                11.4,
+                4
+              ],
+              "size": [
+                0.3,
+                0.3,
+                0.3
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "plaque",
+              "origin": [
+                -1.2,
+                10.2,
+                -7.2
+              ],
+              "size": [
+                2.4,
+                0.5,
+                0.15
+              ],
+              "color": "#c9a227"
+            },
+            {
+              "name": "plaque_rivet_l",
+              "origin": [
+                -1,
+                10.3,
+                -7.28
+              ],
+              "size": [
+                0.15,
+                0.15,
+                0.1
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "plaque_rivet_r",
+              "origin": [
+                0.85,
+                10.3,
+                -7.28
+              ],
+              "size": [
+                0.15,
+                0.15,
+                0.1
+              ],
+              "color": "#6b7078"
+            }
+          ]
+        },
+        {
+          "name": "Firebox",
+          "pivot": [
+            0,
+            6,
+            -7
+          ],
+          "cubes": [
+            {
+              "name": "ash_frame",
+              "origin": [
+                -3.4,
+                3.2,
+                -7.3
+              ],
+              "size": [
+                6.8,
+                1.6,
+                0.3
+              ],
+              "color": "#666666"
+            },
+            {
+              "name": "ash_door",
+              "origin": [
+                -3,
+                3.4,
+                -7.5
+              ],
+              "size": [
+                6,
+                1.2,
+                0.2
+              ],
+              "color": "#2a2d31"
+            },
+            {
+              "name": "ash_handle",
+              "origin": [
+                -0.8,
+                3.8,
+                -7.75
+              ],
+              "size": [
+                1.6,
+                0.3,
+                0.25
+              ],
+              "color": "#b87333"
+            },
+            {
+              "name": "ash_hinge_l",
+              "origin": [
+                -3.2,
+                3.4,
+                -7.65
+              ],
+              "size": [
+                0.3,
+                0.9,
+                0.15
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "ash_hinge_r",
+              "origin": [
+                2.9,
+                3.4,
+                -7.65
+              ],
+              "size": [
+                0.3,
+                0.9,
+                0.15
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "firebox_frame",
+              "origin": [
+                -4.4,
+                5.2,
+                -7.3
+              ],
+              "size": [
+                8.8,
+                4.8,
+                0.3
+              ],
+              "color": "#666666"
+            },
+            {
+              "name": "firebox_door",
+              "origin": [
+                -3.9,
+                5.5,
+                -7.5
+              ],
+              "size": [
+                7.8,
+                4.2,
+                0.2
+              ],
+              "color": "#2a2d31"
+            },
+            {
+              "name": "glow_slot_1",
+              "origin": [
+                -3.3,
+                6,
+                -7.62
+              ],
+              "size": [
+                0.8,
+                3.2,
+                0.12
+              ],
+              "color": "#ff6a00"
+            },
+            {
+              "name": "glow_slot_2",
+              "origin": [
+                -1.4,
+                6,
+                -7.62
+              ],
+              "size": [
+                0.8,
+                3.2,
+                0.12
+              ],
+              "color": "#ff6a00"
+            },
+            {
+              "name": "glow_slot_3",
+              "origin": [
+                0.6,
+                6,
+                -7.62
+              ],
+              "size": [
+                0.8,
+                3.2,
+                0.12
+              ],
+              "color": "#ff6a00"
+            },
+            {
+              "name": "glow_slot_4",
+              "origin": [
+                2.5,
+                6,
+                -7.62
+              ],
+              "size": [
+                0.8,
+                3.2,
+                0.12
+              ],
+              "color": "#ff6a00"
+            },
+            {
+              "name": "glow_core",
+              "origin": [
+                -0.7,
+                6.7,
+                -7.68
+              ],
+              "size": [
+                1.4,
+                1.8,
+                0.06
+              ],
+              "color": "#ffd166"
+            },
+            {
+              "name": "grate_bar_1",
+              "origin": [
+                -2.4,
+                5.9,
+                -7.8
+              ],
+              "size": [
+                0.25,
+                3.4,
+                0.18
+              ],
+              "color": "#1f1f1f"
+            },
+            {
+              "name": "grate_bar_2",
+              "origin": [
+                -0.15,
+                5.9,
+                -7.8
+              ],
+              "size": [
+                0.25,
+                3.4,
+                0.18
+              ],
+              "color": "#1f1f1f"
+            },
+            {
+              "name": "grate_bar_3",
+              "origin": [
+                2.1,
+                5.9,
+                -7.8
+              ],
+              "size": [
+                0.25,
+                3.4,
+                0.18
+              ],
+              "color": "#1f1f1f"
+            },
+            {
+              "name": "door_hinge_l1",
+              "origin": [
+                -4.2,
+                5.9,
+                -7.7
+              ],
+              "size": [
+                0.4,
+                0.9,
+                0.2
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "door_hinge_l2",
+              "origin": [
+                -4.2,
+                8.9,
+                -7.7
+              ],
+              "size": [
+                0.4,
+                0.9,
+                0.2
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "door_latch",
+              "origin": [
+                4,
+                7.2,
+                -7.65
+              ],
+              "size": [
+                0.4,
+                0.9,
+                0.25
+              ],
+              "color": "#c9a227"
+            },
+            {
+              "name": "door_latch_handle",
+              "origin": [
+                4.25,
+                7.45,
+                -7.9
+              ],
+              "size": [
+                0.35,
+                0.35,
+                0.3
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "door_rivet_1",
+              "origin": [
+                -4.15,
+                5.35,
+                -7.38
+              ],
+              "size": [
+                0.25,
+                0.25,
+                0.12
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "door_rivet_2",
+              "origin": [
+                3.9,
+                5.35,
+                -7.38
+              ],
+              "size": [
+                0.25,
+                0.25,
+                0.12
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "door_rivet_3",
+              "origin": [
+                -4.15,
+                9.35,
+                -7.38
+              ],
+              "size": [
+                0.25,
+                0.25,
+                0.12
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "door_rivet_4",
+              "origin": [
+                3.9,
+                9.35,
+                -7.38
+              ],
+              "size": [
+                0.25,
+                0.25,
+                0.12
+              ],
+              "color": "#6b7078"
+            }
+          ]
+        },
+        {
+          "name": "EastPipe",
+          "pivot": [
+            7.4,
+            8,
+            2.6
+          ],
+          "cubes": [
+            {
+              "name": "pipe_v",
+              "origin": [
+                7.2,
+                3.1,
+                2.2
+              ],
+              "size": [
+                1.4,
+                11.9,
+                1.4
+              ],
+              "color": "#b87333"
+            },
+            {
+              "name": "pipe_flange_1",
+              "origin": [
+                7,
+                4,
+                2
+              ],
+              "size": [
+                1.8,
+                0.7,
+                1.8
+              ],
+              "color": "#c9a227"
+            },
+            {
+              "name": "pipe_flange_2",
+              "origin": [
+                7,
+                8.8,
+                2
+              ],
+              "size": [
+                1.8,
+                0.7,
+                1.8
+              ],
+              "color": "#c9a227"
+            },
+            {
+              "name": "pipe_flange_top",
+              "origin": [
+                7,
+                14.2,
+                2
+              ],
+              "size": [
+                1.8,
+                0.8,
+                1.8
+              ],
+              "color": "#c9a227"
+            },
+            {
+              "name": "pipe_valve",
+              "origin": [
+                7.1,
+                6.4,
+                2.1
+              ],
+              "size": [
+                1.5,
+                1.5,
+                1.6
+              ],
+              "color": "#b87333"
+            },
+            {
+              "name": "valve_hub",
+              "origin": [
+                8.6,
+                6.6,
+                2.5
+              ],
+              "size": [
+                0.5,
+                0.8,
+                0.8
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "valve_wheel_v",
+              "origin": [
+                8.9,
+                5.8,
+                2.85
+              ],
+              "size": [
+                0.2,
+                2.4,
+                0.2
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "valve_wheel_h",
+              "origin": [
+                8.9,
+                6.55,
+                2.15
+              ],
+              "size": [
+                0.2,
+                0.2,
+                1.9
+              ],
+              "color": "#e0b93a"
+            },
+            {
+              "name": "pipe_bracket_1",
+              "origin": [
+                6.5,
+                5.2,
+                1.8
+              ],
+              "size": [
+                0.8,
+                0.5,
+                2.4
+              ],
+              "color": "#4a4f55"
+            },
+            {
+              "name": "pipe_bracket_2",
+              "origin": [
+                6.5,
+                11,
+                1.8
+              ],
+              "size": [
+                0.8,
+                0.5,
+                2.4
+              ],
+              "color": "#4a4f55"
+            }
+          ]
+        },
+        {
+          "name": "EastGauge",
+          "pivot": [
+            7,
+            10,
+            -2.5
+          ],
+          "cubes": [
+            {
+              "name": "gauge_rim",
+              "origin": [
+                6.9,
+                9,
+                -3.9
+              ],
+              "size": [
+                0.3,
+                2.5,
+                2.7
+              ],
+              "color": "#b87333"
+            },
+            {
+              "name": "gauge_face",
+              "origin": [
+                7.2,
+                9.25,
+                -3.65
+              ],
+              "size": [
+                0.1,
+                2,
+                2.2
+              ],
+              "color": "#e8e0c8"
+            },
+            {
+              "name": "gauge_hub",
+              "origin": [
+                7.3,
+                10.1,
+                -2.55
+              ],
+              "size": [
+                0.1,
+                0.2,
+                0.2
+              ],
+              "color": "#1a1a1a"
+            },
+            {
+              "name": "gauge_needle",
+              "origin": [
+                7.3,
+                9.3,
+                -2.6
+              ],
+              "size": [
+                0.1,
+                0.9,
+                0.15
+              ],
+              "color": "#1a1a1a"
+            },
+            {
+              "name": "gauge_rivet_1",
+              "origin": [
+                7.2,
+                9.15,
+                -3.75
+              ],
+              "size": [
+                0.12,
+                0.18,
+                0.18
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "gauge_rivet_2",
+              "origin": [
+                7.2,
+                11.15,
+                -3.75
+              ],
+              "size": [
+                0.12,
+                0.18,
+                0.18
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "gauge_rivet_3",
+              "origin": [
+                7.2,
+                9.15,
+                -1.35
+              ],
+              "size": [
+                0.12,
+                0.18,
+                0.18
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "gauge_rivet_4",
+              "origin": [
+                7.2,
+                11.15,
+                -1.35
+              ],
+              "size": [
+                0.12,
+                0.18,
+                0.18
+              ],
+              "color": "#6b7078"
+            }
+          ]
+        },
+        {
+          "name": "BellowsPort",
+          "pivot": [
+            -7,
+            5.8,
+            5.2
+          ],
+          "cubes": [
+            {
+              "name": "bellows_nozzle",
+              "origin": [
+                -7.6,
+                4.7,
+                -5.5
+              ],
+              "size": [
+                1,
+                2.6,
+                2.6
+              ],
+              "color": "#b87333"
+            },
+            {
+              "name": "bellows_flange",
+              "origin": [
+                -7.9,
+                4.3,
+                -5.7
+              ],
+              "size": [
+                0.3,
+                3,
+                3
+              ],
+              "color": "#c9a227"
+            },
+            {
+              "name": "bellows_mouth",
+              "origin": [
+                -8.05,
+                4.9,
+                -5.4
+              ],
+              "size": [
+                0.15,
+                2,
+                1.8
+              ],
+              "color": "#1f1f1f"
+            },
+            {
+              "name": "bellows_rivet_1",
+              "origin": [
+                -7.95,
+                4.45,
+                -5.55
+              ],
+              "size": [
+                0.15,
+                0.18,
+                0.18
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "bellows_rivet_2",
+              "origin": [
+                -7.95,
+                7,
+                -5.55
+              ],
+              "size": [
+                0.15,
+                0.18,
+                0.18
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "bellows_rivet_3",
+              "origin": [
+                -7.95,
+                4.45,
+                -3.05
+              ],
+              "size": [
+                0.15,
+                0.18,
+                0.18
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "bellows_rivet_4",
+              "origin": [
+                -7.95,
+                7,
+                -3.05
+              ],
+              "size": [
+                0.15,
+                0.18,
+                0.18
+              ],
+              "color": "#6b7078"
+            }
+          ]
+        },
+        {
+          "name": "TopVent",
+          "pivot": [
+            0,
+            15,
+            0
+          ],
+          "cubes": [
+            {
+              "name": "top_deck",
+              "origin": [
+                -7,
+                12,
+                -7
+              ],
+              "size": [
+                14,
+                1,
+                14
+              ],
+              "color": "#666666"
+            },
+            {
+              "name": "top_neck",
+              "origin": [
+                -5.5,
+                13,
+                -5.5
+              ],
+              "size": [
+                11,
+                1.5,
+                11
+              ],
+              "color": "#33373c"
+            },
+            {
+              "name": "outlet_n",
+              "origin": [
+                -5,
+                14.5,
+                -5
+              ],
+              "size": [
+                10,
+                1.5,
+                0.8
+              ],
+              "color": "#c9a227"
+            },
+            {
+              "name": "outlet_s",
+              "origin": [
+                -5,
+                14.5,
+                4.2
+              ],
+              "size": [
+                10,
+                1.5,
+                0.8
+              ],
+              "color": "#c9a227"
+            },
+            {
+              "name": "outlet_w",
+              "origin": [
+                -5,
+                14.5,
+                -4.2
+              ],
+              "size": [
+                0.8,
+                1.5,
+                8.4
+              ],
+              "color": "#c9a227"
+            },
+            {
+              "name": "outlet_e",
+              "origin": [
+                4.2,
+                14.5,
+                -4.2
+              ],
+              "size": [
+                0.8,
+                1.5,
+                8.4
+              ],
+              "color": "#c9a227"
+            },
+            {
+              "name": "outlet_grate",
+              "origin": [
+                -4.2,
+                14.6,
+                -4.2
+              ],
+              "size": [
+                8.4,
+                0.4,
+                8.4
+              ],
+              "color": "#2a2d31"
+            },
+            {
+              "name": "outlet_glow_1",
+              "origin": [
+                -3.6,
+                15,
+                -3.6
+              ],
+              "size": [
+                1.6,
+                0.15,
+                1.6
+              ],
+              "color": "#ff8c00"
+            },
+            {
+              "name": "outlet_glow_2",
+              "origin": [
+                -0.8,
+                15,
+                -3.6
+              ],
+              "size": [
+                1.6,
+                0.15,
+                1.6
+              ],
+              "color": "#ff8c00"
+            },
+            {
+              "name": "outlet_glow_3",
+              "origin": [
+                2,
+                15,
+                -3.6
+              ],
+              "size": [
+                1.6,
+                0.15,
+                1.6
+              ],
+              "color": "#ff8c00"
+            },
+            {
+              "name": "outlet_glow_4",
+              "origin": [
+                -3.6,
+                15,
+                -0.8
+              ],
+              "size": [
+                1.6,
+                0.15,
+                1.6
+              ],
+              "color": "#ff8c00"
+            },
+            {
+              "name": "outlet_glow_5",
+              "origin": [
+                -0.8,
+                15,
+                -0.8
+              ],
+              "size": [
+                1.6,
+                0.15,
+                1.6
+              ],
+              "color": "#ffd166"
+            },
+            {
+              "name": "outlet_glow_6",
+              "origin": [
+                2,
+                15,
+                -0.8
+              ],
+              "size": [
+                1.6,
+                0.15,
+                1.6
+              ],
+              "color": "#ff8c00"
+            },
+            {
+              "name": "outlet_glow_7",
+              "origin": [
+                -3.6,
+                15,
+                2
+              ],
+              "size": [
+                1.6,
+                0.15,
+                1.6
+              ],
+              "color": "#ff8c00"
+            },
+            {
+              "name": "outlet_glow_8",
+              "origin": [
+                -0.8,
+                15,
+                2
+              ],
+              "size": [
+                1.6,
+                0.15,
+                1.6
+              ],
+              "color": "#ff8c00"
+            },
+            {
+              "name": "outlet_glow_9",
+              "origin": [
+                2,
+                15,
+                2
+              ],
+              "size": [
+                1.6,
+                0.15,
+                1.6
+              ],
+              "color": "#ff8c00"
+            },
+            {
+              "name": "outlet_rivet_1",
+              "origin": [
+                -4.6,
+                15.85,
+                -4.6
+              ],
+              "size": [
+                0.25,
+                0.15,
+                0.25
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "outlet_rivet_2",
+              "origin": [
+                4.35,
+                15.85,
+                -4.6
+              ],
+              "size": [
+                0.25,
+                0.15,
+                0.25
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "outlet_rivet_3",
+              "origin": [
+                -4.6,
+                15.85,
+                4.35
+              ],
+              "size": [
+                0.25,
+                0.15,
+                0.25
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "outlet_rivet_4",
+              "origin": [
+                4.35,
+                15.85,
+                4.35
+              ],
+              "size": [
+                0.25,
+                0.15,
+                0.25
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "shoulder_n",
+              "origin": [
+                -8,
+                15,
+                -8
+              ],
+              "size": [
+                16,
+                1,
+                3
+              ],
+              "color": "#4a4a4a"
+            },
+            {
+              "name": "shoulder_s",
+              "origin": [
+                -8,
+                15,
+                5
+              ],
+              "size": [
+                16,
+                1,
+                3
+              ],
+              "color": "#4a4a4a"
+            },
+            {
+              "name": "shoulder_w",
+              "origin": [
+                -8,
+                15,
+                -5
+              ],
+              "size": [
+                3,
+                1,
+                10
+              ],
+              "color": "#4a4a4a"
+            },
+            {
+              "name": "shoulder_e",
+              "origin": [
+                5,
+                15,
+                -5
+              ],
+              "size": [
+                3,
+                1,
+                10
+              ],
+              "color": "#4a4a4a"
+            },
+            {
+              "name": "shoulder_bolt_nw",
+              "origin": [
+                -7.55,
+                15.8,
+                -7.55
+              ],
+              "size": [
+                0.4,
+                0.2,
+                0.4
+              ],
+              "color": "#b87333"
+            },
+            {
+              "name": "shoulder_bolt_ne",
+              "origin": [
+                7.15,
+                15.8,
+                -7.55
+              ],
+              "size": [
+                0.4,
+                0.2,
+                0.4
+              ],
+              "color": "#b87333"
+            },
+            {
+              "name": "shoulder_bolt_sw",
+              "origin": [
+                -7.55,
+                15.8,
+                7.15
+              ],
+              "size": [
+                0.4,
+                0.2,
+                0.4
+              ],
+              "color": "#b87333"
+            },
+            {
+              "name": "shoulder_bolt_se",
+              "origin": [
+                7.15,
+                15.8,
+                7.15
+              ],
+              "size": [
+                0.4,
+                0.2,
+                0.4
+              ],
+              "color": "#b87333"
+            }
+          ]
+        },
+        {
+          "name": "WestHatch",
+          "pivot": [
+            -7,
+            7.5,
+            2.5
+          ],
+          "cubes": [
+            {
+              "name": "west_hatch_frame",
+              "origin": [
+                -7.2,
+                5.9,
+                1
+              ],
+              "size": [
+                0.25,
+                3.4,
+                4
+              ],
+              "color": "#666666"
+            },
+            {
+              "name": "west_hatch",
+              "origin": [
+                -7.35,
+                6.1,
+                1.2
+              ],
+              "size": [
+                0.15,
+                3,
+                3.6
+              ],
+              "color": "#2a2d31"
+            },
+            {
+              "name": "west_hatch_hinge_1",
+              "origin": [
+                -7.4,
+                6.3,
+                1.05
+              ],
+              "size": [
+                0.1,
+                0.7,
+                0.3
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "west_hatch_hinge_2",
+              "origin": [
+                -7.4,
+                8.2,
+                1.05
+              ],
+              "size": [
+                0.1,
+                0.7,
+                0.3
+              ],
+              "color": "#6b7078"
+            },
+            {
+              "name": "west_hatch_handle",
+              "origin": [
+                -7.45,
+                7.2,
+                4.15
+              ],
+              "size": [
+                0.15,
+                0.4,
+                0.8
+              ],
+              "color": "#b87333"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

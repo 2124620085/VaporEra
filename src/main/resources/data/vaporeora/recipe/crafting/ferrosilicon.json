@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:sands/silica"
+    },
+    {
+      "tag": "c:sands/silica"
+    },
+    {
+      "item": "tfc:powder/hematite"
+    },
+    {
+      "item": "tfc:powder/charcoal"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "vaporeora:ferrosilicon"
+  }
+}

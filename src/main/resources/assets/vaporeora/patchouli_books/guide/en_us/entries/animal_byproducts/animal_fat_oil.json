@@ -1,0 +1,39 @@
+{
+  "name": "Animal Fat and Lamp Oil",
+  "category": "vaporeora:animal_byproducts",
+  "icon": "vaporeora:animal_fat",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "vaporeora:animal_fat",
+      "title": "From Fat to Fuel",
+      "text": "Render animal fat into tallow, then refine it into longer-burning lamp oil. A knife with $(l:vaporeora:metalworking/knife_quenching)Skinning$() can yield extra fat while butchering."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "1. Render Tallow",
+      "text": "Add 1000 mB of water and 5 animal fat to a TFC pot. Cook at 600°C for 2400 ticks to get 1000 mB of tallow."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "2. Refine the Oil",
+      "text": "Add 1000 mB of tallow and 1 charcoal powder to the pot. Cook at 600°C for 1200 ticks to get 1000 mB of refined tallow oil."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "3. Fill a Lamp",
+      "text": "Right-click a TFC metal lamp with a bucket of refined tallow oil. A lamp holds 250 mB by default. Store the oil in buckets, tanks, or barrels."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Burn Time",
+      "text": "Burn time per mB:$(br)$(li)Refined tallow oil: 9600 ticks$(li)Olive oil: 7200 ticks$(li)Soybean oil: 7000 ticks$(li)Canola oil: 6000 ticks$(li)Tallow: 2400 ticks"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Other Use: Candles",
+      "text": "Seal 40 mB of tallow and one string in a barrel to make a TFC candle. There is no need to refine the tallow first."
+    }
+  ]
+}

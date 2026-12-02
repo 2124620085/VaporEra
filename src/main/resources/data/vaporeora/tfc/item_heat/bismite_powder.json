@@ -1,0 +1,8 @@
+{
+  "forging_temperature": 162.0,
+  "heat_capacity": 1.0,
+  "ingredient": {
+    "item": "vaporeora:powder/bismite"
+  },
+  "welding_temperature": 216.0
+}

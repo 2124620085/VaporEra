@@ -1,0 +1,11 @@
+{
+  "type": "tfc:heating",
+  "ingredient": {
+    "item": "vaporeora:large_micelle/copper_sulfide"
+  },
+  "result_item": {
+    "count": 1,
+    "id": "vaporeora:kiln_briquette/copper_sulfide"
+  },
+  "temperature": 800
+}

@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "particle": "vaporeora:block/refined_tallow_oil_still",
+    "flow": "vaporeora:block/refined_tallow_oil_flow"
+  }
+}

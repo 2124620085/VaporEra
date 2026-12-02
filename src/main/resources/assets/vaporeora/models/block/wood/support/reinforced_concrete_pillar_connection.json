@@ -1,0 +1,7 @@
+{
+  "parent": "tfc:block/wood/support/connection",
+  "textures": {
+    "texture": "tfc:block/rock/bricks/limestone",
+    "particle": "tfc:block/rock/bricks/limestone"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "vaporeora:dried_fish"
+    },
+    {
+      "item": "vaporeora:dried_fish"
+    },
+    {
+      "item": "vaporeora:dried_fish"
+    },
+    {
+      "item": "vaporeora:dried_fish"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "vaporeora:fish_bundle"
+  }
+}
