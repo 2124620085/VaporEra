@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "vaporeora:block/animal_air_duct"
+    },
+    "facing=east": {
+      "model": "vaporeora:block/animal_air_duct",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "vaporeora:block/animal_air_duct",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "vaporeora:block/animal_air_duct",
+      "y": 270
+    }
+  }
+}

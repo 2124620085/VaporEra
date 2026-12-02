@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#tfcambiental:warm_stuff",
+      "required": false
+    },
+    {
+      "id": "#tfcambiental:hot_stuff",
+      "required": false
+    }
+  ]
+}

@@ -13,6 +13,8 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.stream.Stream;
+
 public final class ModCreativeTabs
 {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS =
@@ -22,12 +24,17 @@ public final class ModCreativeTabs
         CREATIVE_MODE_TABS.register("carcasses", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.vaporeora.carcasses"))
             .icon(() -> CarcassItem.preview(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("tfc", "deer")))
-            .displayItems((parameters, output) -> parameters.holders().lookupOrThrow(Registries.ENTITY_TYPE)
-                .get(ModTags.Entities.CARCASS_ANIMALS).ifPresent(animals -> animals.stream()
+            .displayItems((parameters, output) ->
+            {
+                final var entityTypes = parameters.holders().lookupOrThrow(Registries.ENTITY_TYPE);
+                Stream.of(ModTags.Entities.CARCASS_ANIMALS, ModTags.Entities.LOOT_ONLY_CARCASS_ANIMALS)
+                    .flatMap(tag -> entityTypes.get(tag).stream().flatMap(animals -> animals.stream()))
                     .map(holder -> BuiltInRegistries.ENTITY_TYPE.getKey(holder.value()))
                     .filter(CarcassGeometry::hasPose)
+                    .distinct()
                     .sorted()
-                    .forEach(species -> output.accept(CarcassItem.preview(species)))))
+                    .forEach(species -> output.accept(CarcassItem.preview(species)));
+            })
             .build());
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MAIN = CREATIVE_MODE_TABS.register("main", () -> CreativeModeTab.builder()
@@ -127,6 +134,10 @@ public final class ModCreativeTabs
             output.accept(ModItems.ANIMAL_FAT.get());
             output.accept(ModItems.ANIMAL_OFFAL.get());
             output.accept(ModItems.BUTCHER_BLOCK.get());
+            output.accept(ModItems.STRAW_BEDDING.get());
+            output.accept(ModItems.ANIMAL_TROUGH.get());
+            output.accept(ModItems.ANIMAL_COLD_TROUGH.get());
+            output.accept(ModItems.ANIMAL_AIR_DUCT.get());
             output.accept(ModItems.URINE_BUCKET.get());
             output.accept(ModItems.BLOOD_BUCKET.get());
             output.accept(ModItems.REFINED_TALLOW_OIL_BUCKET.get());

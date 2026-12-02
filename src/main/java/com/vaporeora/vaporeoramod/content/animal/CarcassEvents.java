@@ -5,8 +5,11 @@ import com.vaporeora.vaporeoramod.registry.ModBlocks;
 import com.vaporeora.vaporeoramod.vaporeora;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
@@ -31,11 +34,13 @@ import java.util.List;
 @EventBusSubscriber(modid = vaporeora.MODID)
 public final class CarcassEvents
 {
+    private static final String CONVERTED_TO_CARCASS = "vaporeora:skip_carcass_death_animation";
+
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onLivingDrops(LivingDropsEvent event)
     {
         final LivingEntity entity = event.getEntity();
-        if (!(entity.level() instanceof ServerLevel level) || !entity.getType().is(ModTags.Entities.CARCASS_ANIMALS))
+        if (!(entity.level() instanceof ServerLevel level) || !leavesCarcass(entity.getType()))
         {
             return;
         }
@@ -63,7 +68,7 @@ public final class CarcassEvents
         if (tryPlaceCarcass(level, entity, carcass))
         {
             event.getDrops().clear();
-            entity.getPersistentData().putBoolean("vaporeora:skip_carcass_death_animation", true);
+            entity.getPersistentData().putBoolean(CONVERTED_TO_CARCASS, true);
             return;
         }
 
@@ -72,16 +77,17 @@ public final class CarcassEvents
         carcassEntity.setDefaultPickUpDelay();
         event.getDrops().clear();
         event.getDrops().add(carcassEntity);
-        entity.getPersistentData().putBoolean("vaporeora:skip_carcass_death_animation", true);
+        entity.getPersistentData().putBoolean(CONVERTED_TO_CARCASS, true);
     }
 
     public static ItemStack packDrops(LivingEntity entity, List<ItemStack> drops)
     {
-        if (!entity.getType().is(ModTags.Entities.CARCASS_ANIMALS) || drops.stream().allMatch(ItemStack::isEmpty))
+        if (!leavesCarcass(entity.getType()) || drops.stream().allMatch(ItemStack::isEmpty))
         {
             return ItemStack.EMPTY;
         }
-        final ItemStack carcass = CarcassItem.createFromDrops(drops, BloodAmounts.of(entity));
+        final boolean lootOnly = CarcassItem.isLootOnly(entity.getType());
+        final ItemStack carcass = CarcassItem.createFromDrops(drops, lootOnly ? 0 : BloodAmounts.of(entity), !lootOnly);
         if (!carcass.isEmpty())
         {
             CarcassItem.setSpecies(carcass, BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()));
@@ -89,12 +95,40 @@ public final class CarcassEvents
         return carcass;
     }
 
+    private static boolean leavesCarcass(EntityType<?> type)
+    {
+        return type.is(ModTags.Entities.CARCASS_ANIMALS) || type.is(ModTags.Entities.LOOT_ONLY_CARCASS_ANIMALS);
+    }
+
     public static void finishDeath(LivingEntity entity)
     {
-        if (!entity.level().isClientSide && entity.getPersistentData().getBoolean("vaporeora:skip_carcass_death_animation"))
+        if (!entity.level().isClientSide && convertedToCarcass(entity))
         {
             entity.discard();
         }
+    }
+
+    public static boolean convertedToCarcass(LivingEntity entity)
+    {
+        return entity.getPersistentData().getBoolean(CONVERTED_TO_CARCASS);
+    }
+
+    public static void showFatalDamage(ServerLevel level, LivingEntity entity, float damage)
+    {
+        final BlockPos pos = entity.blockPosition();
+        double x = entity.getX();
+        double y = entity.getY(0.5);
+        double z = entity.getZ();
+        if (level.getBlockEntity(pos) instanceof CarcassBlockEntity carcass)
+        {
+            final Direction facing = carcass.getBlockState().getValue(CarcassBlock.FACING);
+            final double top = pos.getY() + CarcassGeometry.footprint(carcass.getSpecies(), facing).maxY;
+            x = pos.getX() + 0.5;
+            y = Math.max(y, top + 0.2);
+            z = pos.getZ() + 0.5;
+        }
+        final int count = Mth.clamp((int) (damage * 0.5f), 1, 16);
+        level.sendParticles(ParticleTypes.DAMAGE_INDICATOR, x, y, z, count, 0.1, 0, 0.1, 0.2);
     }
 
     private static boolean tryPlaceCarcass(ServerLevel level, LivingEntity animal, ItemStack stack)

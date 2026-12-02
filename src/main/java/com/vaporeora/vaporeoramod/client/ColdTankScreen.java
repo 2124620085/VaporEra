@@ -99,11 +99,14 @@ public class ColdTankScreen extends AbstractContainerScreen<ColdTankMenu>
         inputTank.render(guiGraphics, x, y);
         outputTank.render(guiGraphics, x, y);
 
-        final int buffer = this.menu.getColdBufferPermille() * BUFFER_H / 1000;
-        guiGraphics.fill(x + BUFFER_X, y + BUFFER_Y + BUFFER_H - buffer,
-            x + BUFFER_X + BUFFER_W, y + BUFFER_Y + BUFFER_H, 0xFF5FA8C8);
-        guiGraphics.fill(x + BUFFER_X, y + BUFFER_Y + BUFFER_H - buffer,
-            x + BUFFER_X + BUFFER_W, y + BUFFER_Y + BUFFER_H - buffer + 1, 0xFFB8E8F0);
+        if (!this.menu.getStatus().animalMode())
+        {
+            final int buffer = this.menu.getColdBufferPermille() * BUFFER_H / 1000;
+            guiGraphics.fill(x + BUFFER_X, y + BUFFER_Y + BUFFER_H - buffer,
+                x + BUFFER_X + BUFFER_W, y + BUFFER_Y + BUFFER_H, 0xFF5FA8C8);
+            guiGraphics.fill(x + BUFFER_X, y + BUFFER_Y + BUFFER_H - buffer,
+                x + BUFFER_X + BUFFER_W, y + BUFFER_Y + BUFFER_H - buffer + 1, 0xFFB8E8F0);
+        }
 
         final String[] labels = {"-10", "-1", "+1", "+10"};
         for (int i = 0; i < labels.length; i++)
@@ -137,7 +140,8 @@ public class ColdTankScreen extends AbstractContainerScreen<ColdTankMenu>
         }
         final int bx = this.leftPos + BUFFER_X;
         final int by = this.topPos + BUFFER_Y;
-        if (mouseX >= bx && mouseX < bx + BUFFER_W && mouseY >= by && mouseY < by + BUFFER_H)
+        if (!this.menu.getStatus().animalMode()
+            && mouseX >= bx && mouseX < bx + BUFFER_W && mouseY >= by && mouseY < by + BUFFER_H)
         {
             guiGraphics.renderTooltip(this.font, List.of(
                 Component.translatable("gui.vaporeora.cold_tank.buffer", this.menu.getColdBufferPermille() / 10),
@@ -177,15 +181,21 @@ public class ColdTankScreen extends AbstractContainerScreen<ColdTankMenu>
         guiGraphics.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY,
             0xFFB8A98A, false);
 
-        guiGraphics.drawString(this.font,
-            Component.translatable("gui.vaporeora.cold_tank.target", this.menu.getTargetTemperature()),
-            8, 42, 0xFFE8D8A8, false);
-        guiGraphics.drawString(this.font,
-            Component.translatable("gui.vaporeora.cold_tank.current",
-                String.format("%.1f", this.menu.getCurrentGreenhouseTemperature())),
-            8, 52, 0xFFB8A98A, false);
-
         final ColdTankStatus status = this.menu.getStatus();
+        guiGraphics.drawString(this.font, Component.translatable("gui.vaporeora.cold_tank.target", this.menu.getTargetTemperature()),
+            8, 42, 0xFFE8D8A8, false);
+        if (status.animalMode())
+        {
+            guiGraphics.drawString(this.font, Component.translatable("gui.vaporeora.cold_tank.animal_mode"),
+                8, 52, 0xFFB8A98A, false);
+        }
+        else
+        {
+            guiGraphics.drawString(this.font,
+                Component.translatable("gui.vaporeora.cold_tank.current",
+                    String.format("%.1f", this.menu.getCurrentGreenhouseTemperature())),
+                8, 52, 0xFFB8A98A, false);
+        }
         guiGraphics.pose().pushPose();
         guiGraphics.pose().scale(0.75f, 0.75f, 1f);
         guiGraphics.drawString(this.font, Component.translatable(status.translationKey()),
@@ -197,11 +207,12 @@ public class ColdTankScreen extends AbstractContainerScreen<ColdTankMenu>
     {
         return switch (status)
         {
-            case COOLING -> 0xFF8FD7F0;
+            case COOLING, ANIMAL_COOLING -> 0xFF8FD7F0;
             case CHARGING -> 0xFF6FA8C8;
             case IDLE_TARGET -> 0xFF8AD06A;
-            case WAITING -> 0xFFB8A98A;
-            case NO_FLUID, OUTPUT_FULL, NO_PORT, NO_CONTROLLER, DEVICE_INSIDE, INVALID_GREENHOUSE, ELECTRIC_GREENHOUSE, WRONG_MODE -> 0xFFE06A50;
+            case WAITING, ANIMAL_IDLE -> 0xFFB8A98A;
+            case NO_FLUID, OUTPUT_FULL, NO_PORT, NO_CONTROLLER, DEVICE_INSIDE, INVALID_GREENHOUSE,
+                ELECTRIC_GREENHOUSE, WRONG_MODE, ANIMAL_NEEDS_ICE, ANIMAL_OUTPUT_FULL -> 0xFFE06A50;
         };
     }
 }

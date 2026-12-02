@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "tfc:firepit",
+    "tfc:charcoal_forge",
+    "tfc:blast_furnace",
+    "vaporeora:hot_blast_stove",
+    "#minecraft:campfires",
+    "#minecraft:fire",
+    "minecraft:lava",
+    "minecraft:magma_block"
+  ]
+}

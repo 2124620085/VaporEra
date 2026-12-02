@@ -65,7 +65,7 @@ public class CarcassBlockEntity extends BlockEntity
     /** 0 = fresh, 1 = fully rotten, derived from the TFC food inside. */
     public float getFreshness()
     {
-        return CarcassFreshness.decayOf(items);
+        return isLootOnly() ? 0f : CarcassFreshness.decayOf(items);
     }
 
     public CarcassFreshness.Stage getStage()
@@ -85,7 +85,7 @@ public class CarcassBlockEntity extends BlockEntity
      */
     public void serverTick()
     {
-        if (level == null || level.isClientSide || !(level instanceof ServerLevel serverLevel))
+        if (!(level instanceof ServerLevel serverLevel) || isLootOnly())
         {
             return;
         }
@@ -184,7 +184,7 @@ public class CarcassBlockEntity extends BlockEntity
      */
     public ItemStack butcher(int efficiency, ItemStack knife)
     {
-        if (isEmpty() || isRotten())
+        if (isLootOnly() || isEmpty() || isRotten())
         {
             return ItemStack.EMPTY;
         }
@@ -222,6 +222,29 @@ public class CarcassBlockEntity extends BlockEntity
         }
         setChanged();
         return out;
+    }
+
+    /** Take one original drop from a loot-only carcass without applying butchery bonuses. */
+    ItemStack peel()
+    {
+        if (!(level instanceof ServerLevel serverLevel) || !isLootOnly())
+        {
+            return ItemStack.EMPTY;
+        }
+
+        final ItemStack drop = extractOne();
+        if (!drop.isEmpty())
+        {
+            if (isEmpty())
+            {
+                serverLevel.removeBlock(worldPosition, false);
+            }
+            else
+            {
+                setChanged();
+            }
+        }
+        return drop;
     }
 
     private ItemStack extractOne()
@@ -375,7 +398,10 @@ public class CarcassBlockEntity extends BlockEntity
             items.set(i, ItemStack.EMPTY);
         }
         contents.copyInto(items);
-        CarcassFreshness.applyAgingTrait(items);
+        if (!isLootOnly())
+        {
+            CarcassFreshness.applyAgingTrait(items);
+        }
         cellarTrait = null;
         setChanged();
     }
@@ -396,11 +422,16 @@ public class CarcassBlockEntity extends BlockEntity
         return species;
     }
 
+    public boolean isLootOnly()
+    {
+        return CarcassItem.isLootOnly(species);
+    }
+
     public void initializeFrom(ItemStack stack)
     {
+        species = CarcassItem.getSpecies(stack);
         setContents(CarcassItem.getContents(stack));
         setBlood(CarcassItem.getBlood(stack));
-        species = CarcassItem.getSpecies(stack);
         fullFootprint = species != null;
         setChanged();
         if (level != null && !level.isClientSide)
@@ -462,7 +493,10 @@ public class CarcassBlockEntity extends BlockEntity
         blood = Math.max(0, tag.getInt("Blood"));
         species = tag.contains("Species") ? ResourceLocation.tryParse(tag.getString("Species")) : null;
         fullFootprint = tag.getBoolean("FullFootprint");
-        CarcassFreshness.applyAgingTrait(items);
+        if (!isLootOnly())
+        {
+            CarcassFreshness.applyAgingTrait(items);
+        }
         cellarTrait = null;
         currentProgress = tag.getInt("CurrentProgress");
         totalProgress = tag.getInt("TotalProgress");

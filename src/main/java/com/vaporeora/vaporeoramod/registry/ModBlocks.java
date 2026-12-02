@@ -6,6 +6,9 @@ import com.vaporeora.vaporeoramod.content.sawmill.SawmillPileBlock;
 import com.vaporeora.vaporeoramod.content.animal.ButcherBlock;
 import com.vaporeora.vaporeoramod.content.animal.CarcassBlock;
 import com.vaporeora.vaporeoramod.content.animal.CarcassPartBlock;
+import com.vaporeora.vaporeoramod.content.animal.environment.StrawBeddingBlock;
+import com.vaporeora.vaporeoramod.content.animal.environment.AnimalWaterTroughBlock;
+import com.vaporeora.vaporeoramod.content.animal.environment.AnimalAirDuctBlock;
 import com.vaporeora.vaporeoramod.content.agriculture.compost.CompostTowerTopBlock;
 import com.vaporeora.vaporeoramod.content.agriculture.greenhouse.ColdTankBlock;
 import com.vaporeora.vaporeoramod.content.agriculture.icecellar.IceCellarColdTankBlock;
@@ -572,6 +575,18 @@ public final class ModBlocks
             .noLootTable()
             .pushReaction(PushReaction.BLOCK))
     );
+
+    public static final DeferredBlock<StrawBeddingBlock> STRAW_BEDDING =
+        BLOCKS.register("straw_bedding", () -> new StrawBeddingBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.15f)
+                .sound(SoundType.GRASS).noOcclusion().ignitedByLava().pushReaction(PushReaction.DESTROY)));
+
+    public static final DeferredBlock<AnimalWaterTroughBlock> ANIMAL_TROUGH = BLOCKS.register("animal_water_trough",
+        () -> new AnimalWaterTroughBlock(BlockBehaviour.Properties.of().strength(2).sound(SoundType.WOOD).noOcclusion()));
+    public static final DeferredBlock<AnimalWaterTroughBlock> ANIMAL_COLD_TROUGH = BLOCKS.register("animal_cold_trough",
+        () -> new AnimalWaterTroughBlock(BlockBehaviour.Properties.of().strength(2).sound(SoundType.METAL).noOcclusion()));
+    public static final DeferredBlock<AnimalAirDuctBlock> ANIMAL_AIR_DUCT = BLOCKS.register("animal_air_duct",
+        () -> new AnimalAirDuctBlock(BlockBehaviour.Properties.of().strength(2).sound(SoundType.METAL)));
 
     public static final DeferredBlock<CarcassPartBlock> CARCASS_PART = BLOCKS.register(
         "carcass_part", () -> new CarcassPartBlock(BlockBehaviour.Properties.of()

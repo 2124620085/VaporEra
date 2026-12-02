@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "contents=0": {
+      "model": "vaporeora:block/animal_cold_trough"
+    },
+    "contents=1": {
+      "model": "vaporeora:block/animal_cold_trough_1"
+    },
+    "contents=2": {
+      "model": "vaporeora:block/animal_cold_trough_2"
+    }
+  }
+}

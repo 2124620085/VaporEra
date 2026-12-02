@@ -181,12 +181,11 @@ public class FireboxScreen extends AbstractContainerScreen<FireboxMenu>
         guiGraphics.drawString(this.font,
             Component.translatable("gui.vaporeora.firebox.target", this.menu.getTargetTemperature()),
             8, 42, 0xFFE8D8A8, false);
-        guiGraphics.drawString(this.font,
-            Component.translatable("gui.vaporeora.firebox.current",
-                String.format("%.1f", this.menu.getCurrentGreenhouseTemperature())),
+        final FireboxStatus status = this.menu.getStatus();
+        guiGraphics.drawString(this.font, status.animalMode() ? Component.translatable("gui.vaporeora.firebox.animal_mode")
+            : Component.translatable("gui.vaporeora.firebox.current", String.format("%.1f", this.menu.getCurrentGreenhouseTemperature())),
             8, 52, 0xFFB8A98A, false);
 
-        final FireboxStatus status = this.menu.getStatus();
         guiGraphics.pose().pushPose();
         guiGraphics.pose().scale(0.75f, 0.75f, 1f);
         guiGraphics.drawString(this.font, Component.translatable(status.translationKey()),
@@ -198,10 +197,11 @@ public class FireboxScreen extends AbstractContainerScreen<FireboxMenu>
     {
         return switch (status)
         {
-            case HEATING -> 0xFFE0A050;
+            case HEATING, ANIMAL_HEATING -> 0xFFE0A050;
             case CHARGING -> 0xFFE0C050;
             case IDLE_TARGET -> 0xFF8AD06A;
-            case NO_FUEL, NO_WATER, NO_PORT, NO_CONTROLLER, INVALID_GREENHOUSE, ELECTRIC_GREENHOUSE, WRONG_MODE -> 0xFFE06A50;
+            case NO_FUEL, NO_WATER, NO_PORT, NO_CONTROLLER, INVALID_GREENHOUSE, ELECTRIC_GREENHOUSE, WRONG_MODE,
+                DEVICE_INSIDE, ANIMAL_NO_FUEL, ANIMAL_NO_WATER -> 0xFFE06A50;
             case WAITING -> 0xFFB8A98A;
         };
     }

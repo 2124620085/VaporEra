@@ -261,13 +261,16 @@ public final class ModTags
             ResourceLocation.fromNamespaceAndPath(vaporeora.MODID, "fishing_net_catchable")
         );
 
-        /**
-         * TFC livestock that leave a butcherable carcass instead of dropping
-         * their loot directly. Wild game is intentionally not included yet.
-         */
+        /** Animals whose carcasses support ground and table butchering. */
         public static final TagKey<EntityType<?>> CARCASS_ANIMALS = TagKey.create(
             Registries.ENTITY_TYPE,
             ResourceLocation.fromNamespaceAndPath(vaporeora.MODID, "carcass_animals")
+        );
+
+        /** Animals whose carcasses only store their resolved death drops. */
+        public static final TagKey<EntityType<?>> LOOT_ONLY_CARCASS_ANIMALS = TagKey.create(
+            Registries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(vaporeora.MODID, "loot_only_carcass_animals")
         );
 
         private Entities() {}

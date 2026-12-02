@@ -49,18 +49,15 @@ repo/
 ### Local-only material ###
 /.local/
 /.claude/
-/docs/用户专用计划/
+/docs/
+/blockbench-workspace/
 /tools/firmalifeenhance_decompiled/
 /tools/rcon_test.ps1
 /.env
 /.env.*
 !/.env.example
 
-### Blockbench work files and regenerable previews ###
-/blockbench-workspace/.bb/
-/blockbench-workspace/artifacts/
-/blockbench-workspace/logs/
-/blockbench-workspace/models/
+### Regenerable previews ###
 /references/models/bessemer_p4_preview/
 
 ### Loose reports from one-off model checks ###

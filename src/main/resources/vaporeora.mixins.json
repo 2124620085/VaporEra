@@ -5,6 +5,11 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "CarcassDeathMixin",
+    "ProducingAnimalEnvironmentMixin",
+    "ProducingMammalEnvironmentMixin",
+    "BactrianCamelEnvironmentMixin",
+    "AnimalHeatBreedingMixin",
+    "CarcassPlayerAttackMixin",
     "HorizontalSupportBlockMixin",
     "DrinkableMixin",
     "ClimateMixin",

@@ -1,6 +1,9 @@
 {
+  "replace": false,
   "values": [
     "vaporeora:arsenic_poisoning",
-    "vaporeora:hypoxia"
+    "vaporeora:hypoxia",
+    "vaporeora:extreme_cold",
+    "vaporeora:extreme_heat"
   ]
 }

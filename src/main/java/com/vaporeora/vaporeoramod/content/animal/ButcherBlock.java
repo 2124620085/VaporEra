@@ -121,6 +121,11 @@ public class ButcherBlock extends BaseEntityBlock
             {
                 return ItemInteractionResult.SUCCESS;
             }
+            if (CarcassItem.isLootOnly(stack))
+            {
+                player.displayClientMessage(Component.translatable("tooltip.vaporeora.carcass.peel"), true);
+                return ItemInteractionResult.SUCCESS;
+            }
             if (butcher.hasCarcass())
             {
                 player.displayClientMessage(Component.translatable("message.vaporeora.butcher_block.occupied"), true);
@@ -148,6 +153,11 @@ public class ButcherBlock extends BaseEntityBlock
         if (!butcher.hasCarcass())
         {
             player.displayClientMessage(Component.translatable("message.vaporeora.butcher_block.empty"), true);
+            return ItemInteractionResult.SUCCESS;
+        }
+        if (CarcassItem.isLootOnly(butcher.getCarcass()))
+        {
+            player.displayClientMessage(Component.translatable("tooltip.vaporeora.carcass.peel"), true);
             return ItemInteractionResult.SUCCESS;
         }
         if (CarcassItem.isRotten(butcher.getCarcass()))

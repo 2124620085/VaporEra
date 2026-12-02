@@ -401,6 +401,11 @@ public final class ModItems
     public static final DeferredItem<Item> ANIMAL_FAT = simple("animal_fat");
     public static final DeferredItem<Item> ANIMAL_OFFAL = simple("animal_offal");
 
+    public static final DeferredItem<BlockItem> STRAW_BEDDING = ITEMS.registerSimpleBlockItem(ModBlocks.STRAW_BEDDING);
+    public static final DeferredItem<BlockItem> ANIMAL_TROUGH = ITEMS.registerSimpleBlockItem(ModBlocks.ANIMAL_TROUGH);
+    public static final DeferredItem<BlockItem> ANIMAL_COLD_TROUGH = ITEMS.registerSimpleBlockItem(ModBlocks.ANIMAL_COLD_TROUGH);
+    public static final DeferredItem<BlockItem> ANIMAL_AIR_DUCT = ITEMS.registerSimpleBlockItem(ModBlocks.ANIMAL_AIR_DUCT);
+
     /** Carried carcass. Contents live in {@link ModDataComponents#CARCASS_CONTENTS}. */
     public static final DeferredItem<CarcassItem> CARCASS = ITEMS.register(
         "carcass",

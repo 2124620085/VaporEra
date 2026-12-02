@@ -81,6 +81,7 @@ public class FireboxBlockEntity extends BlockEntity implements MenuProvider
     };
 
     private float targetTemperature = Config.FIREBOX_DEFAULT_TARGET.get();
+    private float animalTargetTemperature = Config.FIREBOX_DEFAULT_TARGET.get();
     private float heatBuffer;
     private int burnTicks;
     private int burnDuration;
@@ -89,6 +90,7 @@ public class FireboxBlockEntity extends BlockEntity implements MenuProvider
     private boolean charging;
     private boolean outputting;
     private boolean connected;
+    private long lastAnimalHeatingTick = Long.MIN_VALUE;
     private FireboxStatus status = FireboxStatus.NO_PORT;
     @Nullable
     private BlockPos controllerPos;
@@ -119,16 +121,27 @@ public class FireboxBlockEntity extends BlockEntity implements MenuProvider
         final GreenhouseControllerBlockEntity controller = currentController(level);
         if (controller == null)
         {
-            setStatus(GreenhousePortConnection.hasPort(level, worldPosition)
-                ? FireboxStatus.NO_CONTROLLER
-                : FireboxStatus.NO_PORT);
             charging = false;
             outputting = false;
-            setLit(level, false);
             clearExternalHeat(level);
+            if (GreenhousePortConnection.isInside(level, worldPosition))
+            {
+                setStatus(FireboxStatus.DEVICE_INSIDE);
+                setLit(level, false);
+            }
+            else if (GreenhousePortConnection.hasPort(level, worldPosition))
+            {
+                setStatus(FireboxStatus.NO_CONTROLLER);
+                setLit(level, false);
+            }
+            else
+            {
+                tickAnimalHeating(level);
+            }
             syncIfNeeded(level);
             return;
         }
+        lastAnimalHeatingTick = Long.MIN_VALUE;
         if (!controller.isValid())
         {
             setStatus(FireboxStatus.INVALID_GREENHOUSE);
@@ -294,6 +307,33 @@ public class FireboxBlockEntity extends BlockEntity implements MenuProvider
         return waterTank.getFluidAmount() > 0 && hasFuel();
     }
 
+    private void tickAnimalHeating(ServerLevel level)
+    {
+        if (!canCharge())
+        {
+            setStatus(waterTank.getFluidAmount() <= 0 ? FireboxStatus.ANIMAL_NO_WATER : FireboxStatus.ANIMAL_NO_FUEL);
+            setLit(level, false);
+            return;
+        }
+        if (burnTicks <= 0 && !consumeFuel())
+        {
+            setStatus(FireboxStatus.ANIMAL_NO_FUEL);
+            setLit(level, false);
+            return;
+        }
+        burnTicks--;
+        consumeWater();
+        lastAnimalHeatingTick = level.getGameTime();
+        setStatus(FireboxStatus.ANIMAL_HEATING);
+        setLit(level, true);
+    }
+
+    public boolean suppliesAnimalHeating(ServerLevel level)
+    {
+        return !isRemoved() && status == FireboxStatus.ANIMAL_HEATING
+            && lastAnimalHeatingTick >= level.getGameTime() - 1 && waterTank.getFluidAmount() > 0;
+    }
+
     private FireboxStatus missingResourceStatus()
     {
         return waterTank.getFluidAmount() <= 0 ? FireboxStatus.NO_WATER : FireboxStatus.NO_FUEL;
@@ -378,15 +418,20 @@ public class FireboxBlockEntity extends BlockEntity implements MenuProvider
 
     private float clampedTarget()
     {
+        return clampTarget(targetTemperature);
+    }
+
+    private static float clampTarget(float target)
+    {
         final int min = Config.FIREBOX_TARGET_MIN.get();
         final int max = Config.FIREBOX_TARGET_MAX.get();
-        return Mth.clamp(targetTemperature, min, max);
+        return Mth.clamp(target, Math.min(min, max), Math.max(min, max));
     }
 
     public void adjustTarget(int delta)
     {
-        targetTemperature = Mth.clamp(targetTemperature + delta,
-            Config.FIREBOX_TARGET_MIN.get(), Config.FIREBOX_TARGET_MAX.get());
+        if (status.animalMode()) animalTargetTemperature = clampTarget(animalTargetTemperature + delta);
+        else targetTemperature = clampTarget(targetTemperature + delta);
         setChanged();
     }
 
@@ -459,7 +504,12 @@ public class FireboxBlockEntity extends BlockEntity implements MenuProvider
 
     public float getTargetTemperature()
     {
-        return clampedTarget();
+        return status.animalMode() ? getAnimalTargetTemperature() : clampedTarget();
+    }
+
+    public float getAnimalTargetTemperature()
+    {
+        return clampTarget(animalTargetTemperature);
     }
 
     public int getBurnPermille()
@@ -532,12 +582,14 @@ public class FireboxBlockEntity extends BlockEntity implements MenuProvider
     {
         super.saveAdditional(tag, registries);
         tag.putFloat("TargetTemperature", targetTemperature);
+        tag.putFloat("AnimalTargetTemperature", animalTargetTemperature);
         tag.putFloat("HeatBuffer", heatBuffer);
         tag.putInt("BurnTicks", burnTicks);
         tag.putInt("BurnDuration", burnDuration);
         tag.putBoolean("Lit", lit);
         tag.putBoolean("Charging", charging);
         tag.putBoolean("Outputting", outputting);
+        tag.putDouble("WaterAccumulator", waterAccumulator);
         tag.put("Fuel", inventory.serializeNBT(registries));
         tag.put("Water", waterTank.writeToNBT(registries, new CompoundTag()));
     }
@@ -549,12 +601,15 @@ public class FireboxBlockEntity extends BlockEntity implements MenuProvider
         targetTemperature = tag.contains("TargetTemperature")
             ? tag.getFloat("TargetTemperature")
             : Config.FIREBOX_DEFAULT_TARGET.get();
+        animalTargetTemperature = tag.contains("AnimalTargetTemperature")
+            ? tag.getFloat("AnimalTargetTemperature") : Config.FIREBOX_DEFAULT_TARGET.get();
         heatBuffer = Math.max(0f, tag.getFloat("HeatBuffer"));
         burnTicks = Math.max(0, tag.getInt("BurnTicks"));
         burnDuration = Math.max(0, tag.getInt("BurnDuration"));
         lit = tag.getBoolean("Lit");
         charging = tag.getBoolean("Charging");
         outputting = tag.getBoolean("Outputting");
+        waterAccumulator = tag.getDouble("WaterAccumulator");
         inventory.deserializeNBT(registries, tag.getCompound("Fuel"));
         waterTank.readFromNBT(registries, tag.getCompound("Water"));
     }

@@ -15,7 +15,16 @@ public enum FireboxStatus
     IDLE_TARGET,
     WAITING,
     CHARGING,
-    HEATING;
+    HEATING,
+    DEVICE_INSIDE,
+    ANIMAL_NO_FUEL,
+    ANIMAL_NO_WATER,
+    ANIMAL_HEATING;
+
+    public boolean animalMode()
+    {
+        return this == ANIMAL_NO_FUEL || this == ANIMAL_NO_WATER || this == ANIMAL_HEATING;
+    }
 
     public String translationKey()
     {

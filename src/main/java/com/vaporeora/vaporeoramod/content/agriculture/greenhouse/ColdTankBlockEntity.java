@@ -69,6 +69,7 @@ public class ColdTankBlockEntity extends BlockEntity implements MenuProvider
     };
 
     private float targetTemperature = Config.COLD_TANK_DEFAULT_TARGET.get();
+    private float animalTargetTemperature = 5;
     private float coldBuffer;
     private double inputAccumulator;
     private double recoveryAccumulator;
@@ -76,6 +77,7 @@ public class ColdTankBlockEntity extends BlockEntity implements MenuProvider
     private boolean charging;
     private boolean outputting;
     private boolean connected;
+    private long lastAnimalCoolingTick = Long.MIN_VALUE;
     private ColdTankStatus status = ColdTankStatus.NO_PORT;
     @Nullable
     private BlockPos controllerPos;
@@ -103,16 +105,25 @@ public class ColdTankBlockEntity extends BlockEntity implements MenuProvider
         final GreenhouseControllerBlockEntity controller = currentController(level);
         if (controller == null)
         {
-            setStatus(GreenhousePortConnection.isInside(level, worldPosition)
-                ? ColdTankStatus.DEVICE_INSIDE
-                : GreenhousePortConnection.hasPort(level, worldPosition)
-                    ? ColdTankStatus.NO_CONTROLLER
-                    : ColdTankStatus.NO_PORT);
-            setActive(level, false);
             clearExternalCool(level);
+            if (GreenhousePortConnection.isInside(level, worldPosition))
+            {
+                setStatus(ColdTankStatus.DEVICE_INSIDE);
+                setActive(level, false);
+            }
+            else if (GreenhousePortConnection.hasPort(level, worldPosition))
+            {
+                setStatus(ColdTankStatus.NO_CONTROLLER);
+                setActive(level, false);
+            }
+            else
+            {
+                tickAnimalCooling(level);
+            }
             syncIfNeeded(level);
             return;
         }
+        lastAnimalCoolingTick = Long.MIN_VALUE;
         if (!controller.isValid())
         {
             setStatus(ColdTankStatus.INVALID_GREENHOUSE);
@@ -217,7 +228,7 @@ public class ColdTankBlockEntity extends BlockEntity implements MenuProvider
                 syncIfNeeded(level);
                 return;
             }
-            consume();
+            consume(true);
             setActive(level, true);
             setStatus(ColdTankStatus.CHARGING);
             controller.setExternalCool(target, false);
@@ -293,7 +304,32 @@ public class ColdTankBlockEntity extends BlockEntity implements MenuProvider
             : ColdTankStatus.OUTPUT_FULL;
     }
 
-    private void consume()
+    private void tickAnimalCooling(ServerLevel level)
+    {
+        charging = false;
+        outputting = false;
+        final boolean hasIceWater = inputKind() == 2;
+        final boolean hasOutputSpace = outputTank.getFluidAmount() < outputTank.getCapacity();
+        final boolean running = hasIceWater && hasOutputSpace && Config.COLD_TANK_CONSUMPTION_MB_PER_30_SECONDS.get() > 0;
+        if (running)
+        {
+            consume(false);
+            lastAnimalCoolingTick = level.getGameTime();
+        }
+        setStatus(!hasIceWater ? ColdTankStatus.ANIMAL_NEEDS_ICE
+            : !hasOutputSpace ? ColdTankStatus.ANIMAL_OUTPUT_FULL
+            : running ? ColdTankStatus.ANIMAL_COOLING : ColdTankStatus.ANIMAL_IDLE);
+        setActive(level, running);
+    }
+
+    public boolean suppliesAnimalCooling(ServerLevel level)
+    {
+        return !isRemoved() && status == ColdTankStatus.ANIMAL_COOLING
+            && lastAnimalCoolingTick >= level.getGameTime() - 1 && inputKind() == 2
+            && outputTank.getFluidAmount() < outputTank.getCapacity();
+    }
+
+    private void consume(boolean chargeBuffer)
     {
         final double perTick = Config.COLD_TANK_CONSUMPTION_MB_PER_30_SECONDS.get() / 600.0;
         if (perTick <= 0)
@@ -313,8 +349,11 @@ public class ColdTankBlockEntity extends BlockEntity implements MenuProvider
         {
             return;
         }
-        coldBuffer = Math.min(Config.COLD_TANK_BUFFER_CAPACITY.get(),
-            coldBuffer + (float) (drained.getAmount() * Config.COLD_TANK_COLD_PER_MB.get()));
+        if (chargeBuffer)
+        {
+            coldBuffer = Math.min(Config.COLD_TANK_BUFFER_CAPACITY.get(),
+                coldBuffer + (float) (drained.getAmount() * Config.COLD_TANK_COLD_PER_MB.get()));
+        }
         recoveryAccumulator += drained.getAmount() * Config.COLD_TANK_RECOVERY_RATE.get();
         final int recovered = (int) recoveryAccumulator;
         if (recovered > 0)
@@ -437,7 +476,14 @@ public class ColdTankBlockEntity extends BlockEntity implements MenuProvider
 
     public float getTargetTemperature()
     {
-        return clampedTarget();
+        return status.animalMode() ? getAnimalTargetTemperature() : clampedTarget();
+    }
+
+    public float getAnimalTargetTemperature()
+    {
+        final int min = Config.COLD_TANK_ICE_WATER_MIN.get();
+        final int max = Config.COLD_TANK_TARGET_MAX.get();
+        return Mth.clamp(animalTargetTemperature, Math.min(min, max), Math.max(min, max));
     }
 
     public float clampedTarget()
@@ -453,6 +499,13 @@ public class ColdTankBlockEntity extends BlockEntity implements MenuProvider
 
     public void adjustTarget(int delta)
     {
+        if (status.animalMode())
+        {
+            animalTargetTemperature = getAnimalTargetTemperature() + delta;
+            animalTargetTemperature = getAnimalTargetTemperature();
+            setChanged();
+            return;
+        }
         final int min = Math.min(Config.COLD_TANK_ICE_WATER_MIN.get(), Config.COLD_TANK_COLD_WATER_MIN.get());
         final int max = Config.COLD_TANK_TARGET_MAX.get();
         targetTemperature = Mth.clamp(targetTemperature + delta, Math.min(min, max), Math.max(min, max));
@@ -557,10 +610,13 @@ public class ColdTankBlockEntity extends BlockEntity implements MenuProvider
     {
         super.saveAdditional(tag, registries);
         tag.putFloat("TargetTemperature", targetTemperature);
+        tag.putFloat("AnimalTargetTemperature", animalTargetTemperature);
         tag.putFloat("ColdBuffer", coldBuffer);
         tag.putBoolean("Active", active);
         tag.putBoolean("Charging", charging);
         tag.putBoolean("Outputting", outputting);
+        tag.putDouble("InputAccumulator", inputAccumulator);
+        tag.putDouble("RecoveryAccumulator", recoveryAccumulator);
         tag.put("Input", inputTank.writeToNBT(registries, new CompoundTag()));
         tag.put("Output", outputTank.writeToNBT(registries, new CompoundTag()));
     }
@@ -572,10 +628,13 @@ public class ColdTankBlockEntity extends BlockEntity implements MenuProvider
         targetTemperature = tag.contains("TargetTemperature")
             ? tag.getFloat("TargetTemperature")
             : Config.COLD_TANK_DEFAULT_TARGET.get();
+        animalTargetTemperature = tag.contains("AnimalTargetTemperature") ? tag.getFloat("AnimalTargetTemperature") : 5;
         coldBuffer = Math.max(0f, tag.getFloat("ColdBuffer"));
         active = tag.getBoolean("Active");
         charging = tag.getBoolean("Charging");
         outputting = tag.getBoolean("Outputting");
+        inputAccumulator = tag.getDouble("InputAccumulator");
+        recoveryAccumulator = tag.getDouble("RecoveryAccumulator");
         inputTank.readFromNBT(registries, tag.getCompound("Input"));
         outputTank.readFromNBT(registries, tag.getCompound("Output"));
     }

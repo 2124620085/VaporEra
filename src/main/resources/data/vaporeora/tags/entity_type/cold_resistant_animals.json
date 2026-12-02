@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "tfc:yak",
+    "tfc:musk_ox",
+    "tfc:bactrian_camel",
+    "tfc:alpaca"
+  ]
+}

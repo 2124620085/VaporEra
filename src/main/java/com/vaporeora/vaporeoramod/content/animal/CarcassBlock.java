@@ -249,6 +249,19 @@ public class CarcassBlock extends BaseEntityBlock
             return ItemInteractionResult.SUCCESS;
         }
 
+        if (carcass.isLootOnly())
+        {
+            final ItemStack drop = carcass.peel();
+            if (!drop.isEmpty())
+            {
+                stack.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
+                player.getInventory().placeItemBackInInventory(drop);
+                level.playSound(null, pos, SoundEvents.SLIME_BLOCK_BREAK, SoundSource.BLOCKS,
+                    0.75f, 0.8f + level.random.nextFloat() * 0.4f);
+            }
+            return ItemInteractionResult.SUCCESS;
+        }
+
         if (carcass.isRotten())
         {
             player.displayClientMessage(Component.translatable("message.vaporeora.carcass.rotten_knife"), true);
@@ -286,6 +299,10 @@ public class CarcassBlock extends BaseEntityBlock
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit)
     {
+        if (level.getBlockEntity(pos) instanceof CarcassBlockEntity carcass && carcass.isLootOnly())
+        {
+            return InteractionResult.PASS;
+        }
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof CarcassBlockEntity carcass)
         {
             if (carcass.isRotten() && !player.isShiftKeyDown())
@@ -320,7 +337,7 @@ public class CarcassBlock extends BaseEntityBlock
         if (params.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof CarcassBlockEntity carcass)
         {
             final ItemStack item = CarcassItem.createWithContents(
-                carcass.getContents(), carcass.getBlood());
+                carcass.getContents(), carcass.getBlood(), !carcass.isLootOnly());
             CarcassItem.setSpecies(item, carcass.getSpecies());
             CarcassItem.sanitizeCellarTraits(item);
             return List.of(item);

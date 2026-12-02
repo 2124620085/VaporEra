@@ -3,6 +3,7 @@ package com.vaporeora.vaporeoramod.content.animal;
 import com.vaporeora.vaporeoramod.content.agriculture.icecellar.IceCellarPreservation;
 import com.vaporeora.vaporeoramod.registry.ModDataComponents;
 import com.vaporeora.vaporeoramod.registry.ModItems;
+import com.vaporeora.vaporeoramod.registry.ModTags;
 import net.dries007.tfc.common.component.food.FoodTrait;
 import net.dries007.tfc.common.component.size.IItemSize;
 import net.dries007.tfc.common.component.size.Size;
@@ -11,9 +12,11 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
@@ -82,6 +85,11 @@ public class CarcassItem extends BlockItem implements IItemSize
 
     public static ItemStack createFromDrops(List<ItemStack> drops, int blood)
     {
+        return createFromDrops(drops, blood, true);
+    }
+
+    static ItemStack createFromDrops(List<ItemStack> drops, int blood, boolean ageContents)
+    {
         final NonNullList<ItemStack> merged = NonNullList.withSize(CarcassBlockEntity.CONTENT_SLOTS, ItemStack.EMPTY);
 
         for (ItemStack drop : drops)
@@ -128,7 +136,7 @@ public class CarcassItem extends BlockItem implements IItemSize
             }
         }
 
-        return createWithContents(ItemContainerContents.fromItems(merged), blood);
+        return createWithContents(ItemContainerContents.fromItems(merged), blood, ageContents);
     }
 
     public static ItemStack createWithContents(ItemContainerContents contents)
@@ -138,10 +146,15 @@ public class CarcassItem extends BlockItem implements IItemSize
 
     public static ItemStack createWithContents(ItemContainerContents contents, int blood)
     {
+        return createWithContents(contents, blood, true);
+    }
+
+    static ItemStack createWithContents(ItemContainerContents contents, int blood, boolean ageContents)
+    {
         final ItemStack stack = new ItemStack(ModItems.CARCASS.get());
         if (contents.getSlots() > 0)
         {
-            stack.set(ModDataComponents.CARCASS_CONTENTS.get(), withAgingTrait(contents));
+            stack.set(ModDataComponents.CARCASS_CONTENTS.get(), ageContents ? withAgingTrait(contents) : contents);
         }
         if (blood > 0)
         {
@@ -221,10 +234,26 @@ public class CarcassItem extends BlockItem implements IItemSize
         return stack.is(ModItems.CARCASS.get());
     }
 
+    public static boolean isLootOnly(ItemStack stack)
+    {
+        return isLootOnly(getSpecies(stack));
+    }
+
+    static boolean isLootOnly(@Nullable ResourceLocation species)
+    {
+        return species != null && BuiltInRegistries.ENTITY_TYPE.getOptional(species)
+            .map(CarcassItem::isLootOnly).orElse(false);
+    }
+
+    static boolean isLootOnly(EntityType<?> type)
+    {
+        return type.is(ModTags.Entities.LOOT_ONLY_CARCASS_ANIMALS) && !type.is(ModTags.Entities.CARCASS_ANIMALS);
+    }
+
     /** 0 = fresh, 1 = fully rotten, derived from the TFC food inside. */
     public static float getFreshness(ItemStack carcass)
     {
-        return CarcassFreshness.decayOf(getContents(carcass));
+        return isLootOnly(carcass) ? 0f : CarcassFreshness.decayOf(getContents(carcass));
     }
 
     public static boolean isRotten(ItemStack carcass)
@@ -236,7 +265,7 @@ public class CarcassItem extends BlockItem implements IItemSize
     public static boolean ensureAgingTrait(ItemStack carcass)
     {
         final ItemContainerContents contents = getContents(carcass);
-        if (contents.getSlots() == 0)
+        if (isLootOnly(carcass) || contents.getSlots() == 0)
         {
             return false;
         }
@@ -270,7 +299,7 @@ public class CarcassItem extends BlockItem implements IItemSize
     public static boolean normalizeCellarTraits(ItemStack carcass, @Nullable Holder<FoodTrait> trait)
     {
         final ItemContainerContents contents = getContents(carcass);
-        if (contents.getSlots() == 0)
+        if (isLootOnly(carcass) || contents.getSlots() == 0)
         {
             return false;
         }
@@ -425,8 +454,13 @@ public class CarcassItem extends BlockItem implements IItemSize
             }
         }
 
-        appendFreshnessTooltip(stack, tooltip);
-        tooltip.add(Component.translatable("tooltip.vaporeora.carcass.knife")
+        final boolean lootOnly = isLootOnly(stack);
+        if (!lootOnly)
+        {
+            appendFreshnessTooltip(stack, tooltip);
+        }
+        tooltip.add(Component.translatable(lootOnly
+            ? "tooltip.vaporeora.carcass.peel" : "tooltip.vaporeora.carcass.knife")
             .withStyle(ChatFormatting.DARK_GRAY));
     }
 

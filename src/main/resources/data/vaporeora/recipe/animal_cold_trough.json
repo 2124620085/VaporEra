@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "I I",
+    " T ",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "item": "tfc:metal/ingot/wrought_iron"
+    },
+    "T": {
+      "item": "vaporeora:animal_water_trough"
+    }
+  },
+  "result": {
+    "id": "vaporeora:animal_cold_trough"
+  }
+}

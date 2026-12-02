@@ -1,0 +1,6 @@
+{
+  "comfort_min_c": 0,
+  "comfort_max_c": 25,
+  "cold_range_c": 15,
+  "heat_range_c": 15
+}

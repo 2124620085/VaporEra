@@ -1629,5 +1629,54 @@ public class Config
             .comment("Maximum tertiary alloy fraction for blue/red steel.")
             .defineInRange("bessemerConverterAlloyAdvancedTertiaryMax", 0.15, 0.0, 1.0);
 
+    public static final ModConfigSpec.BooleanValue ANIMAL_ENVIRONMENT = BUILDER
+        .define("animalEnvironmentEnabled", true);
+    public static final ModConfigSpec.BooleanValue ANIMAL_HEAT_ENABLED = BUILDER
+        .define("animalEnvironmentHeatEnabled", true);
+    public static final ModConfigSpec.DoubleValue ANIMAL_HEAT_SHADE_BONUS = BUILDER
+        .defineInRange("animalEnvironmentMaxShadeBonus", 8.0, 0.0, 20.0);
+    public static final ModConfigSpec.BooleanValue ANIMAL_HEAT_WIND = BUILDER
+        .define("animalEnvironmentHeatWindCooling", false);
+    public static final ModConfigSpec.BooleanValue ANIMAL_HEAT_HUMIDITY = BUILDER
+        .define("animalEnvironmentHumidityEnabled", true);
+    public static final ModConfigSpec.BooleanValue ANIMAL_HEAT_WAVES = BUILDER
+        .define("animalEnvironmentHeatWavesEnabled", false);
+    public static final ModConfigSpec.DoubleValue ANIMAL_HEAT_WAVE_BONUS = BUILDER
+        .defineInRange("animalEnvironmentHeatWaveBonus", 5.0, 0.0, 20.0);
+    public static final ModConfigSpec.BooleanValue ANIMAL_HEAT_BREEDING = BUILDER
+        .define("animalEnvironmentHeatBreedingRestriction", false);
+    public static final ModConfigSpec.BooleanValue ANIMAL_HEAT_DEATH = BUILDER
+        .define("animalEnvironmentExtremeHeatDeathEnabled", false);
+    public static final ModConfigSpec.DoubleValue ANIMAL_HEAT_DEATH_CHANCE = BUILDER
+        .defineInRange("animalEnvironmentExtremeHeatDeathChance", 0.10, 0.0, 1.0);
+    public static final ModConfigSpec.IntValue ANIMAL_HEAT_EXTREME_DAYS = BUILDER
+        .defineInRange("animalEnvironmentExtremeHeatDays", 3, 1, 30);
+    public static final ModConfigSpec.BooleanValue ANIMAL_ALLOW_GREENHOUSE = BUILDER
+        .define("animalEnvironmentAllowGreenhouse", true);
+    public static final ModConfigSpec.IntValue ANIMAL_FULL_INSULATION_HEIGHT = BUILDER
+        .defineInRange("animalEnvironmentFullInsulationHeight", 4, 1, 16);
+    public static final ModConfigSpec.IntValue ANIMAL_MAX_ROOF_HEIGHT = BUILDER
+        .defineInRange("animalEnvironmentMaxRoofHeight", 8, 1, 32);
+    public static final ModConfigSpec.DoubleValue ANIMAL_SHELTER_BONUS = BUILDER
+        .defineInRange("animalEnvironmentMaxShelterBonus", 10.0, 0.0, 15.0);
+    public static final ModConfigSpec.DoubleValue ANIMAL_PET_COMFORT_BONUS = BUILDER
+        .defineInRange("animalEnvironmentPetComfortBonus", 8.0, 0.0, 15.0);
+    public static final ModConfigSpec.DoubleValue ANIMAL_WET_PENALTY = BUILDER
+        .defineInRange("animalEnvironmentWetnessPenalty", 8.0, 0.0, 20.0);
+    public static final ModConfigSpec.DoubleValue ANIMAL_FAMILIARITY_FLOOR = BUILDER
+        .defineInRange("animalEnvironmentFamiliarityFloor", 0.10, 0.0, 1.0);
+    public static final ModConfigSpec.DoubleValue ANIMAL_PRODUCT_MULTIPLIER = BUILDER
+        .comment("Extra cooldown scales with cold stress and is capped at the original cooldown.")
+        .defineInRange("animalEnvironmentProductCooldownMultiplier", 1.0, 0.0, 5.0);
+    public static final ModConfigSpec.IntValue ANIMAL_EXTREME_DAYS = BUILDER
+        .comment("Continuous loaded TFC days at extreme cold pressure before death rolls begin.")
+        .defineInRange("animalEnvironmentExtremeColdDays", 3, 1, 30);
+    public static final ModConfigSpec.BooleanValue ANIMAL_EXTREME_DEATH = BUILDER
+        .define("animalEnvironmentExtremeColdDeathEnabled", true);
+    public static final ModConfigSpec.DoubleValue ANIMAL_DEATH_CHANCE = BUILDER
+        .defineInRange("animalEnvironmentExtremeColdDeathChance", 0.10, 0.0, 1.0);
+    public static final ModConfigSpec.BooleanValue ANIMAL_PET_DEATH = BUILDER
+        .define("animalEnvironmentPetDeathEnabled", true);
+
     static final ModConfigSpec SPEC = BUILDER.build();
 }
