@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "tfc:food/banana",
+    "tfc:food/cherry",
+    "tfc:food/green_apple",
+    "tfc:food/lemon",
+    "tfc:food/olive",
+    "tfc:food/orange",
+    "tfc:food/peach",
+    "tfc:food/plum",
+    "tfc:food/red_apple"
+  ]
+}

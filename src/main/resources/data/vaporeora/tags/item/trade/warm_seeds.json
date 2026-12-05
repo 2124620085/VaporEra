@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "tfc:seeds/cassava",
+    "tfc:seeds/melon",
+    "tfc:seeds/papyrus",
+    "tfc:seeds/peanut",
+    "tfc:seeds/red_bell_pepper",
+    "tfc:seeds/rice",
+    "tfc:seeds/sugarcane",
+    "tfc:seeds/tomato",
+    "tfc:seeds/yellow_bell_pepper"
+  ]
+}

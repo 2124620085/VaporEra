@@ -1,0 +1,31 @@
+{
+  "replace": false,
+  "values": [
+    "tfc:food/cabbage",
+    "tfc:food/carrot",
+    "tfc:food/garlic",
+    "tfc:food/green_bean",
+    "tfc:food/maize",
+    "tfc:food/onion",
+    "tfc:food/potato",
+    "tfc:food/soybean",
+    "tfc:food/tomato",
+    "tfc:food/barley",
+    "tfc:food/beet",
+    "tfc:food/cassava",
+    "tfc:food/green_bell_pepper",
+    "tfc:food/lentil",
+    "tfc:food/melon_slice",
+    "tfc:food/oat",
+    "tfc:food/peanut",
+    "tfc:food/pumpkin_chunks",
+    "tfc:food/radish",
+    "tfc:food/red_bell_pepper",
+    "tfc:food/rice",
+    "tfc:food/rye",
+    "tfc:food/squash",
+    "tfc:food/sugarcane",
+    "tfc:food/wheat",
+    "tfc:food/yellow_bell_pepper"
+  ]
+}

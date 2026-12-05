@@ -217,7 +217,7 @@ public class CarcassBlockEntity extends BlockEntity
         if (!out.isEmpty() && level instanceof ServerLevel serverLevel)
         {
             Block.popResource(serverLevel, worldPosition, out);
-            CarcassBonus.popTraitBonus(serverLevel, worldPosition, knife,
+            CarcassBonus.popTraitBonus(serverLevel, worldPosition, knife, out,
                 CarcassBonus.meatCandidate(out, items), serverLevel.random);
         }
         setChanged();

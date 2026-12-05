@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:egg",
+    "minecraft:feather",
+    "tfc:wool",
+    "vaporeora:commercial_milk",
+    "#c:foods/raw_meat",
+    "vaporeora:animal_fat",
+    "vaporeora:animal_offal",
+    "tfc:small_raw_hide",
+    "tfc:medium_raw_hide",
+    "tfc:large_raw_hide",
+    "#vaporeora:sheepskin_hides"
+  ]
+}

@@ -4,6 +4,7 @@ import com.vaporeora.vaporeoramod.client.ClientBessemerTrail;
 import com.vaporeora.vaporeoramod.content.crucible.LargeCrucibleMenu;
 import com.vaporeora.vaporeoramod.client.ClientBreathStatus;
 import com.vaporeora.vaporeoramod.client.ClientToxinStatus;
+import com.vaporeora.vaporeoramod.client.ClientTradeShopPreview;
 import com.vaporeora.vaporeoramod.content.qol.backpack.BackpackOpener;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -37,6 +38,8 @@ public final class ModNetwork
             BessemerTrailPacket.CODEC,
             (payload, context) -> context.enqueueWork(() -> ClientBessemerTrail.apply(payload))
         );
+        registrar.playToClient(TradeShopPreviewPacket.TYPE, TradeShopPreviewPacket.CODEC,
+            (payload, context) -> context.enqueueWork(() -> ClientTradeShopPreview.start(payload.pos())));
         registrar.playToServer(
             OpenBackpackPacket.TYPE,
             OpenBackpackPacket.CODEC,

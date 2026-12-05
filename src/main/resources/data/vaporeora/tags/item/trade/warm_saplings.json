@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "tfc:plant/banana_sapling",
+    "tfc:plant/orange_sapling",
+    {
+      "id": "firmalife:plant/fig_sapling",
+      "required": false
+    },
+    {
+      "id": "firmalife:plant/cocoa_sapling",
+      "required": false
+    }
+  ]
+}

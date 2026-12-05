@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "tfc:plant/blackberry_bush",
+    "tfc:plant/elderberry_bush",
+    "tfc:plant/gooseberry_bush",
+    "tfc:plant/raspberry_bush",
+    "tfc:plant/strawberry_bush",
+    {
+      "id": "firmalife:plant/nightshade_bush",
+      "required": false
+    }
+  ]
+}

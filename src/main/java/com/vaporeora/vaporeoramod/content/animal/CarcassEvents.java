@@ -1,5 +1,6 @@
 package com.vaporeora.vaporeoramod.content.animal;
 
+import com.vaporeora.vaporeoramod.content.trade.TradeQualityHelper;
 import com.vaporeora.vaporeoramod.registry.ModTags;
 import com.vaporeora.vaporeoramod.registry.ModBlocks;
 import com.vaporeora.vaporeoramod.vaporeora;
@@ -87,7 +88,8 @@ public final class CarcassEvents
             return ItemStack.EMPTY;
         }
         final boolean lootOnly = CarcassItem.isLootOnly(entity.getType());
-        final ItemStack carcass = CarcassItem.createFromDrops(drops, lootOnly ? 0 : BloodAmounts.of(entity), !lootOnly);
+        final ItemStack carcass = CarcassItem.createFromDrops(
+            drops, lootOnly ? 0 : BloodAmounts.of(entity), !lootOnly, TradeQualityHelper.evaluate(entity));
         if (!carcass.isEmpty())
         {
             CarcassItem.setSpecies(carcass, BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()));

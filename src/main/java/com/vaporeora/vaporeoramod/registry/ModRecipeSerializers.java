@@ -3,6 +3,7 @@ package com.vaporeora.vaporeoramod.registry;
 import com.mojang.serialization.MapCodec;
 import com.vaporeora.vaporeoramod.content.food.canning.CanningFillRecipe;
 import com.vaporeora.vaporeoramod.content.food.canning.FruitPreservePotRecipe;
+import com.vaporeora.vaporeoramod.content.trade.StripQualityRecipe;
 import com.vaporeora.vaporeoramod.recipe.ConvertingRecipe;
 import com.vaporeora.vaporeoramod.recipe.HammerAnvilRecipe;
 import com.vaporeora.vaporeoramod.recipe.RoastingRecipe;
@@ -66,6 +67,12 @@ public final class ModRecipeSerializers
         RECIPE_SERIALIZERS.register("fruit_preserve", () -> new SimpleRecipeSerializer<>(
             FruitPreservePotRecipe.CODEC,
             FruitPreservePotRecipe.STREAM_CODEC
+        ));
+
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<StripQualityRecipe>> STRIP_QUALITY =
+        RECIPE_SERIALIZERS.register("strip_quality", () -> new SimpleRecipeSerializer<>(
+            MapCodec.unit(StripQualityRecipe.INSTANCE),
+            StreamCodec.unit(StripQualityRecipe.INSTANCE)
         ));
 
     private ModRecipeSerializers() {}

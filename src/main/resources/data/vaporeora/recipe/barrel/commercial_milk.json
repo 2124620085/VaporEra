@@ -1,0 +1,21 @@
+{
+  "type": "tfc:barrel_instant",
+  "input_fluid": {
+    "tag": "firmalife:milks",
+    "amount": 250
+  },
+  "input_item": {
+    "tag": "tfc:glass_bottles",
+    "count": 1
+  },
+  "output_item": {
+    "stack": {
+      "id": "vaporeora:commercial_milk"
+    },
+    "modifiers": [
+      {
+        "type": "vaporeora:random_milk_goods"
+      }
+    ]
+  }
+}

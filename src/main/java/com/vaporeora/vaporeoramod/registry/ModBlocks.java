@@ -77,10 +77,24 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import com.vaporeora.vaporeoramod.content.trade.TestTradePostBlock;
+import com.vaporeora.vaporeoramod.content.trade.TradePostBlock;
+import com.vaporeora.vaporeoramod.content.trade.TradeTier;
 
 public final class ModBlocks
 {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(vaporeora.MODID);
+    public static final DeferredBlock<TestTradePostBlock> TEST_TRADE_POST = BLOCKS.register("test_trade_post",
+        () -> new TestTradePostBlock(BlockBehaviour.Properties.of().strength(1.5f).sound(SoundType.WOOD)));
+    public static final DeferredBlock<TradePostBlock> COPPER_TRADE_POST = registerTradePost(TradeTier.COPPER);
+    public static final DeferredBlock<TradePostBlock> IRON_TRADE_POST = registerTradePost(TradeTier.IRON);
+    public static final DeferredBlock<TradePostBlock> STEEL_TRADE_POST = registerTradePost(TradeTier.STEEL);
+
+    private static DeferredBlock<TradePostBlock> registerTradePost(TradeTier tier)
+    {
+        return BLOCKS.register(tier.getSerializedName() + "_trade_post",
+            () -> new TradePostBlock(BlockBehaviour.Properties.of().strength(1.5f).sound(SoundType.WOOD), tier));
+    }
 
     public static final DeferredBlock<RoastingFurnaceBlock> ROASTING_FURNACE = BLOCKS.register(
         "roasting_furnace",

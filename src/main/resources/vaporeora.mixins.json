@@ -4,6 +4,7 @@
   "package": "com.vaporeora.vaporeoramod.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "SheepskinWoolQualityMixin",
     "CarcassDeathMixin",
     "ProducingAnimalEnvironmentMixin",
     "ProducingMammalEnvironmentMixin",

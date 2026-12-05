@@ -1,0 +1,6 @@
+{
+  "parent": "vaporeora:block/trade_post_base",
+  "textures": {
+    "trim": "tfc:block/metal/block/copper"
+  }
+}

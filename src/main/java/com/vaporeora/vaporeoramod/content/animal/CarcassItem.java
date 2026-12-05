@@ -1,5 +1,7 @@
 package com.vaporeora.vaporeoramod.content.animal;
 
+import com.vaporeora.vaporeoramod.content.trade.TradeQuality;
+import com.vaporeora.vaporeoramod.content.trade.TradeQualityHelper;
 import com.vaporeora.vaporeoramod.content.agriculture.icecellar.IceCellarPreservation;
 import com.vaporeora.vaporeoramod.registry.ModDataComponents;
 import com.vaporeora.vaporeoramod.registry.ModItems;
@@ -85,10 +87,10 @@ public class CarcassItem extends BlockItem implements IItemSize
 
     public static ItemStack createFromDrops(List<ItemStack> drops, int blood)
     {
-        return createFromDrops(drops, blood, true);
+        return createFromDrops(drops, blood, true, TradeQuality.NONE);
     }
 
-    static ItemStack createFromDrops(List<ItemStack> drops, int blood, boolean ageContents)
+    static ItemStack createFromDrops(List<ItemStack> drops, int blood, boolean ageContents, TradeQuality quality)
     {
         final NonNullList<ItemStack> merged = NonNullList.withSize(CarcassBlockEntity.CONTENT_SLOTS, ItemStack.EMPTY);
 
@@ -100,6 +102,7 @@ public class CarcassItem extends BlockItem implements IItemSize
             }
 
             ItemStack remaining = drop.copy();
+            TradeQualityHelper.apply(remaining, quality);
             for (int i = 0; i < merged.size() && !remaining.isEmpty(); i++)
             {
                 final ItemStack existing = merged.get(i);

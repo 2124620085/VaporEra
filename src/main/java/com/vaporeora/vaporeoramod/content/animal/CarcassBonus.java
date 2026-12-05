@@ -2,6 +2,7 @@ package com.vaporeora.vaporeoramod.content.animal;
 
 import com.vaporeora.vaporeoramod.Config;
 import com.vaporeora.vaporeoramod.content.agriculture.icecellar.IceCellarPreservation;
+import com.vaporeora.vaporeoramod.content.trade.TradeQualityHelper;
 import com.vaporeora.vaporeoramod.registry.ModItems;
 import com.vaporeora.vaporeoramod.registry.ModTags;
 import net.dries007.tfc.common.items.HideItemType;
@@ -44,12 +45,13 @@ public final class CarcassBonus
                 {
                     if (large)
                     {
-                        Block.popResource(level, pos, new ItemStack(hides.get(Size.SMALL).get()));
+                        final ItemStack extraHide = new ItemStack(hides.get(Size.SMALL).get());
+                        Block.popResource(level, pos, TradeQualityHelper.inherit(extracted, extraHide));
                     }
                     else
                     {
                         final Size upgrade = small && level.random.nextInt(4) != 0 ? Size.MEDIUM : Size.LARGE;
-                        extracted = new ItemStack(hides.get(upgrade).get());
+                        extracted = TradeQualityHelper.inherit(extracted, new ItemStack(hides.get(upgrade).get()));
                     }
                 }
                 break;
@@ -111,7 +113,7 @@ public final class CarcassBonus
      * Roll the knife trait bonus after a successful cut. Call only when an item
      * actually popped out.
      */
-    public static void popTraitBonus(ServerLevel level, BlockPos pos, ItemStack knife,
+    public static void popTraitBonus(ServerLevel level, BlockPos pos, ItemStack knife, ItemStack extracted,
         @Nullable ItemStack meat, RandomSource random)
     {
         final KnifeTrait trait = KnifeTraits.get(knife);
@@ -119,7 +121,8 @@ public final class CarcassBonus
         {
             if (random.nextDouble() < Config.CARCASS_SKINNING_FAT_BONUS_CHANCE.get())
             {
-                Block.popResource(level, pos, new ItemStack(ModItems.ANIMAL_FAT.get()));
+                final ItemStack fat = new ItemStack(ModItems.ANIMAL_FAT.get());
+                Block.popResource(level, pos, TradeQualityHelper.inherit(extracted, fat));
             }
         }
         else if (trait == KnifeTrait.CUTTING)

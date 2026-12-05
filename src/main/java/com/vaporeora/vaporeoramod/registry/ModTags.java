@@ -182,6 +182,7 @@ public final class ModTags
         public static final TagKey<Item> FOODS_VEGETABLE = item("c", "foods/vegetable");
         public static final TagKey<Item> FOODS_BREAD = item("c", "foods/bread");
         public static final TagKey<Item> FOODS_FRUIT = item("c", "foods/fruit");
+        public static final TagKey<Item> SHEEPSKIN_HIDES = item(vaporeora.MODID, "sheepskin_hides");
         public static final TagKey<Item> FOODS_RAW_MEAT = item("c", "foods/raw_meat");
         public static final TagKey<Item> FOODS_RAW_FISH = item("c", "foods/raw_fish");
         public static final TagKey<Item> FOODS_DOUGH = item("c", "foods/dough");

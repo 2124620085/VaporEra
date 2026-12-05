@@ -47,6 +47,7 @@ import com.vaporeora.vaporeoramod.content.smoke.AshCanBlockEntity;
 import com.vaporeora.vaporeoramod.content.smoke.SmokeDustChamberBlockEntity;
 import com.vaporeora.vaporeoramod.content.smoke.SmokeVentBlockEntity;
 import com.vaporeora.vaporeoramod.vaporeora;
+import com.vaporeora.vaporeoramod.content.trade.TradePostBlockEntity;
 import net.dries007.tfc.common.blocks.TFCBlocks;
 import net.dries007.tfc.common.blocks.wood.Wood;
 import net.minecraft.core.registries.Registries;
@@ -59,6 +60,12 @@ public final class ModBlockEntities
 {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
         DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, vaporeora.MODID);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TradePostBlockEntity>> TRADE_POST =
+        BLOCK_ENTITIES.register("trade_post", () -> BlockEntityType.Builder
+            .of(TradePostBlockEntity::new, ModBlocks.COPPER_TRADE_POST.get(), ModBlocks.IRON_TRADE_POST.get(),
+                ModBlocks.STEEL_TRADE_POST.get())
+            .build(null));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RoastingFurnaceBlockEntity>> ROASTING_FURNACE =
         BLOCK_ENTITIES.register("roasting_furnace", () -> BlockEntityType.Builder

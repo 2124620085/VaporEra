@@ -200,7 +200,7 @@ public class ButcherBlock extends BaseEntityBlock
                 }
                 final ItemStack meat = CarcassBonus.meatCandidate(result.item(),
                     CarcassItem.getContents(butcher.getCarcass()));
-                CarcassBonus.popTraitBonus(serverLevel, pos.above(), stack, meat, serverLevel.random);
+                CarcassBonus.popTraitBonus(serverLevel, pos.above(), stack, result.item(), meat, serverLevel.random);
             }
         }
 

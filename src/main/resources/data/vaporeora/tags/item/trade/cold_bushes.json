@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "tfc:plant/blueberry_bush",
+    "tfc:plant/bunchberry_bush",
+    "tfc:plant/cloudberry_bush",
+    "tfc:plant/cranberry_bush",
+    "tfc:plant/snowberry_bush",
+    "tfc:plant/wintergreen_berry_bush"
+  ]
+}

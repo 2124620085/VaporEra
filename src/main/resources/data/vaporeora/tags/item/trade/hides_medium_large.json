@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "tfc:medium_raw_hide",
+    "tfc:large_raw_hide",
+    "tfc:medium_sheepskin_hide",
+    "tfc:large_sheepskin_hide"
+  ]
+}

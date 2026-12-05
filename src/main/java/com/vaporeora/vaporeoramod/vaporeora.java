@@ -11,12 +11,14 @@ import com.vaporeora.vaporeoramod.registry.ModBlocks;
 import com.vaporeora.vaporeoramod.registry.ModCapabilities;
 import com.vaporeora.vaporeoramod.registry.ModCreativeTabs;
 import com.vaporeora.vaporeoramod.registry.ModDataComponents;
+import com.vaporeora.vaporeoramod.registry.ModEntities;
 import com.vaporeora.vaporeoramod.registry.ModFluids;
 import com.vaporeora.vaporeoramod.registry.ModFoodTraits;
 import com.vaporeora.vaporeoramod.registry.ModItems;
 import com.vaporeora.vaporeoramod.registry.ModMenus;
 import com.vaporeora.vaporeoramod.registry.ModMobEffects;
 import com.vaporeora.vaporeoramod.registry.ModRecipeSerializers;
+import com.vaporeora.vaporeoramod.registry.ModItemStackModifiers;
 import com.vaporeora.vaporeoramod.registry.ModRecipeTypes;
 import com.vaporeora.vaporeoramod.worldgen.CityRockProcessor;
 import com.vaporeora.vaporeoramod.worldgen.MetallurgyCourt;
@@ -39,8 +41,10 @@ public class vaporeora
         ModFluids.FLUID_TYPES.register(modEventBus);
         ModFluids.FLUIDS.register(modEventBus);
         ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
+        ModEntities.ENTITIES.register(modEventBus);
         ModRecipeTypes.RECIPE_TYPES.register(modEventBus);
         ModRecipeSerializers.RECIPE_SERIALIZERS.register(modEventBus);
+        ModItemStackModifiers.TYPES.register(modEventBus);
         CityRockProcessor.TYPES.register(modEventBus);
         CityMetalLoot.TYPES.register(modEventBus);
         WootzCityStructure.TYPES.register(modEventBus);
@@ -49,6 +53,7 @@ public class vaporeora
         ModMobEffects.MOB_EFFECTS.register(modEventBus);
         ModCreativeTabs.CREATIVE_MODE_TABS.register(modEventBus);
         modEventBus.addListener(ModCapabilities::register);
+        modEventBus.addListener(ModEntities::registerAttributes);
         modEventBus.addListener(ModNetwork::register);
 
         // Make sure the default same-level / one-below bellows offsets are

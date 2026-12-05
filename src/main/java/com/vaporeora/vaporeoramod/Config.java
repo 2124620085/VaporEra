@@ -1,5 +1,7 @@
 package com.vaporeora.vaporeoramod;
 
+import com.vaporeora.vaporeoramod.content.trade.TradeLimitCalculator;
+
 import java.util.List;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
@@ -1678,5 +1680,131 @@ public class Config
     public static final ModConfigSpec.BooleanValue ANIMAL_PET_DEATH = BUILDER
         .define("animalEnvironmentPetDeathEnabled", true);
 
+    public static final ModConfigSpec.BooleanValue TRADE_QUALITY_ENABLED = BUILDER
+        .comment("Assign or transfer stars to newly produced livestock goods.")
+        .define("tradeQualityEnabled", true);
+
+    public static final ModConfigSpec.DoubleValue TRADE_QUALITY_COPPER_FAMILIARITY = BUILDER
+        .comment("Minimum TFC familiarity for copper quality. The highest qualifying tier wins.")
+        .defineInRange("tradeQualityCopperFamiliarity", 0.40, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue TRADE_QUALITY_IRON_FAMILIARITY = BUILDER
+        .comment("Minimum TFC familiarity for iron quality.")
+        .defineInRange("tradeQualityIronFamiliarity", 0.65, 0.0, 1.0);
+
+    public static final ModConfigSpec.DoubleValue TRADE_QUALITY_STEEL_FAMILIARITY = BUILDER
+        .comment("Minimum TFC familiarity for steel quality.")
+        .defineInRange("tradeQualitySteelFamiliarity", 0.90, 0.0, 1.0);
+
+    public static final ModConfigSpec.IntValue COMMERCIAL_MILK_LIFETIME_DAYS = BUILDER
+        .comment("Shelf life of newly bottled milk in TFC calendar days.")
+        .defineInRange("commercialMilkLifetimeDays", 3, 1, Integer.MAX_VALUE);
+
+    public static final ModConfigSpec.IntValue COMMERCIAL_MILK_QUALITY_NONE = BUILDER
+        .comment("Relative weight of a batch with no stars. If all four weights are zero, the batch has no stars.")
+        .defineInRange("commercialMilkQualityNone", 55, 0, Integer.MAX_VALUE);
+
+    public static final ModConfigSpec.IntValue COMMERCIAL_MILK_QUALITY_COPPER = BUILDER
+        .defineInRange("commercialMilkQualityCopper", 25, 0, Integer.MAX_VALUE);
+
+    public static final ModConfigSpec.IntValue COMMERCIAL_MILK_QUALITY_IRON = BUILDER
+        .defineInRange("commercialMilkQualityIron", 15, 0, Integer.MAX_VALUE);
+
+    public static final ModConfigSpec.IntValue COMMERCIAL_MILK_QUALITY_STEEL = BUILDER
+        .defineInRange("commercialMilkQualitySteel", 5, 0, Integer.MAX_VALUE);
+
+    public static final ModConfigSpec.EnumValue<TradeLimitCalculator.Mode> TRADE_LIMIT_MODE = BUILDER
+        .comment("Rule used by formal trade posts.")
+        .defineEnum("tradeLimitMode", TradeLimitCalculator.Mode.DYNAMIC_PRICE);
+
+    public static final ModConfigSpec.IntValue TRADE_REGION_SIZE = BUILDER
+        .comment("Region width in chunks. Changing it starts a separate set of regional accounts.")
+        .defineInRange("tradeRegionSizeChunks", 32, 1, 1024);
+
+    public static final ModConfigSpec.IntValue TRADE_MONTH_DAYS = BUILDER
+        .comment("Zero uses the TFC calendar month. Positive values use fixed windows in TFC days.")
+        .defineInRange("tradeLimitMonthDays", 0, 0, 3650);
+
+    public static final ModConfigSpec.IntValue TRADE_REGION_COIN_CAP = BUILDER
+        .comment("Base regional monthly payout cap in coins.")
+        .defineInRange("tradeRegionMonthlyCoinCap", 200, 1, 100000000);
+
+    public static final ModConfigSpec.BooleanValue TRADE_REGION_CAP_ENABLED = BUILDER
+        .comment("Apply the regional payout cap, including in NONE mode.")
+        .define("tradeRegionCapEnabled", true);
+
+    public static final ModConfigSpec.BooleanValue TRADE_REGION_CAP_STOPS_ALL = BUILDER
+        .comment("Close purchases and exchanges too when the regional cap is exhausted.")
+        .define("tradeRegionCapStopsAllTrades", false);
+
+    public static final ModConfigSpec.EnumValue<TradeLimitCalculator.Scope> TRADE_SELL_SCOPE = BUILDER
+        .comment("Dynamic sale tiers can count the player's sales or all sales in the region.")
+        .defineEnum("tradeSellCountScope", TradeLimitCalculator.Scope.PLAYER);
+
+    public static final ModConfigSpec.IntValue TRADE_HALF_AFTER = BUILDER
+        .comment("Successful sales before half-price.")
+        .defineInRange("tradeDynamicHalfAfter", 10, 0, Integer.MAX_VALUE);
+
+    public static final ModConfigSpec.IntValue TRADE_ONE_COIN_AFTER = BUILDER
+        .comment("Successful sales before the fixed one-coin tier.")
+        .defineInRange("tradeDynamicOneCoinAfter", 15, 0, Integer.MAX_VALUE);
+
+    public static final ModConfigSpec.EnumValue<TradeLimitCalculator.ScaleMode> TRADE_SCALE_MODE = BUILDER
+        .comment("Player scaling curve.")
+        .defineEnum("tradePlayerScaleMode", TradeLimitCalculator.ScaleMode.LINEAR);
+
+    public static final ModConfigSpec.DoubleValue TRADE_SCALE_STEP = BUILDER
+        .comment("Linear multiplier added per additional player.")
+        .defineInRange("tradePlayerScaleStep", 1.0, 0.0, 16.0);
+
+    public static final ModConfigSpec.DoubleValue TRADE_SCALE_MAX = BUILDER
+        .comment("Maximum player multiplier.")
+        .defineInRange("tradePlayerScaleMax", 4.0, 1.0, 16.0);
+
+    public static final ModConfigSpec.EnumValue<TradeLimitCalculator.PlayerScope> TRADE_PLAYER_SCOPE = BUILDER
+        .comment("Count online players in the shop region or across the server.")
+        .defineEnum("tradePlayerCountScope", TradeLimitCalculator.PlayerScope.REGION);
+
+    public static final ModConfigSpec.BooleanValue TRADE_SCALE_BUY = BUILDER
+        .comment("Scale purchase prices.")
+        .define("tradeScaleBuyPrices", true);
+
+    public static final ModConfigSpec.BooleanValue TRADE_SCALE_SELL_COUNT = BUILDER
+        .comment("Scale sale bundle sizes.")
+        .define("tradeScaleSellCounts", true);
+
+    public static final ModConfigSpec.BooleanValue TRADE_SCALE_SELL_PAYOUT = BUILDER
+        .comment("Scale sale payouts.")
+        .define("tradeScaleSellPayouts", true);
+
+    public static final ModConfigSpec.BooleanValue TRADE_SCALE_CAP = BUILDER
+        .comment("Scale the regional monthly payout cap.")
+        .define("tradeScaleRegionCap", true);
+
+    public static final ModConfigSpec.BooleanValue TRADE_SCALE_BARTER = BUILDER
+        .comment("Scale the material requirements for compost barter in player-scaled mode.")
+        .define("tradeScaleBarterCounts", true);
+
+    public static final ModConfigSpec.DoubleValue TRADE_SHOP_BASE_CHANCE = BUILDER
+        .defineInRange("tradeShopBaseChance", 0.30, 0.0, 1.0);
+    public static final ModConfigSpec.DoubleValue TRADE_SHOP_CHANCE_STEP = BUILDER
+        .defineInRange("tradeShopChanceStep", 0.30, 0.0, 1.0);
+    public static final ModConfigSpec.DoubleValue TRADE_SHOP_MAX_CHANCE = BUILDER
+        .defineInRange("tradeShopMaxChance", 1.0, 0.0, 1.0);
+    public static final ModConfigSpec.BooleanValue TRADE_MERCHANT_INVULNERABLE = BUILDER
+        .comment("Whether merchants are immune to damage. Merchants never drop items or experience.")
+        .define("tradeMerchantInvulnerable", true);
+    public static final ModConfigSpec.DoubleValue TRADE_WILD_DAILY_CHANCE = BUILDER
+        .defineInRange("tradeWildDailyChance", 0.10, 0.0, 1.0);
+    public static final ModConfigSpec.DoubleValue TRADE_WILD_REGION_CHANCE = BUILDER
+        .defineInRange("tradeWildRegionChance", 0.10, 0.0, 1.0);
+    public static final ModConfigSpec.IntValue TRADE_WILD_PER_DAY_LIMIT = BUILDER
+        .defineInRange("tradeWildPerDayLimit", 1, 1, 64);
+    public static final ModConfigSpec.BooleanValue TRADE_WILD_SITE_PREVIEW = BUILDER
+        .comment("Show newly built wild camp coordinates in chat for testing.")
+        .define("tradeWildSitePreview", false);
+    public static final ModConfigSpec.BooleanValue TRADE_DAILY_DEMAND_ENABLED = BUILDER
+        .comment("Show daily category bonuses on regular trade post buyback offers.")
+        .define("tradeDailyDemandEnabled", true);
     static final ModConfigSpec SPEC = BUILDER.build();
 }

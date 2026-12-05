@@ -5,6 +5,7 @@ import com.eerussianguy.firmalife.common.items.FLItems;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.vaporeora.vaporeoramod.network.OpenBackpackPacket;
 import com.vaporeora.vaporeoramod.registry.ModBlockEntities;
+import com.vaporeora.vaporeoramod.registry.ModEntities;
 import com.vaporeora.vaporeoramod.registry.ModFluids;
 import com.vaporeora.vaporeoramod.registry.ModFoodTraits;
 import com.vaporeora.vaporeoramod.registry.ModMenus;
@@ -14,6 +15,7 @@ import net.dries007.tfc.common.component.food.FoodCapability;
 import net.dries007.tfc.common.items.TFCItems;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.entity.WanderingTraderRenderer;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.FluidTags;
@@ -142,6 +144,8 @@ public final class ClientEvents
         event.register(ModMenus.BESSEMER_CONVERTER.get(), BessemerConverterScreen::new);
         event.register(ModMenus.SMOKING_OVEN.get(), SmokingOvenScreen::new);
         event.register(ModMenus.DRYING_KILN.get(), DryingKilnScreen::new);
+        event.register(ModMenus.TEST_TRADE_POST.get(), TestTradePostScreen::new);
+        event.register(ModMenus.TRADE_POST.get(), TradeScreen::new);
         event.register(ModMenus.CHARCOAL_KILN.get(), CharcoalKilnScreen::new);
         event.register(ModMenus.MECHANICAL_HAMMER.get(), MechanicalHammerScreen::new);
         event.register(ModMenus.COMPOST_TOWER.get(), CompostTowerScreen::new);
@@ -396,6 +400,11 @@ public final class ClientEvents
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event)
     {
+        event.registerEntityRenderer(ModEntities.MERCHANT.get(), WanderingTraderRenderer::new);
+        event.registerEntityRenderer(ModEntities.CARAVAN_GUARD.get(), net.minecraft.client.renderer.entity.WolfRenderer::new);
+        event.registerEntityRenderer(ModEntities.CARAVAN_MULE.get(), context ->
+            new net.dries007.tfc.client.render.entity.TFCChestedHorseRenderer<>(context, 0.92F,
+                net.dries007.tfc.client.RenderHelpers.layerId("mule"), "mule"));
         event.registerBlockEntityRenderer(ModBlockEntities.CARCASS.get(), CarcassRenderer.Ground::new);
         event.registerBlockEntityRenderer(ModBlockEntities.BUTCHER_BLOCK.get(), CarcassRenderer.Table::new);
         event.registerBlockEntityRenderer(ModBlockEntities.HAMMER_ANVIL.get(), HammerAnvilRenderer::new);

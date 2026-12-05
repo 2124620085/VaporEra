@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "tfc:seeds/beet",
+    "tfc:seeds/cabbage",
+    "tfc:seeds/carrot",
+    "tfc:seeds/green_bean",
+    "tfc:seeds/jute",
+    "tfc:seeds/lentil",
+    "tfc:seeds/maize",
+    "tfc:seeds/onion",
+    "tfc:seeds/pumpkin",
+    "tfc:seeds/squash"
+  ]
+}

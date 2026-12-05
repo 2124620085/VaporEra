@@ -1,6 +1,8 @@
 package com.vaporeora.vaporeoramod.registry;
 
 import com.mojang.serialization.Codec;
+import com.vaporeora.vaporeoramod.content.trade.PerishableGoods;
+import com.vaporeora.vaporeoramod.content.trade.TradeQuality;
 import com.vaporeora.vaporeoramod.content.animal.KnifeTrait;
 import com.vaporeora.vaporeoramod.content.hammer.BloomProgress;
 import com.vaporeora.vaporeoramod.content.tool.treatment.CarbonTreatment;
@@ -27,6 +29,16 @@ public final class ModDataComponents
 {
     public static final DeferredRegister.DataComponents DATA_COMPONENTS =
         DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, vaporeora.MODID);
+
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<TradeQuality>> QUALITY =
+        DATA_COMPONENTS.registerComponentType("quality", builder -> builder
+            .persistent(TradeQuality.CODEC)
+            .networkSynchronized(ByteBufCodecs.fromCodec(TradeQuality.CODEC)));
+
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<PerishableGoods>> PERISHABLE_GOODS =
+        DATA_COMPONENTS.registerComponentType("perishable_goods", builder -> builder
+            .persistent(PerishableGoods.CODEC)
+            .networkSynchronized(PerishableGoods.STREAM_CODEC));
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<BagContents>> BAG_CONTENTS =
         DATA_COMPONENTS.registerComponentType("bag_contents", builder -> builder

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "#vaporeora:trade/raw_meat",
+    "#vaporeora:trade/animal_fat",
+    "#vaporeora:trade/animal_offal",
+    "#vaporeora:trade/hides_small",
+    "#vaporeora:trade/hides_medium_large",
+    "#vaporeora:trade/wool",
+    "#vaporeora:trade/eggs",
+    "#vaporeora:trade/feathers",
+    "#vaporeora:trade/commercial_milk"
+  ]
+}

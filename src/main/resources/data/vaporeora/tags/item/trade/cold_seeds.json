@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "tfc:seeds/alfalfa",
+    "tfc:seeds/barley",
+    "tfc:seeds/canola",
+    "tfc:seeds/garlic",
+    "tfc:seeds/oat",
+    "tfc:seeds/potato",
+    "tfc:seeds/radish",
+    "tfc:seeds/rye",
+    "tfc:seeds/soybean",
+    "tfc:seeds/wheat"
+  ]
+}

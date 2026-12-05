@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "tfc:plant/green_apple_sapling",
+    "tfc:plant/plum_sapling",
+    "tfc:plant/red_apple_sapling"
+  ]
+}

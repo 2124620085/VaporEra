@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "vaporeora:block/steel_trade_post"
+    },
+    "facing=east": {
+      "model": "vaporeora:block/steel_trade_post",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "vaporeora:block/steel_trade_post",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "vaporeora:block/steel_trade_post",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:chest"
+    },
+    {
+      "item": "tfc:metal/ingot/copper"
+    },
+    {
+      "item": "tfc:straw"
+    }
+  ],
+  "result": {
+    "id": "vaporeora:copper_trade_post"
+  }
+}

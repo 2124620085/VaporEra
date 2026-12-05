@@ -44,6 +44,7 @@ import com.vaporeora.vaporeoramod.content.smoke.SmokeBlockItem;
 import com.vaporeora.vaporeoramod.content.tool.ChainsawItem;
 import com.vaporeora.vaporeoramod.content.tool.HeadlessToolItem;
 import com.vaporeora.vaporeoramod.content.tool.JackhammerItem;
+import com.vaporeora.vaporeoramod.content.trade.CommercialMilkItem;
 import com.vaporeora.vaporeoramod.content.toxic.ClothMaskItem;
 import com.vaporeora.vaporeoramod.content.toxic.DirtyClothMaskItem;
 import com.vaporeora.vaporeoramod.content.toxic.MedicineItem;
@@ -64,6 +65,8 @@ public final class ModItems
 {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(vaporeora.MODID);
     public static final DeferredItem<Item> MASTER_ALLOY_BLUEPRINT = ITEMS.register("wootz_master_alloy_blueprint", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> WOOTZ_CITY_MAP = ITEMS.register("wootz_city_map",
+        () -> new com.vaporeora.vaporeoramod.content.trade.WootzCityMapItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<Item> MASTER_ALLOY = ITEMS.register("wootz_master_alloy", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> WOOTZ_POWDER = simple("wootz_powder");
     public static final DeferredItem<Item> MASTER_ALLOY_POWDER = simple("wootz_master_alloy_powder");
@@ -323,6 +326,18 @@ public final class ModItems
     public static final DeferredItem<Item> SMALL_CHARCOAL = ITEMS.registerSimpleItem("small_charcoal", new Item.Properties());
     public static final DeferredItem<BlockItem> SMOKING_OVEN = ITEMS.registerSimpleBlockItem(ModBlocks.SMOKING_OVEN);
     public static final DeferredItem<BlockItem> DRYING_KILN = ITEMS.registerSimpleBlockItem(ModBlocks.DRYING_KILN);
+    public static final DeferredItem<BlockItem> TEST_TRADE_POST = ITEMS.registerSimpleBlockItem(ModBlocks.TEST_TRADE_POST);
+    public static final DeferredItem<BlockItem> COPPER_TRADE_POST = ITEMS.registerSimpleBlockItem(ModBlocks.COPPER_TRADE_POST);
+    public static final DeferredItem<BlockItem> IRON_TRADE_POST = ITEMS.registerSimpleBlockItem(ModBlocks.IRON_TRADE_POST);
+    public static final DeferredItem<BlockItem> STEEL_TRADE_POST = ITEMS.registerSimpleBlockItem(ModBlocks.STEEL_TRADE_POST);
+    public static final DeferredItem<Item> TRADE_RECOMMENDATION = ITEMS.register("trade_recommendation",
+        () -> new com.vaporeora.vaporeoramod.content.trade.TradePromotionItem(new Item.Properties().stacksTo(1), false));
+    public static final DeferredItem<Item> TRADE_LICENSE = ITEMS.register("trade_license",
+        () -> new com.vaporeora.vaporeoramod.content.trade.TradePromotionItem(new Item.Properties().stacksTo(1), true));
+
+    public static final DeferredItem<Item> TRADE_COIN_1 = simple("trade_coin_1");
+    public static final DeferredItem<Item> TRADE_COIN_10 = simple("trade_coin_10");
+    public static final DeferredItem<Item> TRADE_COIN_100 = simple("trade_coin_100");
     public static final DeferredItem<BlockItem> RETORT = ITEMS.registerSimpleBlockItem(ModBlocks.RETORT);
     public static final DeferredItem<BlockItem> TINNING_POT = ITEMS.registerSimpleBlockItem(ModBlocks.TINNING_POT);
     public static final DeferredItem<TooltipItem> PRESSURE_RELIEF_VALVE = ITEMS.register(
@@ -400,6 +415,8 @@ public final class ModItems
     // blood, horn/hoof and sinew arrive with the butchering station.
     public static final DeferredItem<Item> ANIMAL_FAT = simple("animal_fat");
     public static final DeferredItem<Item> ANIMAL_OFFAL = simple("animal_offal");
+    public static final DeferredItem<CommercialMilkItem> COMMERCIAL_MILK =
+        ITEMS.register("commercial_milk", () -> new CommercialMilkItem(new Item.Properties()));
 
     public static final DeferredItem<BlockItem> STRAW_BEDDING = ITEMS.registerSimpleBlockItem(ModBlocks.STRAW_BEDDING);
     public static final DeferredItem<BlockItem> ANIMAL_TROUGH = ITEMS.registerSimpleBlockItem(ModBlocks.ANIMAL_TROUGH);

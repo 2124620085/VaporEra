@@ -21,6 +21,9 @@ import com.vaporeora.vaporeoramod.content.converting.ConvertingFurnaceMenu;
 import com.vaporeora.vaporeoramod.content.steelmaking.BessemerConverterMenu;
 import com.vaporeora.vaporeoramod.content.smelting.SmeltingFurnaceMenu;
 import com.vaporeora.vaporeoramod.vaporeora;
+import com.vaporeora.vaporeoramod.content.trade.TestTradePostMenu;
+import com.vaporeora.vaporeoramod.content.trade.TradeMenu;
+import com.vaporeora.vaporeoramod.content.trade.TradePostView;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
@@ -31,6 +34,14 @@ public final class ModMenus
 {
     public static final DeferredRegister<MenuType<?>> MENUS =
         DeferredRegister.create(Registries.MENU, vaporeora.MODID);
+
+    public static final DeferredHolder<MenuType<?>, MenuType<TestTradePostMenu>> TEST_TRADE_POST =
+        MENUS.register("test_trade_post", () -> IMenuTypeExtension.create((id, inventory, data) ->
+            new TestTradePostMenu(id, inventory, net.minecraft.world.inventory.ContainerLevelAccess.NULL)));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<TradeMenu>> TRADE_POST =
+        MENUS.register("trade_post", () -> IMenuTypeExtension.create((id, inventory, data) ->
+            new TradeMenu(id, inventory, TradePostView.read(data))));
 
     public static final DeferredHolder<MenuType<?>, MenuType<RoastingFurnaceMenu>> ROASTING_FURNACE =
         MENUS.register("roasting_furnace", () -> IMenuTypeExtension.create((containerId, inventory, data) ->

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "firmalife:plant/pineapple_bush",
+      "required": false
+    }
+  ]
+}

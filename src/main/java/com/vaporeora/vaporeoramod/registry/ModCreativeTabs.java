@@ -73,6 +73,13 @@ public final class ModCreativeTabs
             output.accept(ModItems.CREATIVE_DEPHOSPHORIZER.get());
             output.accept(ModItems.SMOKING_OVEN.get());
             output.accept(ModItems.DRYING_KILN.get());
+            output.accept(ModItems.TEST_TRADE_POST.get());
+            output.accept(ModItems.COPPER_TRADE_POST.get());
+            output.accept(ModItems.IRON_TRADE_POST.get());
+            output.accept(ModItems.STEEL_TRADE_POST.get());
+            output.accept(ModItems.TRADE_COIN_1.get());
+            output.accept(ModItems.TRADE_COIN_10.get());
+            output.accept(ModItems.TRADE_COIN_100.get());
             output.accept(ModItems.RETORT.get());
             output.accept(ModItems.PRESSURE_RELIEF_VALVE.get());
             output.accept(ModItems.WOOD_CHIPS.get());
@@ -133,6 +140,7 @@ public final class ModCreativeTabs
             output.accept(ModItems.MANURE.get());
             output.accept(ModItems.ANIMAL_FAT.get());
             output.accept(ModItems.ANIMAL_OFFAL.get());
+            output.accept(ModItems.COMMERCIAL_MILK.get());
             output.accept(ModItems.BUTCHER_BLOCK.get());
             output.accept(ModItems.STRAW_BEDDING.get());
             output.accept(ModItems.ANIMAL_TROUGH.get());

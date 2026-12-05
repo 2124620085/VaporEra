@@ -1,0 +1,74 @@
+{
+  "steel_trades": {
+    "rotten_food_per_compost": 4,
+    "rotten_compost_per_compost": 1,
+    "natural_fertilizer": { "count": 4, "value": 2 },
+    "tower_compost": { "count": 5, "value": 2 },
+    "city_map_price": 100,
+    "single_fertilizer_chance": 0.08,
+    "single_fertilizer_price": 20,
+    "blueprint_chance": 0.02,
+    "blueprint_price": 300
+  },
+  "test_maize_seeds": {
+    "count": 8,
+    "value": 4
+  },
+  "test_quality_cap": 2,
+  "test_milk_min_days": 2,
+  "freshness": {
+    "fresh_min_percent": 70,
+    "semi_fresh_min_percent": 40,
+    "semi_fresh_price_percent": 75
+  },
+  "quality_multipliers": {
+    "none": 1,
+    "copper": 2,
+    "iron": 3,
+    "steel": 4
+  },
+  "tier_markup_percent": {
+    "wild": 300,
+    "copper": 200,
+    "iron": 150,
+    "steel": 100
+  },
+  "bundles": {
+    "#vaporeora:trade/raw_meat": {
+      "count": 8,
+      "value": 1
+    },
+    "#vaporeora:trade/animal_fat": {
+      "count": 4,
+      "value": 1
+    },
+    "#vaporeora:trade/animal_offal": {
+      "count": 4,
+      "value": 1
+    },
+    "#vaporeora:trade/hides_small": {
+      "count": 1,
+      "value": 1
+    },
+    "#vaporeora:trade/hides_medium_large": {
+      "count": 1,
+      "value": 2
+    },
+    "#vaporeora:trade/wool": {
+      "count": 4,
+      "value": 1
+    },
+    "#vaporeora:trade/eggs": {
+      "count": 8,
+      "value": 1
+    },
+    "#vaporeora:trade/feathers": {
+      "count": 8,
+      "value": 1
+    },
+    "#vaporeora:trade/commercial_milk": {
+      "count": 1,
+      "value": 1
+    }
+  }
+}
