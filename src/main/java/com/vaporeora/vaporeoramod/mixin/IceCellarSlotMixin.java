@@ -18,6 +18,10 @@ public abstract class IceCellarSlotMixin
     @Inject(method = "onTake", at = @At("HEAD"))
     private void vaporeora$sanitizeTakenStack(Player player, ItemStack stack, CallbackInfo ci)
     {
-        IceCellarPreservation.sanitizeTakenStack(stack);
+        // TFC quickMoveStack passes the remainder to onTake after a partial transfer.
+        if (stack != ((CallbackSlot) (Object) this).getItem())
+        {
+            IceCellarPreservation.sanitizeTakenStack(stack);
+        }
     }
 }

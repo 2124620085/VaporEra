@@ -39,11 +39,12 @@ public abstract class IceCellarMenuMixin
         {
             return;
         }
-        for (Slot slot : slots)
+        // The source can be empty after a successful move. Only inspect destination slots.
+        for (int index = startIndex; index < endIndex; index++)
         {
-            if (slot.container instanceof Inventory)
+            final Slot slot = slots.get(index);
+            if (slot.container instanceof Inventory && IceCellarPreservation.sanitizeTakenStack(slot.getItem()))
             {
-                IceCellarPreservation.sanitizeTakenStack(slot.getItem());
                 slot.setChanged();
             }
         }

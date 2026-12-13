@@ -4,12 +4,14 @@ import java.util.Set;
 
 import com.eerussianguy.firmalife.common.blockentities.ClimateReceiver;
 import com.eerussianguy.firmalife.common.blockentities.FoodShelfBlockEntity;
+import com.eerussianguy.firmalife.common.blockentities.SimpleItemRecipeBlockEntity;
 import com.eerussianguy.firmalife.common.items.FLFoodTraits;
 import com.vaporeora.vaporeoramod.content.animal.CarcassItem;
 import com.vaporeora.vaporeoramod.registry.ModFoodTraits;
 import net.dries007.tfc.common.blockentities.InventoryBlockEntity;
 import net.dries007.tfc.common.component.food.FoodCapability;
 import net.dries007.tfc.common.component.food.FoodTrait;
+import net.dries007.tfc.common.component.food.IFood;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.world.Container;
@@ -17,12 +19,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.items.IItemHandlerModifiable;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import org.jetbrains.annotations.Nullable;
 
 /**
- * Applies the ice cellar preservation tier to Firmalife food shelves and
- * hangers. The tier replaces Firmalife's own shelved/hung trait rather than
- * stacking with it, and is removed as soon as the food leaves the rack.
+ * Keeps a single storage bonus on food in racks, containers and carcasses.
  */
 public final class IceCellarPreservation
 {
@@ -39,6 +39,7 @@ public final class IceCellarPreservation
     {
     }
 
+    @Nullable
     public static Holder<FoodTrait> traitFor(Level level, BlockPos pos)
     {
         if (level.isClientSide)
@@ -49,47 +50,10 @@ public final class IceCellarPreservation
         return controller == null ? null : controller.getPreservationTrait();
     }
 
-    public static void syncShelf(FoodShelfBlockEntity shelf, Holder<FoodTrait> trait)
+    public static void syncShelf(FoodShelfBlockEntity shelf, @Nullable Holder<FoodTrait> trait)
     {
-        final ItemStackHandler inventory;
-        try
-        {
-            inventory = (ItemStackHandler) shelf.getInventory();
-        }
-        catch (ClassCastException ignored)
-        {
-            return;
-        }
-
-        boolean changed = false;
-        for (int slot = 0; slot < inventory.getSlots(); slot++)
-        {
-            final ItemStack stack = inventory.getStackInSlot(slot);
-            if (stack.isEmpty() || FoodCapability.get(stack) == null)
-            {
-                continue;
-            }
-
-            changed |= removeIceCellarTraits(stack);
-            if (trait != null)
-            {
-                for (Holder<FoodTrait> firmalifeTrait : FIRMALIFE_RACK_TRAITS)
-                {
-                    if (FoodCapability.hasTrait(stack, firmalifeTrait))
-                    {
-                        FoodCapability.removeTrait(stack, firmalifeTrait);
-                        changed = true;
-                    }
-                }
-                if (!FoodCapability.hasTrait(stack, trait))
-                {
-                    FoodCapability.applyTrait(stack, trait);
-                    changed = true;
-                }
-            }
-        }
-
-        if (changed)
+        // Firmalife shelves and hangers each hold a single stack.
+        if (normalizeStoredStack(shelf.getInventory().getStackInSlot(0), trait))
         {
             shelf.markForSync();
         }
@@ -100,31 +64,26 @@ public final class IceCellarPreservation
         syncShelf(shelf, null);
     }
 
-    /**
-     * Applies the reduced (75%) ice cellar tier to a normal container such as
-     * a chest, barrel, or vessel. Racks are handled by {@link #syncShelf}.
-     */
-    public static void syncContainer(BlockEntity blockEntity, Holder<FoodTrait> trait)
+    /** Normal containers receive the reduced tier. Racks are handled by syncShelf. */
+    public static void syncContainer(BlockEntity blockEntity, @Nullable Holder<FoodTrait> trait)
     {
-        if (blockEntity instanceof FoodShelfBlockEntity || blockEntity instanceof ClimateReceiver)
+        if (blockEntity instanceof ClimateReceiver)
         {
             return;
         }
 
-        if (blockEntity instanceof InventoryBlockEntity<?> inventoryBlock)
+        if (blockEntity instanceof SimpleItemRecipeBlockEntity<?> processor)
         {
-            final IItemHandlerModifiable inventory = inventoryBlock.getInventory();
-            boolean changed = false;
-            for (int slot = 0; slot < inventory.getSlots(); slot++)
+            // readStack() returns a copy. Clean legacy traits in place so the slot callback
+            // does not restart a drying or smoking operation.
+            if (sanitizeTakenStack(processor.getInventory().getStackInSlot(0)))
             {
-                final ItemStack stack = inventory.getStackInSlot(slot);
-                if (normalizeContainerStack(stack, trait))
-                {
-                    inventory.setStackInSlot(slot, stack);
-                    changed = true;
-                }
+                processor.markForSync();
             }
-            if (changed)
+        }
+        else if (blockEntity instanceof InventoryBlockEntity<?> inventoryBlock)
+        {
+            if (syncInventory(inventoryBlock.getInventory(), trait))
             {
                 inventoryBlock.setChanged();
             }
@@ -135,7 +94,7 @@ public final class IceCellarPreservation
             for (int slot = 0; slot < container.getContainerSize(); slot++)
             {
                 final ItemStack stack = container.getItem(slot);
-                if (normalizeContainerStack(stack, trait))
+                if (normalizeStoredStack(stack, trait))
                 {
                     container.setItem(slot, stack);
                     changed = true;
@@ -153,118 +112,72 @@ public final class IceCellarPreservation
         syncContainer(blockEntity, null);
     }
 
-    /**
-     * Apply or clear the reduced container preservation trait on a single stack.
-     * Used by containers whose contents are not exposed as a vanilla
-     * {@link Container}, such as a carcass holding its loot in a data component.
-     */
-    public static boolean normalizeStoredStack(ItemStack stack, Holder<FoodTrait> trait)
+    private static boolean syncInventory(IItemHandlerModifiable inventory, @Nullable Holder<FoodTrait> trait)
     {
-        return normalizeContainerStack(stack, trait);
-    }
-
-    private static boolean normalizeContainerStack(ItemStack stack, Holder<FoodTrait> trait)
-    {
-        if (stack.isEmpty())
+        boolean changed = false;
+        for (int slot = 0; slot < inventory.getSlots(); slot++)
         {
-            return false;
-        }
-
-        // A carcass is not a TFC food itself; preserve the food inside it.
-        if (CarcassItem.isCarcass(stack))
-        {
-            return CarcassItem.normalizeCellarTraits(stack, trait);
-        }
-
-        if (FoodCapability.get(stack) == null)
-        {
-            return false;
-        }
-
-        boolean changed = removeIceCellarTraits(stack);
-        if (trait != null)
-        {
-            for (Holder<FoodTrait> firmalifeTrait : FIRMALIFE_RACK_TRAITS)
+            final ItemStack stack = inventory.getStackInSlot(slot);
+            if (normalizeStoredStack(stack, trait))
             {
-                if (FoodCapability.hasTrait(stack, firmalifeTrait))
-                {
-                    FoodCapability.removeTrait(stack, firmalifeTrait);
-                    changed = true;
-                }
-            }
-            if (!FoodCapability.hasTrait(stack, trait))
-            {
-                FoodCapability.applyTrait(stack, trait);
+                inventory.setStackInSlot(slot, stack);
                 changed = true;
             }
         }
         return changed;
     }
 
-    /**
-     * Removes every ice cellar trait (full rack tier and reduced container
-     * tier) from a stack. Used on extraction and block drops.
-     */
     public static boolean sanitizeTakenStack(ItemStack stack)
     {
-        return removeIceCellarTraits(stack);
+        return normalizeStoredStack(stack, null);
     }
 
-    public static void sanitizeInventory(InventoryBlockEntity<?> inventoryBlock)
+    /** Keep the correct tier in place. Removing and reapplying it changes TFC's food clock. */
+    public static boolean normalizeStoredStack(ItemStack stack, @Nullable Holder<FoodTrait> trait)
     {
-        final IItemHandlerModifiable inventory = inventoryBlock.getInventory();
-        boolean changed = false;
-        for (int slot = 0; slot < inventory.getSlots(); slot++)
+        if (stack.isEmpty())
         {
-            final ItemStack stack = inventory.getStackInSlot(slot);
-            if (!stack.isEmpty())
-            {
-                changed |= removeIceCellarTraits(stack);
-            }
+            return false;
         }
-        if (changed)
-        {
-            inventoryBlock.setChanged();
-        }
-    }
-
-    public static void sanitizeContainer(Container container)
-    {
-        boolean changed = false;
-        for (int slot = 0; slot < container.getContainerSize(); slot++)
-        {
-            final ItemStack stack = container.getItem(slot);
-            if (!stack.isEmpty())
-            {
-                changed |= removeIceCellarTraits(stack);
-            }
-        }
-        if (changed)
-        {
-            container.setChanged();
-        }
-    }
-
-    private static boolean removeIceCellarTraits(ItemStack stack)
-    {
-        boolean changed = false;
         if (CarcassItem.isCarcass(stack))
         {
-            changed |= CarcassItem.sanitizeCellarTraits(stack);
+            return CarcassItem.normalizeCellarTraits(stack, trait);
         }
-        for (Holder<FoodTrait> trait : ModFoodTraits.ICE_CELLAR_TRAIT_SET)
+
+        final IFood food = FoodCapability.get(stack);
+        if (food == null || (trait != null && food.getTraits().size() == 1 && food.hasTrait(trait)))
         {
-            if (FoodCapability.hasTrait(stack, trait))
+            return false;
+        }
+
+        boolean changed = false;
+        if (!food.getTraits().isEmpty())
+        {
+            changed |= removeOtherTraits(stack, food, ModFoodTraits.ICE_CELLAR_TRAIT_SET, trait);
+            changed |= removeOtherTraits(stack, food, ModFoodTraits.ICE_CELLAR_CONTAINER_TRAIT_SET, trait);
+            if (trait != null)
             {
-                FoodCapability.removeTrait(stack, trait);
-                changed = true;
+                changed |= removeOtherTraits(stack, food, FIRMALIFE_RACK_TRAITS, trait);
             }
         }
-        for (Holder<FoodTrait> trait : ModFoodTraits.ICE_CELLAR_CONTAINER_TRAIT_SET)
+
+        if (trait != null && !food.hasTrait(trait) && !food.isRotten())
         {
-            if (FoodCapability.hasTrait(stack, trait))
+            FoodCapability.applyTrait(stack, trait);
+            changed |= FoodCapability.hasTrait(stack, trait);
+        }
+        return changed;
+    }
+
+    private static boolean removeOtherTraits(ItemStack stack, IFood food, Set<? extends Holder<FoodTrait>> traits,
+                                             @Nullable Holder<FoodTrait> keep)
+    {
+        boolean changed = false;
+        for (Holder<FoodTrait> candidate : traits)
+        {
+            if ((keep == null || keep.value() != candidate.value()) && food.hasTrait(candidate))
             {
-                FoodCapability.removeTrait(stack, trait);
+                FoodCapability.removeTrait(stack, candidate);
                 changed = true;
             }
         }

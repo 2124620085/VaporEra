@@ -27,12 +27,9 @@
     "FruitTreeBranchSeasonMixin",
     "PickableCropYieldMixin",
     "PickableClimbingCropYieldMixin",
-    "IceCellarShelfMixin",
-    "IceCellarHangerMixin",
+    "IceCellarRackMixin",
     "IceCellarSlotMixin",
-    "IceCellarContainerMixin",
-    "IceCellarMenuMixin",
-    "IceCellarInventoryDropMixin"
+    "IceCellarMenuMixin"
   ],
   "client": [],
   "injectors": {
