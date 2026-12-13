@@ -2,7 +2,6 @@ package com.vaporeora.vaporeoramod.content.food.drying;
 
 import com.eerussianguy.firmalife.common.items.FLFoodTraits;
 import com.eerussianguy.firmalife.common.recipes.DryingRecipe;
-import com.vaporeora.vaporeoramod.content.food.canning.CanningHelper;
 import com.vaporeora.vaporeoramod.content.hotair.HotAirSource;
 import com.vaporeora.vaporeoramod.registry.ModBlockEntities;
 import com.vaporeora.vaporeoramod.registry.ModFoodTraits;
@@ -257,31 +256,17 @@ public class DryingKilnBlockEntity extends BlockEntity implements MenuProvider
                 continue;
             }
 
-            // The vinegar + sugar fruit preserve dries into 果脯, which is an
-            // independent preservation trait and must not pick up our normal
-            // dried / smoke-tainted traits.
-            if (CanningHelper.isPreservedFruitForCandying(input))
-            {
-                final ItemStack candied = CanningHelper.createCandiedFruit(input.copy());
-                candied.setCount(1);
-                inventory.setStackInSlot(i, candied);
-                continue;
-            }
-
             final @Nullable DryingRecipe recipe = DryingRecipe.getRecipe(input);
             if (recipe == null)
             {
                 continue;
             }
 
-            final ItemStack output = recipe.assemble(input.copy());
+            final ItemStack output = recipe.assemble(input);
             output.setCount(1);
 
-            // Only trait-style drying (same item in and out) uses our dried /
-            // tainted traits. Recipes that transform the item (soybeans ->
-            // dehydrated soybeans, soy mixture -> tofu) already produce a
-            // finished item and must not be polluted with extra traits.
-            if (output.getItem() == input.getItem())
+            // Candied fruit keeps its item but already has its final preservation trait.
+            if (output.getItem() == input.getItem() && !FoodCapability.hasTrait(output, ModFoodTraits.CANDIED))
             {
                 // Preservation traits are mutually exclusive: never stack two
                 // drying traits, and never leave Firmalife's normal dried trait.

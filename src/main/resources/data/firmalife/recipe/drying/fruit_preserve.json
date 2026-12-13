@@ -9,33 +9,17 @@
       {
         "type": "tfc:has_trait",
         "trait": "vaporeora:sugared"
+      },
+      {
+        "type": "tfc:lacks_trait",
+        "trait": "vaporeora:candied"
       }
     ]
   },
   "result": {
     "modifiers": [
       {
-        "type": "tfc:copy_input"
-      },
-      {
-        "type": "tfc:remove_trait",
-        "trait": "vaporeora:sugared"
-      },
-      {
-        "type": "tfc:remove_trait",
-        "trait": "vaporeora:high_acid"
-      },
-      {
-        "type": "tfc:remove_trait",
-        "trait": "vaporeora:low_acid"
-      },
-      {
-        "type": "tfc:remove_trait",
-        "trait": "vaporeora:neutral_acid"
-      },
-      {
-        "type": "tfc:add_trait",
-        "trait": "vaporeora:candied"
+        "type": "vaporeora:candied_fruit"
       }
     ]
   }

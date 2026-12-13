@@ -415,12 +415,6 @@ public final class CanningHelper
         return output;
     }
 
-    /** True for the vinegar + sugar fruit preserve that can become 果脯. */
-    public static boolean isPreservedFruitForCandying(ItemStack stack)
-    {
-        return categoryOf(stack) == CanCategory.FRUIT && FoodCapability.hasTrait(stack, ModFoodTraits.SUGARED);
-    }
-
     private static void stripCommonPreservationTraits(ItemStack stack)
     {
         // TFC preservation / sealing

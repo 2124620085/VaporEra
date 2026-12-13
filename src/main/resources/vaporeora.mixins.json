@@ -32,10 +32,7 @@
     "IceCellarSlotMixin",
     "IceCellarContainerMixin",
     "IceCellarMenuMixin",
-    "IceCellarInventoryDropMixin",
-    "FirmalifeDryingPreserveMixin",
-    "FirmalifeDryingMatMixin",
-    "FirmalifeSimpleItemRecipeAccessor"
+    "IceCellarInventoryDropMixin"
   ],
   "client": [],
   "injectors": {
