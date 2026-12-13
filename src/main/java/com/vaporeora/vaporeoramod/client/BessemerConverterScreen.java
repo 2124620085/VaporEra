@@ -274,7 +274,6 @@ public class BessemerConverterScreen extends AbstractContainerScreen<BessemerCon
         // Controls.
         final boolean blowing = this.menu.isBlowing();
         final boolean ready = this.menu.getStatus() == BessemerConverterStatus.READY;
-        final boolean alloyed = this.menu.getStatus() == BessemerConverterStatus.ALLOYED;
         drawButton(guiGraphics, x + BLOW_X, y + BUTTON_Y, BUTTON_W, BUTTON_H,
             Component.translatable(blowing
                 ? "gui.vaporeora.bessemer_converter.stop"
@@ -282,7 +281,7 @@ public class BessemerConverterScreen extends AbstractContainerScreen<BessemerCon
             blowing || ready);
         drawButton(guiGraphics, x + TAP_X, y + BUTTON_Y, BUTTON_W, BUTTON_H,
             Component.translatable("gui.vaporeora.bessemer_converter.tap"),
-            (ready || alloyed) && !blowing);
+            this.menu.canTap());
 
         // Lining durability bar.
         final int liningMax = this.menu.getLiningMaxUses();
@@ -1015,7 +1014,7 @@ public class BessemerConverterScreen extends AbstractContainerScreen<BessemerCon
             }
             if (inRect(mouseX, mouseY, TAP_X, BUTTON_Y, BUTTON_W, BUTTON_H))
             {
-                sendButton(2);
+                if (this.menu.canTap()) sendButton(2);
                 return true;
             }
             if (inRect(mouseX, mouseY, CARB_BTN_X, CARB_BTN_Y, CARB_BTN_W, CARB_BTN_H))

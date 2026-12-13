@@ -157,8 +157,9 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
         @Override
         public ItemStack extractItem(int slot, int amount, boolean simulate)
         {
-            if (slot == SLOT_BLUEPRINT && (alloying || regrowthPourPending)) return ItemStack.EMPTY;
-            if (regrowthPourPending && isAlloySlot(slot)) return ItemStack.EMPTY;
+            if (slot == SLOT_LINING && !canChangeLining()) return ItemStack.EMPTY;
+            if (slot == SLOT_BLUEPRINT && (isAlloying() || pendingRegrowthBatches > 0)) return ItemStack.EMPTY;
+            if (pendingRegrowthBatches > 0 && isAlloySlot(slot)) return ItemStack.EMPTY;
             if (isAlloySlot(slot) && amount > 0)
             {
                 final ItemStack existing = getStackInSlot(slot);
@@ -192,7 +193,8 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
         @Override
         public boolean isItemValid(int slot, ItemStack stack)
         {
-            if (regrowthPourPending && isAlloySlot(slot)) return false;
+            if (slot == SLOT_LINING && !canChangeLining()) return false;
+            if (pendingRegrowthBatches > 0 && isAlloySlot(slot)) return false;
             if (isAlloySlot(slot) && isRegrowthSelected())
             {
                 return slot == SLOT_ALLOY_PRIMARY && stack.is(ModItems.WOOTZ_FRAGMENT.get());
@@ -204,7 +206,7 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
             }
             return switch (slot)
             {
-                case SLOT_BLUEPRINT -> !alloying && stack.is(ModItems.MASTER_ALLOY_BLUEPRINT.get());
+                case SLOT_BLUEPRINT -> !isAlloying() && stack.is(ModItems.MASTER_ALLOY_BLUEPRINT.get());
                 case SLOT_PHOSPHORUS -> stack.is(ModTags.Items.SMELTER_FLUX)
                     || DephosphorizerTier.fromStack(stack) != DephosphorizerTier.NONE;
                 case SLOT_SULFUR -> ConverterAdditives.isSulfurSlotItem(stack);
@@ -267,7 +269,7 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
         @Override
         public int fill(FluidStack resource, FluidAction action)
         {
-            if (resource.isEmpty() || blowing || hasComposition || visualPhase != VISUAL_IDLE)
+            if (resource.isEmpty() || operation != Operation.IDLE || hasComposition)
             {
                 return 0;
             }
@@ -282,7 +284,7 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
         @Override
         public FluidStack drain(FluidStack resource, FluidAction action)
         {
-            if (visualPhase != VISUAL_IDLE)
+            if (isTapping())
             {
                 return FluidStack.EMPTY;
             }
@@ -297,7 +299,7 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
         @Override
         public FluidStack drain(int maxDrain, FluidAction action)
         {
-            if (visualPhase != VISUAL_IDLE)
+            if (isTapping())
             {
                 return FluidStack.EMPTY;
             }
@@ -310,8 +312,12 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
         }
     };
 
+    // Only blowing and stirring survive a save. A pour is transient, and its
+    // material transfer is attempted only when leaving TILTING.
+    private enum Operation { IDLE, BLOWING, ALLOYING, TILTING, POURING, RETURNING }
+
+    private Operation operation = Operation.IDLE;
     private boolean formed;
-    private boolean blowing;
     private int batchAmount;
     private int blowTicks;
     private int overblowTicks;
@@ -347,10 +353,7 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
     // Client-visible animation state. The server sets the phase and its start
     // time; clients extrapolate the tilt with partialTicks instead of receiving
     // a packet every tick.
-    private int visualPhase = VISUAL_IDLE;
     private long visualPhaseStart;
-    private boolean tapTransferDone;
-    private boolean regrowthPourPending;
     private int pendingRegrowthBatches;
     private FluidStack regrowthPourVisual = FluidStack.EMPTY;
     private boolean visualFrozen;
@@ -359,7 +362,6 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
 
     // P5 alloying. The ingots stay in their slots until the stir finishes, so
     // breaking the structure or freezing mid-stir never destroys them.
-    private boolean alloying;
     private boolean alloyed;
     private boolean masterAlloyed;
     private boolean masterAlloying;
@@ -388,26 +390,7 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
         releaseLegacyMasterOutput();
         if (structureCheckCooldown-- <= 0)
         {
-            structureCheckCooldown = STRUCTURE_CHECK_INTERVAL;
-            final boolean valid = BessemerConverterStructure.isValid(level, worldPosition, facing());
-            if (valid != formed)
-            {
-                formed = valid;
-                if (!formed)
-                {
-                    blowing = false;
-                    if (alloying)
-                    {
-                        // The ingots were not consumed yet, so they stay in the
-                        // slots and the player can start the stir again later.
-                        cancelAlloying();
-                    }
-                    resetVisual();
-                }
-                BessemerConverterStructure.setFormed(level, worldPosition, facing(), formed);
-                setChanged();
-                syncVisual();
-            }
+            refreshStructure();
         }
 
         if (airCheckCooldown-- <= 0)
@@ -426,13 +409,12 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
         if (transferCooldown-- <= 0)
         {
             transferCooldown = FLUID_TRANSFER_INTERVAL;
-            // Do not pull or push while the vessel is pouring; the output tank
-            // stays full during the animation and is released at the end.
-            if (!blowing && visualPhase == VISUAL_IDLE && !hasComposition)
+            // While pouring, tickPour controls the output rate.
+            if (operation == Operation.IDLE && !hasComposition)
             {
                 pullInput();
             }
-            if (visualPhase == VISUAL_IDLE)
+            if (!isTapping())
             {
                 pushOutput();
             }
@@ -443,21 +425,19 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
             ensureComposition();
         }
 
-        if (blowing)
+        switch (operation)
         {
-            tickBlow();
-        }
-        if (alloying)
-        {
-            tickAlloying();
+            case IDLE -> {}
+            case BLOWING -> tickBlow();
+            case ALLOYING -> tickAlloying();
+            case TILTING, POURING, RETURNING -> tickPour();
         }
 
-        tickVisual();
         tickTrail();
         updateLit();
         status = computeStatus();
 
-        if (visualPhase != VISUAL_IDLE && level.getGameTime() % 5 == 0)
+        if (isTapping() && level.getGameTime() % 5 == 0)
         {
             syncVisual();
         }
@@ -468,58 +448,72 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
         }
     }
 
-    private void tickVisual()
+    // Check on the normal timer and immediately before committing materials.
+    private void refreshStructure()
     {
-        if (level == null || visualPhase == VISUAL_IDLE)
-        {
-            return;
-        }
+        structureCheckCooldown = STRUCTURE_CHECK_INTERVAL;
+        final boolean valid = BessemerConverterStructure.isValid(level, worldPosition, facing());
+        if (valid == formed) return;
 
-        final long elapsed = level.getGameTime() - visualPhaseStart;
-        if (visualPhase == VISUAL_TAP_OUT)
+        formed = valid;
+        if (!formed)
         {
-            if (!tapTransferDone && elapsed >= TAP_TRANSFER_TICK)
-            {
-                tapTransferDone = true;
-                if (regrowthPourPending) finishRegrowthPour();
-                else performTap();
-            }
-            if (tapTransferDone && !regrowthPourPending)
-            {
-                pushOutputGradually(false, elapsed);
-            }
+            if (isAlloying()) cancelAlloying();
+            resetOperation();
+        }
+        BessemerConverterStructure.setFormed(level, worldPosition, facing(), formed);
+        setChanged();
+        syncVisual();
+    }
+
+    private void beginPour(int regrowthBatches)
+    {
+        pendingRegrowthBatches = regrowthBatches;
+        operation = Operation.TILTING;
+        visualPhaseStart = level.getGameTime();
+        setChanged();
+        syncVisual();
+    }
+
+    private void tickPour()
+    {
+        final long elapsed = level.getGameTime() - visualPhaseStart;
+        if (operation == Operation.TILTING && elapsed >= TAP_TRANSFER_TICK)
+        {
+            refreshStructure();
+            if (!formed) return;
+            // Advance first so a failed transfer cannot retry or change routes.
+            operation = Operation.POURING;
+            if (pendingRegrowthBatches > 0) finishRegrowthPour();
+            else performTap();
+        }
+        if (operation == Operation.POURING)
+        {
+            if (pendingRegrowthBatches == 0) pushOutputGradually(false, elapsed);
             if (elapsed >= TAP_OUT_TICKS)
             {
-                visualPhase = VISUAL_TAP_RETURN;
+                operation = Operation.RETURNING;
                 visualPhaseStart = level.getGameTime();
                 syncVisual();
             }
         }
-        else if (visualPhase == VISUAL_TAP_RETURN)
+        else if (operation == Operation.RETURNING)
         {
-            if (!regrowthPourPending) pushOutputGradually(true, elapsed);
+            if (pendingRegrowthBatches == 0) pushOutputGradually(true, elapsed);
             if (elapsed >= TAP_RETURN_TICKS)
             {
-                visualPhase = VISUAL_IDLE;
-                visualPhaseStart = 0L;
-                tapTransferDone = false;
-                regrowthPourPending = false;
-                pendingRegrowthBatches = 0;
-                regrowthPourVisual = FluidStack.EMPTY;
+                resetOperation();
                 syncVisual();
             }
         }
     }
 
-    private void resetVisual()
+    private void resetOperation()
     {
-        visualPhase = VISUAL_IDLE;
+        operation = Operation.IDLE;
         visualPhaseStart = 0L;
-        tapTransferDone = false;
-        regrowthPourPending = false;
         pendingRegrowthBatches = 0;
         regrowthPourVisual = FluidStack.EMPTY;
-        syncVisual();
     }
 
     private void refreshAir()
@@ -552,7 +546,7 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
             * currentLining().coolingMultiplier();
         final float working = Config.BESSEMER_CONVERTER_WORKING_TEMPERATURE.get().floatValue();
 
-        if (blowing && formed && hasAirSupply())
+        if (isBlowing() && formed && hasAirSupply())
         {
             final float rate = (float) heatRate * (cachedAirTier >= HotAirSource.AIR_TIER_HIGH ? 1.5f : 1.0f);
             temperature = Math.min(working, temperature + rate);
@@ -599,14 +593,15 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
         final int amount = inputTank.getFluidAmount() + (alloyed ? alloyAddedMb : 0);
         if (amount > 0)
         {
-            final int totalRecoverable = Math.max(5, Math.round(amount * 0.80f));
-            final int perSlag = Math.max(1, totalRecoverable / 5);
+            // The recycling recipe needs five identical pieces. Discard the
+            // remainder instead of rounding a trace charge up to five mB.
+            final int perSlag = Math.round(amount * 0.80f) / 5;
             addSlag(perSlag, "converter_frozen", 5);
             inputTank.setFluid(FluidStack.EMPTY);
         }
 
         clearBatchState();
-        resetVisual();
+        resetOperation();
         frozenTicks = 200;
         updateLit();
         setChanged();
@@ -622,7 +617,6 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
 
     private void clearBatchState()
     {
-        blowing = false;
         batchAmount = 0;
         blowTicks = 0;
         overblowTicks = 0;
@@ -637,7 +631,6 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
         phosphorusAtStart = 0f;
         sulfur = 0f;
         sulfurAtStart = 0f;
-        alloying = false;
         alloyed = false;
         masterAlloyed = false;
         masterAlloying = false;
@@ -912,10 +905,10 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
 
     private void tickBlow()
     {
-        if (!formed || batchAmount <= 0 || inputTank.getFluidAmount() < batchAmount)
+        if (!formed || currentLining() == ConverterLiningTier.NONE
+            || batchAmount <= 0 || inputTank.getFluidAmount() < batchAmount)
         {
-            blowing = false;
-            setChanged();
+            stopBlow();
             return;
         }
 
@@ -1095,14 +1088,12 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
 
     public boolean startBlow()
     {
-        if (level == null)
+        if (level == null || level.isClientSide || operation != Operation.IDLE)
         {
             return false;
         }
         refreshAir();
         if (!formed
-            || visualPhase != VISUAL_IDLE
-            || alloying
             || alloyed
             || currentLining() == ConverterLiningTier.NONE
             || inputTank.getFluidAmount() < minBatchMb()
@@ -1115,7 +1106,7 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
 
         ensureComposition();
         batchAmount = inputTank.getFluidAmount();
-        blowing = true;
+        operation = Operation.BLOWING;
         blowTicks = 0;
         overblowTicks = 0;
         setChanged();
@@ -1125,9 +1116,9 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
 
     public void stopBlow()
     {
-        if (blowing)
+        if (isBlowing())
         {
-            blowing = false;
+            operation = Operation.IDLE;
             setChanged();
             syncVisual();
         }
@@ -1147,7 +1138,7 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
         final float carbonCap = isRegrowthSelected() ? FragmentRegrowth.MAX_CARBON : alloyed
             ? Config.BESSEMER_CONVERTER_ALLOY_CARBON_MAX.get().floatValue()
             : Config.BESSEMER_CONVERTER_STEEL_BAND_MAX.get().floatValue();
-        if (level == null || !formed || blowing || alloying || visualPhase != VISUAL_IDLE || !hasComposition
+        if (level == null || !formed || operation != Operation.IDLE || !hasComposition
             || temperature < Config.BESSEMER_CONVERTER_SOLIDIFICATION_TEMPERATURE.get()
             || carbon >= carbonCap)
         {
@@ -1187,31 +1178,24 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
 
     public boolean tap()
     {
-        if (level == null || visualPhase != VISUAL_IDLE || !canTap())
+        if (level == null || level.isClientSide || operation != Operation.IDLE || !hasTappableCharge())
         {
             return false;
         }
 
-        // The actual transfer happens halfway through the pour animation, so
-        // the vessel can visibly tilt before the output tank is filled.
-        visualPhase = VISUAL_TAP_OUT;
-        visualPhaseStart = level.getGameTime();
-        tapTransferDone = false;
-        setChanged();
-        syncVisual();
+        beginPour(0);
         return true;
     }
 
-    private boolean canTap()
+    private boolean hasTappableCharge()
     {
-        return formed && !blowing && !alloying && hasComposition
-            && inputTank.getFluidAmount() >= minBatchMb()
-            && outputTank.isEmpty();
+        return formed && hasComposition && currentLining() != ConverterLiningTier.NONE
+            && inputTank.getFluidAmount() >= minBatchMb() && outputTank.isEmpty();
     }
 
     private void performTap()
     {
-        if (!canTap())
+        if (!hasTappableCharge())
         {
             return;
         }
@@ -1259,6 +1243,7 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
 
     public boolean startAlloying()
     {
+        if (level == null || level.isClientSide) return false;
         if (isRegrowthSelected()) return regrowFragments();
         if (alloyStatus() != ConverterAlloyStatus.READY)
         {
@@ -1271,7 +1256,7 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
             ? inventory.getStackInSlot(SLOT_ALLOY_TERTIARY).getCount() : 0;
         alloyAddedMb = ConverterAlloys.amountMb(
             alloyPrimaryCount, alloySecondaryCount, alloyTertiaryCount);
-        alloying = true;
+        operation = Operation.ALLOYING;
         alloyTicks = 0;
         setChanged();
         syncVisual();
@@ -1280,7 +1265,8 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
 
     private void tickAlloying()
     {
-        if (!formed || !hasComposition || inputTank.getFluidAmount() < minBatchMb())
+        if (!formed || currentLining() == ConverterLiningTier.NONE
+            || !hasComposition || inputTank.getFluidAmount() < minBatchMb())
         {
             cancelAlloying();
             return;
@@ -1298,7 +1284,8 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
         alloyTicks++;
         if (alloyTicks >= Math.max(1, Config.BESSEMER_CONVERTER_ALLOY_TICKS.get()))
         {
-            finishAlloying();
+            refreshStructure();
+            if (formed) finishAlloying();
         }
     }
 
@@ -1346,7 +1333,7 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
             Config.BESSEMER_CONVERTER_ALLOY_CHILL_PER_INGOT.get().floatValue() * alloyIngots);
         temperature = Math.max(25f, temperature - ingotChill);
 
-        alloying = false;
+        operation = Operation.IDLE;
         alloyed = true;
         masterAlloyed = masterAlloying;
         masterAlloying = false;
@@ -1359,7 +1346,7 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
     private void cancelAlloying()
     {
         masterAlloying = false;
-        alloying = false;
+        operation = Operation.IDLE;
         alloyTicks = 0;
         alloyPrimaryCount = 0;
         alloySecondaryCount = 0;
@@ -1375,7 +1362,7 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
         {
             return ConverterAlloyStatus.NO_STRUCTURE;
         }
-        if (visualPhase != VISUAL_IDLE || blowing || alloying)
+        if (operation != Operation.IDLE)
         {
             return ConverterAlloyStatus.BUSY;
         }
@@ -1474,7 +1461,7 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
     int regrowthBatches()
     {
         if (!isRegrowthSelected()) return 0;
-        if (regrowthPourPending) return pendingRegrowthBatches;
+        if (pendingRegrowthBatches > 0) return pendingRegrowthBatches;
         CrucibleBlockEntity crucible = regrowthCrucible();
         if (crucible == null) return 0;
         for (int batches = availableRegrowthBatches(); batches > 0; batches--)
@@ -1493,7 +1480,7 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
 
     FragmentRegrowth.Status regrowthStatus()
     {
-        if (!isRegrowthSelected() || !formed || blowing || alloying || alloyed || visualPhase != VISUAL_IDLE)
+        if (!isRegrowthSelected() || !formed || operation != Operation.IDLE || alloyed)
             return FragmentRegrowth.Status.BUSY;
         if (currentLining() == ConverterLiningTier.NONE) return FragmentRegrowth.Status.LINING;
         Fluid fluid = inputTank.getFluid().getFluid();
@@ -1510,14 +1497,10 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
 
     private boolean regrowFragments()
     {
-        if (level == null || level.isClientSide || regrowthStatus() != FragmentRegrowth.Status.READY) return false;
-        pendingRegrowthBatches = regrowthBatches();
-        regrowthPourPending = true;
-        visualPhase = VISUAL_TAP_OUT;
-        visualPhaseStart = level.getGameTime();
-        tapTransferDone = false;
-        setChanged();
-        syncVisual();
+        if (regrowthStatus() != FragmentRegrowth.Status.READY) return false;
+        final int batches = regrowthBatches();
+        if (batches <= 0) return false;
+        beginPour(batches);
         return true;
     }
 
@@ -1540,7 +1523,7 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
         CrucibleBlockEntity crucible = regrowthCrucible();
         int batches = pendingRegrowthBatches;
         if (crucible == null || batches == 0 || batches > availableRegrowthBatches() || !formed || !isRegrowthSelected()
-            || !transferRegrowth(crucible, batches, false)) return;
+            || currentLining() == ConverterLiningTier.NONE || !transferRegrowth(crucible, batches, false)) return;
         ItemStack seeds = inventory.getStackInSlot(SLOT_ALLOY_PRIMARY);
         inventory.setStackInSlot(SLOT_ALLOY_PRIMARY, seeds.copyWithCount(seeds.getCount() - batches));
         regrowthPourVisual = new FluidStack(inputTank.getFluid().getFluid(), batches * FragmentRegrowth.IRON_PER_BATCH);
@@ -1577,11 +1560,11 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
     private ConverterAlloys.Ratios currentAlloyRatios()
     {
         final int batch = inputTank.getFluidAmount();
-        final int primary = (alloying || alloyed)
+        final int primary = (isAlloying() || alloyed)
             ? alloyPrimaryCount : inventory.getStackInSlot(SLOT_ALLOY_PRIMARY).getCount();
-        final int secondary = (alloying || alloyed)
+        final int secondary = (isAlloying() || alloyed)
             ? alloySecondaryCount : inventory.getStackInSlot(SLOT_ALLOY_SECONDARY).getCount();
-        final int tertiary = (alloying || alloyed)
+        final int tertiary = (isAlloying() || alloyed)
             ? alloyTertiaryCount
             : (alloyMode.hasTertiary()
                 ? inventory.getStackInSlot(SLOT_ALLOY_TERTIARY).getCount() : 0);
@@ -1599,7 +1582,7 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
 
     public boolean canCycleAlloyMode()
     {
-        return !blowing && !alloying && !alloyed && visualPhase == VISUAL_IDLE && alloySlotsEmpty();
+        return operation == Operation.IDLE && !alloyed && alloySlotsEmpty();
     }
 
     public boolean cycleAlloyMode()
@@ -1909,19 +1892,19 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
         {
             return BessemerConverterStatus.FROZEN;
         }
-        if (visualPhase != VISUAL_IDLE)
+        if (isTapping())
         {
             return BessemerConverterStatus.TAPPING;
         }
-        if (alloying)
+        if (isAlloying())
         {
             return BessemerConverterStatus.ALLOYING;
         }
-        if (!blowing && currentLining() == ConverterLiningTier.NONE)
+        if (!isBlowing() && currentLining() == ConverterLiningTier.NONE)
         {
             return BessemerConverterStatus.NO_LINING;
         }
-        if (blowing)
+        if (isBlowing())
         {
             if (!hasAirSupply())
             {
@@ -1960,7 +1943,7 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
 
     private void updateLit()
     {
-        final boolean lit = blowing || alloying;
+        final boolean lit = isBlowing() || isAlloying();
         if (lit == lastLit)
         {
             return;
@@ -2013,7 +1996,12 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
 
     private int minBatchMb()
     {
-        return isRegrowthSelected() ? FragmentRegrowth.IRON_PER_BATCH : Config.BESSEMER_CONVERTER_BATCH_MB.get();
+        return minBatchMb(isRegrowthSelected());
+    }
+
+    static int minBatchMb(boolean regrowth)
+    {
+        return regrowth ? FragmentRegrowth.IRON_PER_BATCH : Config.BESSEMER_CONVERTER_BATCH_MB.get();
     }
 
     private int blowTicksTarget()
@@ -2052,12 +2040,17 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
 
     public boolean isBlowing()
     {
-        return blowing;
+        return operation == Operation.BLOWING;
     }
 
     public int getVisualPhase()
     {
-        return visualPhase;
+        return switch (operation)
+        {
+            case TILTING, POURING -> VISUAL_TAP_OUT;
+            case RETURNING -> VISUAL_TAP_RETURN;
+            default -> VISUAL_IDLE;
+        };
     }
 
     public long getVisualPhaseStart()
@@ -2067,7 +2060,12 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
 
     public boolean isTapping()
     {
-        return visualPhase != VISUAL_IDLE;
+        return getVisualPhase() != VISUAL_IDLE;
+    }
+
+    boolean canChangeLining()
+    {
+        return operation == Operation.IDLE;
     }
 
     public boolean getVisualFrozen()
@@ -2135,7 +2133,7 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
         final DephosphorizerTier creative = creativeAdditive();
         if (creative != DephosphorizerTier.NONE)
         {
-            if (!blowing)
+            if (!isBlowing())
             {
                 return DephosphorizerStatus.IDLE;
             }
@@ -2159,7 +2157,7 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
         {
             return DephosphorizerStatus.NEED_BASIC_LINING;
         }
-        if (!blowing)
+        if (!isBlowing())
         {
             return DephosphorizerStatus.IDLE;
         }
@@ -2240,7 +2238,7 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
 
     public int getBlowProgress()
     {
-        if (alloying)
+        if (isAlloying())
         {
             final int ticks = Math.max(1, Config.BESSEMER_CONVERTER_ALLOY_TICKS.get());
             return Mth.clamp(Math.round(alloyTicks * 1000f / ticks), 0, 1000);
@@ -2258,7 +2256,7 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
 
     public int getYieldPercent()
     {
-        if (alloyed || alloying)
+        if (alloyed || isAlloying())
         {
             return hasComposition ? Math.round(computeAlloyYield() * 100f) : 0;
         }
@@ -2267,7 +2265,7 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
 
     public boolean isAlloying()
     {
-        return alloying;
+        return operation == Operation.ALLOYING;
     }
 
     public boolean isAlloyed()
@@ -2282,7 +2280,7 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
 
     public int getAlloyProgress()
     {
-        if (!alloying)
+        if (!isAlloying())
         {
             return alloyed ? 1000 : 0;
         }
@@ -2301,7 +2299,7 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
             return Math.round(carbon * 1000f);
         }
         final int batch = inputTank.getFluidAmount();
-        final int added = (alloying ? alloyAddedMb : ConverterAlloys.amountMb(
+        final int added = (isAlloying() ? alloyAddedMb : ConverterAlloys.amountMb(
             inventory.getStackInSlot(SLOT_ALLOY_PRIMARY).getCount(),
             inventory.getStackInSlot(SLOT_ALLOY_SECONDARY).getCount(),
             alloyMode.hasTertiary()
@@ -2478,7 +2476,8 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
             BessemerConverterStructure.setFormed(level, worldPosition, facing, false);
             formed = false;
         }
-        resetVisual();
+        resetOperation();
+        syncVisual();
     }
 
     // ---------------------------------------------------------------------
@@ -2533,10 +2532,10 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
     private void writeVisualTag(CompoundTag tag)
     {
         tag.putBoolean("VisualFormed", formed);
-        tag.putBoolean("VisualBlowing", blowing);
-        tag.putBoolean("VisualAlloying", alloying);
+        tag.putBoolean("VisualBlowing", isBlowing());
+        tag.putBoolean("VisualAlloying", isAlloying());
         tag.putInt("VisualAlloyMode", alloyMode.ordinal());
-        tag.putInt("VisualPhase", visualPhase);
+        tag.putInt("VisualPhase", getVisualPhase());
         tag.putLong("VisualPhaseStart", visualPhaseStart);
         tag.putFloat("VisualTemperature", temperature);
         tag.putBoolean("VisualFrozen", frozenTicks > 0);
@@ -2550,10 +2549,13 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
     private void readVisualTag(CompoundTag tag)
     {
         formed = tag.getBoolean("VisualFormed");
-        blowing = tag.getBoolean("VisualBlowing");
-        alloying = tag.getBoolean("VisualAlloying");
+        operation = switch (tag.getInt("VisualPhase"))
+        {
+            case VISUAL_TAP_OUT -> Operation.TILTING;
+            case VISUAL_TAP_RETURN -> Operation.RETURNING;
+            default -> activeOperation(tag.getBoolean("VisualBlowing"), tag.getBoolean("VisualAlloying"));
+        };
         alloyMode = ConverterAlloyMode.byOrdinal(tag.getInt("VisualAlloyMode"));
-        visualPhase = tag.getInt("VisualPhase");
         visualPhaseStart = tag.getLong("VisualPhaseStart");
         temperature = tag.getFloat("VisualTemperature");
         visualFrozen = tag.getBoolean("VisualFrozen");
@@ -2586,8 +2588,8 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
         super.saveAdditional(tag, registries);
         tag.putInt("InventoryLayout", INVENTORY_LAYOUT_VERSION);
         tag.putBoolean("Formed", formed);
-        tag.putBoolean("Blowing", blowing);
-        tag.putBoolean("Alloying", alloying);
+        tag.putBoolean("Blowing", isBlowing());
+        tag.putBoolean("Alloying", isAlloying());
         tag.putBoolean("Alloyed", alloyed);
         tag.putBoolean("MasterAlloyed", masterAlloyed);
         tag.putBoolean("MasterAlloying", masterAlloying);
@@ -2624,13 +2626,21 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
         if (!legacyMasterOutput.isEmpty()) tag.put("LegacyMasterOutput", legacyMasterOutput.save(registries));
     }
 
+    private static Operation activeOperation(boolean blow, boolean stir)
+    {
+        if (blow == stir) return Operation.IDLE;
+        return blow ? Operation.BLOWING : Operation.ALLOYING;
+    }
+
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries)
     {
         super.loadAdditional(tag, registries);
         formed = tag.getBoolean("Formed");
-        blowing = tag.getBoolean("Blowing");
-        alloying = tag.getBoolean("Alloying");
+        // A reload keeps the saved tanks and wear, never a pending transfer.
+        resetOperation();
+        structureCheckCooldown = 0;
+        operation = activeOperation(tag.getBoolean("Blowing"), tag.getBoolean("Alloying"));
         alloyed = tag.getBoolean("Alloyed");
         masterAlloyed = tag.getBoolean("MasterAlloyed");
         masterAlloying = tag.getBoolean("MasterAlloying");
@@ -2685,10 +2695,10 @@ public class BessemerConverterBlockEntity extends BlockEntity implements MenuPro
         {
             sulfurAtStart = sulfur;
         }
-        if (alloying && (alloyPrimaryCount + alloySecondaryCount + alloyTertiaryCount <= 0
+        if (isAlloying() && (alloyPrimaryCount + alloySecondaryCount + alloyTertiaryCount <= 0
             || alloyAddedMb <= 0))
         {
-            alloying = false;
+            operation = Operation.IDLE;
             alloyTicks = 0;
         }
         if (alloyed && alloyAddedMb <= 0)

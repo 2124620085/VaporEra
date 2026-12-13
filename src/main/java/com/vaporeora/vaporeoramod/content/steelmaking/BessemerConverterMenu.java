@@ -83,14 +83,13 @@ public class BessemerConverterMenu extends AbstractContainerMenu
             @Override
             public boolean mayPlace(ItemStack stack)
             {
-                return !converter.isBlowing() && !converter.isTapping() && !converter.isAlloying()
-                    && converter.getInventory().isItemValid(BessemerConverterBlockEntity.SLOT_LINING, stack);
+                return converter.getInventory().isItemValid(BessemerConverterBlockEntity.SLOT_LINING, stack);
             }
 
             @Override
             public boolean mayPickup(Player player)
             {
-                return !converter.isBlowing() && !converter.isTapping() && !converter.isAlloying();
+                return converter.canChangeLining();
             }
         });
 
@@ -276,6 +275,14 @@ public class BessemerConverterMenu extends AbstractContainerMenu
             case 5 -> converter.cycleAlloyMode();
             default -> false;
         };
+    }
+
+    public boolean canTap()
+    {
+        // A molten charge can still be tapped without enough air or heat to start a blow.
+        return isFormed() && !isBlowing() && !isAlloying() && getStatus() != BessemerConverterStatus.TAPPING
+            && hasComposition() && getLiningTierId() != ConverterLiningTier.NONE.id()
+            && getInputAmount() >= BessemerConverterBlockEntity.minBatchMb(isRegrowthSelected()) && getOutputAmount() == 0;
     }
 
     public int getCarbonMilli()
