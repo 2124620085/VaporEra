@@ -1,5 +1,13 @@
 package com.vaporeora.vaporeoramod.content.qol.fishing;
 
+import com.vaporeora.vaporeoramod.content.agriculture.pond.AlgaePondControllerBlockEntity;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.HitResult;
+import com.vaporeora.vaporeoramod.content.agriculture.pond.AlgaeMatBlock;
 import java.util.Comparator;
 import java.util.List;
 import com.vaporeora.vaporeoramod.content.animal.CarcassEvents;
@@ -14,7 +22,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -48,36 +55,63 @@ public class FishingNetItem extends Item
     }
 
     @Override
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand)
+    {
+        final var stack = player.getItemInHand(hand);
+        final var hit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY);
+        if (hit.getType() != HitResult.Type.BLOCK || hit.getDirection() != Direction.UP
+            || !level.getFluidState(hit.getBlockPos()).is(TFCTags.Fluids.ANY_INFINITE_WATER))
+            return InteractionResultHolder.pass(stack);
+        return new InteractionResultHolder<>(cast(level, player, hand, hit.getBlockPos(), true), stack);
+    }
+
+    @Override
     public InteractionResult useOn(UseOnContext context)
     {
         final Player player = context.getPlayer();
-        if (player == null)
-        {
-            return InteractionResult.PASS;
-        }
+        final Level level = context.getLevel();
+        final BlockPos pos = context.getClickedPos();
+        if (player != null && level.getBlockState(pos).getBlock() instanceof AlgaeMatBlock)
+            return cast(level, player, context.getHand(), pos.below(), true);
+        if (player == null || !level.getFluidState(pos).is(TFCTags.Fluids.ANY_INFINITE_WATER)) return InteractionResult.PASS;
+        // A submerged block can receive useOn before the fluid ray is evaluated.
+        final var hit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY);
+        if (hit.getType() == HitResult.Type.BLOCK && hit.getDirection() == Direction.UP
+            && level.getFluidState(hit.getBlockPos()).is(TFCTags.Fluids.ANY_INFINITE_WATER))
+            return cast(level, player, context.getHand(), hit.getBlockPos(), true);
+        return cast(level, player, context.getHand(), pos, false);
+    }
 
-        if (!context.getLevel().getFluidState(context.getClickedPos()).is(TFCTags.Fluids.ANY_INFINITE_WATER))
+    private InteractionResult cast(Level level, Player player, InteractionHand hand, BlockPos pos, boolean surface)
+    {
+        final ItemStack stack = player.getItemInHand(hand);
+        if (stack.isEmpty() || player.getCooldowns().isOnCooldown(this)) return InteractionResult.FAIL;
+        if (!(level instanceof ServerLevel server)) return InteractionResult.SUCCESS;
+        if (surface)
         {
-            return InteractionResult.PASS;
+            final int caught = AlgaePondControllerBlockEntity.castNet(server, pos, player, stack, catchLimit(stack));
+            if (caught >= 0)
+            {
+                if (caught > 0)
+                {
+                    server.sendParticles(ParticleTypes.SPLASH, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5,
+                        8, 0.25, 0.2, 0.25, 0.05);
+                    finishCatch(server, player, stack, hand, caught);
+                }
+                return InteractionResult.SUCCESS;
+            }
         }
-
-        if (context.getLevel().isClientSide())
-        {
-            return InteractionResult.SUCCESS;
-        }
-
-        final int caught = catchFish(
-            (ServerLevel) context.getLevel(),
-            player,
-            context.getItemInHand(),
-            Vec3.atCenterOf(context.getClickedPos()),
-            context.getHand()
-        );
-        if (caught == 0)
+        if (level.getBlockState(pos.above()).getBlock() instanceof AlgaeMatBlock) return InteractionResult.FAIL;
+        if (catchFish(server, player, stack, Vec3.atCenterOf(pos), hand) == 0)
         {
             player.displayClientMessage(Component.translatable("message.vaporeora.fishing_net.empty"), true);
         }
         return InteractionResult.SUCCESS;
+    }
+
+    private int catchLimit(ItemStack stack)
+    {
+        return Math.min(material.maxFish(), Math.max(0, stack.getMaxDamage() - stack.getDamageValue()));
     }
 
     /**
@@ -94,8 +128,7 @@ public class FishingNetItem extends Item
             return 0;
         }
 
-        final int durabilityLeft = stack.getMaxDamage() - stack.getDamageValue();
-        final int limit = Math.min(material.maxFish(), Math.max(0, durabilityLeft));
+        final int limit = catchLimit(stack);
         if (limit <= 0)
         {
             return 0;
@@ -152,15 +185,16 @@ public class FishingNetItem extends Item
             caught++;
         }
 
-        if (caught > 0)
-        {
-            stack.hurtAndBreak(caught, player,
-                hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
-            player.getCooldowns().addCooldown(this, material.cooldownTicks());
-            level.playSound(null, player.blockPosition(), SoundEvents.FISHING_BOBBER_RETRIEVE,
-                SoundSource.PLAYERS, 1.0f, 1.0f);
-        }
+        if (caught > 0) finishCatch(level, player, stack, hand, caught);
         return caught;
+    }
+
+    private void finishCatch(ServerLevel level, Player player, ItemStack stack, InteractionHand hand, int caught)
+    {
+        stack.hurtAndBreak(caught, player, Player.getSlotForHand(hand));
+        player.getCooldowns().addCooldown(this, material.cooldownTicks());
+        level.playSound(null, player.blockPosition(), SoundEvents.FISHING_BOBBER_RETRIEVE,
+            SoundSource.PLAYERS, 1.0f, 1.0f);
     }
 
     private static boolean isInFishWater(Entity entity)

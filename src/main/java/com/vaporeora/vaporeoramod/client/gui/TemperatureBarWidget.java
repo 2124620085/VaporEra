@@ -13,7 +13,7 @@ import net.minecraft.network.chat.Component;
  * fill, matching the moving indicator used by the TFC crucible screen.
  *
  * <p>The scale is supplied by the machine, not by TFC's 0..max-visible heat
- * scale, so a compost tower's 20-60°C range is actually readable.</p>
+ * scale, so it can display a narrower operating range.</p>
  */
 public final class TemperatureBarWidget
 {

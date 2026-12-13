@@ -1,0 +1,36 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "eggs": "1|2|3|4"
+      },
+      "apply": {
+        "model": "vaporeora:block/pond_roe_1"
+      }
+    },
+    {
+      "when": {
+        "eggs": "2|3|4"
+      },
+      "apply": {
+        "model": "vaporeora:block/pond_roe_2"
+      }
+    },
+    {
+      "when": {
+        "eggs": "3|4"
+      },
+      "apply": {
+        "model": "vaporeora:block/pond_roe_3"
+      }
+    },
+    {
+      "when": {
+        "eggs": "4"
+      },
+      "apply": {
+        "model": "vaporeora:block/pond_roe_4"
+      }
+    }
+  ]
+}

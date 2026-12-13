@@ -1,5 +1,8 @@
 package com.vaporeora.vaporeoramod.registry;
 
+import com.vaporeora.vaporeoramod.content.agriculture.pond.StarvedAlgaeItem;
+import com.vaporeora.vaporeoramod.content.agriculture.pond.PondFishRoeItem;
+import com.vaporeora.vaporeoramod.content.agriculture.pond.PondFishSpecies;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -251,11 +254,6 @@ public final class ModItems
         () -> new Item(new Item.Properties().durability(256)));
     public static final DeferredItem<BlockItem> HAMMER_ANVIL = ITEMS.registerSimpleBlockItem(ModBlocks.HAMMER_ANVIL);
     public static final DeferredItem<BlockItem> MECHANICAL_HAMMER = ITEMS.registerSimpleBlockItem(ModBlocks.MECHANICAL_HAMMER);
-    public static final DeferredItem<SmokeBlockItem> COMPOST_TOWER = ITEMS.register(
-        "compost_tower",
-        () -> new SmokeBlockItem(ModBlocks.COMPOST_TOWER.get(), new Item.Properties(),
-            "tooltip.vaporeora.compost_tower")
-    );
     public static final DeferredItem<SmokeBlockItem> GREENHOUSE_CONTROLLER = ITEMS.register(
         "greenhouse_controller",
         () -> new SmokeBlockItem(ModBlocks.GREENHOUSE_CONTROLLER.get(), new Item.Properties(),
@@ -370,6 +368,22 @@ public final class ModItems
     public static final DeferredItem<Item> DRIED_FISH = simple("dried_fish");
     public static final DeferredItem<Item> FISH_BUNDLE = simple("fish_bundle");
     public static final DeferredItem<Item> FISH_MEAL = simple("fish_meal");
+    public static final DeferredItem<Item> FISH_FAT = simple("fish_fat");
+    public static final DeferredItem<Item> FISH_MAW = simple("fish_maw");
+    public static final DeferredItem<Item> FISH_FEED = simple("fish_feed");
+    public static final DeferredItem<Item> FISH_FECES_MUD = simple("fish_feces_mud");
+    public static final Map<PondFishSpecies, DeferredItem<PondFishRoeItem>> FISH_ROE = registerFishRoe();
+
+    private static Map<PondFishSpecies, DeferredItem<PondFishRoeItem>> registerFishRoe()
+    {
+        final var items = new EnumMap<PondFishSpecies, DeferredItem<PondFishRoeItem>>(PondFishSpecies.class);
+        for (PondFishSpecies species : PondFishSpecies.values())
+        {
+            items.put(species, ITEMS.register("roe/" + species.entityId().getPath(),
+                () -> new PondFishRoeItem(species, new Item.Properties())));
+        }
+        return Map.copyOf(items);
+    }
     public static final DeferredItem<Item> FEATHER_BUNDLE = simple("feather_bundle");
     public static final DeferredItem<Item> DRIED_FEATHER = simple("dried_feather");
     public static final DeferredItem<Item> FEATHER_MEAL = simple("feather_meal");
@@ -384,7 +398,32 @@ public final class ModItems
         () -> new TravelBiscuitItem(new Item.Properties(), "tooltip.vaporeora.travel_biscuit")
     );
 
-    // Compost tower outputs.
+    // Compost fertilizers.
+    public static final DeferredItem<BlockItem> POND_RIM = ITEMS.register(
+        "pond_rim", () -> new BlockItem(ModBlocks.POND_RIM.get(), new Item.Properties()));
+    public static final DeferredItem<BlockItem> ALGAE_POND_CONTROLLER = ITEMS.register(
+        "algae_pond_controller", () -> new BlockItem(ModBlocks.ALGAE_POND_CONTROLLER.get(), new Item.Properties()));
+    public static final DeferredItem<Item> ALGAE_STARTER = ITEMS.register("algae_starter", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> FRESHWATER_ALGAE = ITEMS.register("freshwater_algae", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> MARINE_ALGAE = ITEMS.register("marine_algae", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> ALGAE_MUD = ITEMS.register("algae_mud", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> STARVED_ALGAE = ITEMS.register("starved_algae", () -> new StarvedAlgaeItem(new Item.Properties()));
+    public static final DeferredItem<Item> FLOC_ALGAE = ITEMS.register("floc_algae", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> PHOSPHORUS_ALGAE_MUD = ITEMS.register("phosphorus_algae_mud", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> POTASSIUM_ALGAE_MUD = ITEMS.register("potassium_algae_mud", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> HARMFUL_ALGAE_MUD = ITEMS.register("harmful_algae_mud", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> PHOSPHORUS_ALGAE = simple("phosphorus_algae");
+    public static final DeferredItem<Item> POTASSIUM_ALGAE = simple("potassium_algae");
+    public static final DeferredItem<Item> ALGAE_FERTILIZER = simple("algae_fertilizer");
+    public static final DeferredItem<Item> DRIED_ALGAE_POWDER = simple("dried_algae_powder");
+    public static final DeferredItem<Item> PHOSPHORUS_ALGAE_FERTILIZER = simple("phosphorus_algae_fertilizer");
+    public static final DeferredItem<Item> POTASSIUM_ALGAE_FERTILIZER = simple("potassium_algae_fertilizer");
+    public static final DeferredItem<Item> PHOSPHORUS_ALGAE_MAT_FERTILIZER = simple("phosphorus_algae_mat_fertilizer");
+    public static final DeferredItem<Item> POTASSIUM_ALGAE_MAT_FERTILIZER = simple("potassium_algae_mat_fertilizer");
+
+    public static final DeferredItem<BlockItem> COMPOST_TOWER = ITEMS.register(
+        "compost_tower", () -> new BlockItem(ModBlocks.COMPOST_TOWER.get(), new Item.Properties()));
+
     public static final DeferredItem<Item> CURED_COMPOST = simple("cured_compost");
     public static final DeferredItem<Item> FISH_COMPOST = simple("fish_compost");
     public static final DeferredItem<Item> FEATHER_COMPOST = simple("feather_compost");
@@ -508,6 +547,18 @@ public final class ModItems
     public static final DeferredItem<Item> POTASSIUM_SOLUTION_BUCKET = ITEMS.register(
         "bucket/potassium_solution",
         () -> new BucketItem(ModFluids.POTASSIUM_SOLUTION_SOURCE.get(),
+            new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1))
+    );
+
+    public static final DeferredItem<Item> IRON_ACETATE_SOLUTION_BUCKET = ITEMS.register(
+        "bucket/iron_acetate_solution",
+        () -> new BucketItem(ModFluids.IRON_ACETATE_SOLUTION_SOURCE.get(),
+            new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1))
+    );
+
+    public static final DeferredItem<Item> ALGAE_LIQUOR_BUCKET = ITEMS.register(
+        "bucket/algae_liquor",
+        () -> new BucketItem(ModFluids.ALGAE_LIQUOR_SOURCE.get(),
             new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1))
     );
     public static final DeferredItem<Item> MANURE_FERTILIZER_BUCKET = ITEMS.register(

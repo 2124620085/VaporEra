@@ -1,0 +1,36 @@
+{
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        6,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#mud"
+        },
+        "up": {
+          "texture": "#mud"
+        },
+        "north": {
+          "texture": "#mud"
+        },
+        "south": {
+          "texture": "#mud"
+        },
+        "west": {
+          "texture": "#mud"
+        },
+        "east": {
+          "texture": "#mud"
+        }
+      }
+    }
+  ]
+}

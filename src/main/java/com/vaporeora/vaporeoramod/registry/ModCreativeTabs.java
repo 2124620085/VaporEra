@@ -107,7 +107,6 @@ public final class ModCreativeTabs
             output.accept(ModItems.GAS_CYLINDER.get());
             output.accept(ModItems.HAMMER_ANVIL.get());
             output.accept(ModItems.MECHANICAL_HAMMER.get());
-            output.accept(ModItems.COMPOST_TOWER.get());
             output.accept(ModItems.GREENHOUSE_CONTROLLER.get());
             output.accept(ModItems.ELECTRIC_GREENHOUSE_CONTROLLER.get());
             output.accept(ModItems.CREATIVE_ENERGY.get());
@@ -124,9 +123,37 @@ public final class ModCreativeTabs
             output.accept(ModItems.DRIED_FISH.get());
             output.accept(ModItems.FISH_BUNDLE.get());
             output.accept(ModItems.FISH_MEAL.get());
+            output.accept(ModItems.FISH_FAT.get());
+            output.accept(ModItems.FISH_MAW.get());
+            output.accept(ModItems.FISH_FEED.get());
+            output.accept(ModItems.FISH_FECES_MUD.get());
+            for (var species : com.vaporeora.vaporeoramod.content.agriculture.pond.PondFishSpecies.values())
+            {
+                output.accept(ModItems.FISH_ROE.get(species).get());
+            }
             output.accept(ModItems.FEATHER_BUNDLE.get());
             output.accept(ModItems.DRIED_FEATHER.get());
             output.accept(ModItems.FEATHER_MEAL.get());
+            output.accept(ModItems.ALGAE_POND_CONTROLLER.get());
+            output.accept(ModItems.POND_RIM.get());
+            output.accept(ModItems.ALGAE_STARTER.get());
+            output.accept(ModItems.FRESHWATER_ALGAE.get());
+            output.accept(ModItems.MARINE_ALGAE.get());
+            output.accept(ModItems.ALGAE_MUD.get());
+            output.accept(ModItems.PHOSPHORUS_ALGAE_MUD.get());
+            output.accept(ModItems.POTASSIUM_ALGAE_MUD.get());
+            output.accept(ModItems.HARMFUL_ALGAE_MUD.get());
+            output.accept(ModItems.PHOSPHORUS_ALGAE.get());
+            output.accept(ModItems.POTASSIUM_ALGAE.get());
+            output.accept(ModItems.ALGAE_FERTILIZER.get());
+            output.accept(ModItems.DRIED_ALGAE_POWDER.get());
+            output.accept(ModItems.ALGAE_LIQUOR_BUCKET.get());
+            output.accept(ModItems.PHOSPHORUS_ALGAE_FERTILIZER.get());
+            output.accept(ModItems.POTASSIUM_ALGAE_FERTILIZER.get());
+            output.accept(ModItems.PHOSPHORUS_ALGAE_MAT_FERTILIZER.get());
+            output.accept(ModItems.POTASSIUM_ALGAE_MAT_FERTILIZER.get());
+            output.accept(ModItems.FLOC_ALGAE.get());
+            output.accept(ModItems.COMPOST_TOWER.get());
             output.accept(ModItems.CURED_COMPOST.get());
             output.accept(ModItems.FISH_COMPOST.get());
             output.accept(ModItems.FEATHER_COMPOST.get());
@@ -163,6 +190,7 @@ public final class ModCreativeTabs
             output.accept(ModItems.NITROGEN_SOLUTION_BUCKET.get());
             output.accept(ModItems.PHOSPHORUS_SOLUTION_BUCKET.get());
             output.accept(ModItems.POTASSIUM_SOLUTION_BUCKET.get());
+            output.accept(ModItems.IRON_ACETATE_SOLUTION_BUCKET.get());
             output.accept(ModItems.COLD_WATER_BUCKET.get());
             output.accept(ModItems.ICE_WATER_BUCKET.get());
             output.accept(ModItems.FERTIGATION_TANK.get());

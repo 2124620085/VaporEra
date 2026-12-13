@@ -1,0 +1,7 @@
+{
+  "parent": "vaporeora:block/algae_mat_layers_1",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "pad": "tfc:block/plant/laminaria/small"
+  }
+}

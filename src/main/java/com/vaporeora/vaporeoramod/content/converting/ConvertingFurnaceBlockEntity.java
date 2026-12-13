@@ -1,5 +1,6 @@
 package com.vaporeora.vaporeoramod.content.converting;
 
+import com.vaporeora.vaporeoramod.content.FurnaceFootprint;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -305,11 +306,11 @@ public class ConvertingFurnaceBlockEntity extends BlockEntity implements MenuPro
             {
                 continue;
             }
-            provideHeat(worldPosition.relative(direction), direction.getOpposite(), heat);
+            provideHeat(FurnaceFootprint.adjacentPort(level, worldPosition, direction, 0), direction.getOpposite(), heat);
         }
         for (Direction direction : Direction.Plane.HORIZONTAL)
         {
-            provideHeat(worldPosition.above().relative(direction), direction.getOpposite(), heat);
+            provideHeat(FurnaceFootprint.adjacentPort(level, worldPosition, direction, 1), direction.getOpposite(), heat);
         }
     }
 
@@ -335,7 +336,7 @@ public class ConvertingFurnaceBlockEntity extends BlockEntity implements MenuPro
             {
                 continue;
             }
-            if (level.getBlockEntity(worldPosition.relative(direction)) instanceof HotAirSource source
+            if (level.getBlockEntity(FurnaceFootprint.adjacentPort(level, worldPosition, direction, 0)) instanceof HotAirSource source
                 && source.canOutputTo(direction.getOpposite()))
             {
                 best = Math.max(best, source.getAirTier());
@@ -358,7 +359,7 @@ public class ConvertingFurnaceBlockEntity extends BlockEntity implements MenuPro
             {
                 continue;
             }
-            if (level.getBlockEntity(worldPosition.relative(direction)) instanceof HotAirSource source
+            if (level.getBlockEntity(FurnaceFootprint.adjacentPort(level, worldPosition, direction, 0)) instanceof HotAirSource source
                 && source.canOutputTo(direction.getOpposite()))
             {
                 best = Math.max(best, source.getAirTemperature());
@@ -401,11 +402,10 @@ public class ConvertingFurnaceBlockEntity extends BlockEntity implements MenuPro
     private List<BlockPos> exhaustConnections()
     {
         final List<BlockPos> connections = new ArrayList<>(9);
-        final BlockPos upper = worldPosition.above();
         for (Direction direction : Direction.Plane.HORIZONTAL)
         {
-            connections.add(worldPosition.relative(direction));
-            connections.add(upper.relative(direction));
+            connections.add(FurnaceFootprint.adjacentPort(level, worldPosition, direction, 0));
+            connections.add(FurnaceFootprint.adjacentPort(level, worldPosition, direction, 1));
         }
         connections.add(worldPosition.above(2));
         return connections;
@@ -467,6 +467,10 @@ public class ConvertingFurnaceBlockEntity extends BlockEntity implements MenuPro
 
     private void ensureTopMarker()
     {
+        if (level != null)
+        {
+            FurnaceFootprint.CONVERTING.fillFreeCells(level, worldPosition, getBlockState());
+        }
         if (level != null && level.getBlockState(worldPosition.above()).isAir())
         {
             level.setBlock(worldPosition.above(), ModBlocks.CONVERTING_FURNACE_TOP.get().defaultBlockState(), Block.UPDATE_ALL);

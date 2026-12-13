@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " C ",
+    "CPC",
+    " P "
+  ],
+  "key": {
+    "C": {
+      "item": "tfc:metal/sheet/copper"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "result": {
+    "id": "vaporeora:algae_pond_controller",
+    "count": 1
+  }
+}

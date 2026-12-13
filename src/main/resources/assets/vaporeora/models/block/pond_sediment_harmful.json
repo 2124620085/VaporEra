@@ -1,0 +1,7 @@
+{
+  "parent": "vaporeora:block/pond_sediment",
+  "textures": {
+    "mud": "minecraft:block/soul_soil",
+    "particle": "minecraft:block/soul_soil"
+  }
+}

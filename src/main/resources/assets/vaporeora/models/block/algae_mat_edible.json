@@ -1,0 +1,4 @@
+{
+  "parent": "tfc:block/plant/laminaria",
+  "render_type": "minecraft:cutout"
+}

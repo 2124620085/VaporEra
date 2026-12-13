@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "vaporeora:niter_liquor",
+    "vaporeora:algae_liquor",
     "vaporeora:potassium_brine"
   ]
 }

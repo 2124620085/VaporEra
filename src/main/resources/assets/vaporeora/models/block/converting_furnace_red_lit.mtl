@@ -1,0 +1,7 @@
+newmtl body
+Kd 1 1 1
+map_Kd vaporeora:block/converting_furnace_red
+
+newmtl bath
+Kd 1 1 1
+map_Kd vaporeora:block/converting_furnace_red

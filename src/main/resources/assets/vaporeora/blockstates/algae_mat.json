@@ -1,0 +1,100 @@
+{
+  "variants": {
+    "type=fresh,layers=1": {
+      "model": "vaporeora:block/algae_mat_fresh_1"
+    },
+    "type=fresh,layers=2": {
+      "model": "vaporeora:block/algae_mat_fresh_2"
+    },
+    "type=fresh,layers=3": {
+      "model": "vaporeora:block/algae_mat_fresh_3"
+    },
+    "type=fresh,layers=4": {
+      "model": "vaporeora:block/algae_mat_fresh_4"
+    },
+    "type=marine,layers=1": {
+      "model": "vaporeora:block/algae_mat_marine_1"
+    },
+    "type=marine,layers=2": {
+      "model": "vaporeora:block/algae_mat_marine_2"
+    },
+    "type=marine,layers=3": {
+      "model": "vaporeora:block/algae_mat_marine_3"
+    },
+    "type=marine,layers=4": {
+      "model": "vaporeora:block/algae_mat_marine_4"
+    },
+    "type=starved_p,layers=1": {
+      "model": "vaporeora:block/algae_mat_starved_p_1"
+    },
+    "type=starved_p,layers=2": {
+      "model": "vaporeora:block/algae_mat_starved_p_2"
+    },
+    "type=starved_p,layers=3": {
+      "model": "vaporeora:block/algae_mat_starved_p_3"
+    },
+    "type=starved_p,layers=4": {
+      "model": "vaporeora:block/algae_mat_starved_p_4"
+    },
+    "type=starved_k,layers=1": {
+      "model": "vaporeora:block/algae_mat_starved_k_1"
+    },
+    "type=starved_k,layers=2": {
+      "model": "vaporeora:block/algae_mat_starved_k_2"
+    },
+    "type=starved_k,layers=3": {
+      "model": "vaporeora:block/algae_mat_starved_k_3"
+    },
+    "type=starved_k,layers=4": {
+      "model": "vaporeora:block/algae_mat_starved_k_4"
+    },
+    "type=rich_p,layers=1": {
+      "model": "vaporeora:block/algae_mat_rich_p_1"
+    },
+    "type=rich_p,layers=2": {
+      "model": "vaporeora:block/algae_mat_rich_p_2"
+    },
+    "type=rich_p,layers=3": {
+      "model": "vaporeora:block/algae_mat_rich_p_3"
+    },
+    "type=rich_p,layers=4": {
+      "model": "vaporeora:block/algae_mat_rich_p_4"
+    },
+    "type=rich_k,layers=1": {
+      "model": "vaporeora:block/algae_mat_rich_k_1"
+    },
+    "type=rich_k,layers=2": {
+      "model": "vaporeora:block/algae_mat_rich_k_2"
+    },
+    "type=rich_k,layers=3": {
+      "model": "vaporeora:block/algae_mat_rich_k_3"
+    },
+    "type=rich_k,layers=4": {
+      "model": "vaporeora:block/algae_mat_rich_k_4"
+    },
+    "type=harmful,layers=1": {
+      "model": "vaporeora:block/algae_mat_harmful_1"
+    },
+    "type=harmful,layers=2": {
+      "model": "vaporeora:block/algae_mat_harmful_2"
+    },
+    "type=harmful,layers=3": {
+      "model": "vaporeora:block/algae_mat_harmful_3"
+    },
+    "type=harmful,layers=4": {
+      "model": "vaporeora:block/algae_mat_harmful_4"
+    },
+    "type=edible,layers=1": {
+      "model": "vaporeora:block/algae_mat_edible"
+    },
+    "type=edible,layers=2": {
+      "model": "vaporeora:block/algae_mat_edible"
+    },
+    "type=edible,layers=3": {
+      "model": "vaporeora:block/algae_mat_edible"
+    },
+    "type=edible,layers=4": {
+      "model": "vaporeora:block/algae_mat_edible"
+    }
+  }
+}

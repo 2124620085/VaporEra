@@ -1,8 +1,5 @@
 package com.vaporeora.vaporeoramod.content;
 
-import com.vaporeora.vaporeoramod.content.agriculture.compost.CompostTowerBlock;
-import com.vaporeora.vaporeoramod.content.agriculture.compost.CompostTowerBlockEntity;
-import com.vaporeora.vaporeoramod.content.agriculture.compost.CompostTowerTopBlock;
 import com.vaporeora.vaporeoramod.content.charcoal.CharcoalKilnBlock;
 import com.vaporeora.vaporeoramod.content.charcoal.CharcoalKilnBlockEntity;
 import com.vaporeora.vaporeoramod.content.food.smoking.SmokingOvenBlock;
@@ -82,20 +79,6 @@ public final class IgnitionEvents
             if (level.getBlockEntity(pos) instanceof MechanicalHammerBlockEntity machine && machine.ignite(event.getPlayer()))
             {
                 level.playSound(null, pos, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1f, 1f);
-            }
-        }
-        else if (block instanceof CompostTowerBlock || block instanceof CompostTowerTopBlock)
-        {
-            event.setCanceled(true);
-            if (level.isClientSide)
-            {
-                return;
-            }
-            final BlockPos towerPos = block instanceof CompostTowerTopBlock ? pos.below() : pos;
-            if (level.getBlockEntity(towerPos) instanceof CompostTowerBlockEntity tower
-                && tower.ignite(event.getPlayer()))
-            {
-                level.playSound(null, towerPos, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1f, 1f);
             }
         }
     }

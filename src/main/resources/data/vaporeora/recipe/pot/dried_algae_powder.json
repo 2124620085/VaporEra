@@ -1,0 +1,8 @@
+{
+  "type": "tfc:pot",
+  "duration": 1200,
+  "temperature": 300.0,
+  "fluid_ingredient": { "amount": 1000, "fluid": "vaporeora:algae_liquor" },
+  "ingredients": [{ "item": "minecraft:clay_ball" }],
+  "item_output": [{ "count": 1, "id": "vaporeora:dried_algae_powder" }]
+}

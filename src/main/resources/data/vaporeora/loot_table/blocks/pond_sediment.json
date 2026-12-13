@@ -1,0 +1,80 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "vaporeora:algae_mud",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "vaporeora:pond_sediment",
+              "properties": {
+                "type": "basic"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "vaporeora:phosphorus_algae_mud",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "vaporeora:pond_sediment",
+              "properties": {
+                "type": "rich_p"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "vaporeora:potassium_algae_mud",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "vaporeora:pond_sediment",
+              "properties": {
+                "type": "rich_k"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "vaporeora:fish_feces_mud",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "vaporeora:pond_sediment",
+              "properties": {
+                "type": "fish_feces"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "vaporeora:harmful_algae_mud",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "vaporeora:pond_sediment",
+              "properties": {
+                "type": "harmful"
+              }
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "type": "tfc:barrel_sealed",
+  "duration": 6000,
+  "input_fluid": { "amount": 1000, "fluid": "tfc:vinegar" },
+  "input_item": { "count": 1, "item": "tfc:powder/hematite" },
+  "output_fluid": { "amount": 1000, "id": "vaporeora:iron_acetate_solution" }
+}

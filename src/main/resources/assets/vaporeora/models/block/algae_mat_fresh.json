@@ -1,0 +1,4 @@
+{
+  "parent": "tfc:block/plant/green_algae",
+  "render_type": "minecraft:cutout"
+}

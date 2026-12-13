@@ -34,8 +34,6 @@ public final class ModCapabilities
             (be, side) -> be.getItemHandler());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ModBlockEntities.KILN_OUTPUT_PORT.get(),
             (be, side) -> be.getFluidHandler());
-        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.COMPOST_TOWER.get(),
-            (be, side) -> be.getInventory());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.METAL_CONDENSER.get(),
             (be, side) -> be.getInventory());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ModBlockEntities.METAL_CONDENSER.get(),
@@ -59,14 +57,14 @@ public final class ModCapabilities
         // The tinning pot also receives heat from any TFC heat source below it.
         event.registerBlockEntity(BlockCapabilities.HEAT, ModBlockEntities.TINNING_POT.get(),
             (be, side) -> be);
-        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ModBlockEntities.COMPOST_TOWER.get(),
-            (be, side) -> be.getWaterTank());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ModBlockEntities.FERTIGATION_TANK.get(),
             (be, side) -> be.getTank());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.OIL_FILLER.get(),
             (be, side) -> be.getInventory());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ModBlockEntities.OIL_FILLER.get(),
             (be, side) -> be.getTank());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ModBlockEntities.COMPOST_TOWER.get(),
+            (tower, side) -> tower.waterTank());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ModBlockEntities.FIREBOX.get(),
             (be, side) -> be.getWaterTank());
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ModBlockEntities.GREENHOUSE_CONTROLLER.get(),

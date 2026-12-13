@@ -1,0 +1,7 @@
+{
+  "parent": "vaporeora:block/pond_sediment_layers_4",
+  "textures": {
+    "mud": "minecraft:block/muddy_mangrove_roots_top",
+    "particle": "minecraft:block/muddy_mangrove_roots_top"
+  }
+}

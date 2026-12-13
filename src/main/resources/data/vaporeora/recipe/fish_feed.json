@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "vaporeora:fish_meal" },
+    { "tag": "c:foods/grain" }
+  ],
+  "result": { "id": "vaporeora:fish_feed", "count": 4 }
+}

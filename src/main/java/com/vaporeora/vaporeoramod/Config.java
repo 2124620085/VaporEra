@@ -647,55 +647,6 @@ public class Config
             .comment("Ticks a full niter-mix pile waits before turning into a working niter field. 200 = 10 seconds.")
             .defineInRange("niterPileSettleTicks", 200, 20, 1200);
 
-    // Compost tower
-    public static final ModConfigSpec.IntValue COMPOST_TOWER_BATCH_TICKS = BUILDER
-            .comment("Ticks one compost batch takes at full speed. 36000 = 1.5 TFC days.")
-            .defineInRange("compostTowerBatchTicks", 36000, 20, 240000);
-
-    public static final ModConfigSpec.IntValue COMPOST_TOWER_WATER_PER_BATCH = BUILDER
-            .comment("Water (mB) consumed when a compost batch starts.")
-            .defineInRange("compostTowerWaterPerBatch", 1000, 0, 10000);
-
-    public static final ModConfigSpec.IntValue COMPOST_TOWER_WATER_CAPACITY = BUILDER
-            .comment("Water tank capacity (mB) of the compost tower.")
-            .defineInRange("compostTowerWaterCapacity", 4000, 100, 40000);
-
-    public static final ModConfigSpec.IntValue COMPOST_TOWER_FUEL_MULTIPLIER = BUILDER
-            .comment("Multiplier applied to TFC fuel burn time inside the compost tower. 10 makes one batch cost roughly 2-4 charcoal.")
-            .defineInRange("compostTowerFuelMultiplier", 10, 1, 100);
-
-    public static final ModConfigSpec.IntValue COMPOST_TOWER_TURN_GRACE_TICKS = BUILDER
-            .comment("Ticks allowed after the batch reaches 50% before a missed turn spoils it. 24000 = one TFC day.")
-            .defineInRange("compostTowerTurnGraceTicks", 24000, 0, 240000);
-
-    public static final ModConfigSpec.DoubleValue COMPOST_TOWER_MIN_ROTATION_SPEED = BUILDER
-            .comment("Minimum TFC rotation speed for automatic turning.")
-            .defineInRange("compostTowerMinRotationSpeed", 0.5, 0.0, 10.0);
-
-    public static final ModConfigSpec.DoubleValue COMPOST_TOWER_POWERED_SPEED_MULTIPLIER = BUILDER
-            .comment("Batch speed multiplier when the tower is powered by a TFC axle.")
-            .defineInRange("compostTowerPoweredSpeedMultiplier", 1.25, 1.0, 2.0);
-
-    public static final ModConfigSpec.IntValue COMPOST_TOWER_OUTPUT_COUNT = BUILDER
-            .comment("Compost items produced by one finished batch.")
-            .defineInRange("compostTowerOutputCount", 3, 1, 8);
-
-    public static final ModConfigSpec.BooleanValue COMPOST_TOWER_RAT_INFESTATION = BUILDER
-            .comment("Whether an unpowered compost tower left waiting to be turned attracts pests.")
-            .define("compostTowerRatInfestation", true);
-
-    public static final ModConfigSpec.IntValue COMPOST_TOWER_RAT_CHECK_INTERVAL = BUILDER
-            .comment("Ticks between pest-spawn rolls while the tower waits for turning. 200 = 10 seconds.")
-            .defineInRange("compostTowerRatCheckInterval", 200, 20, 1200);
-
-    public static final ModConfigSpec.DoubleValue COMPOST_TOWER_RAT_MAX_CHANCE = BUILDER
-            .comment("Pest chance per roll at the very end of the turn grace period. The chance ramps linearly from 0 at 50% progress.")
-            .defineInRange("compostTowerRatMaxChance", 0.05, 0.0, 1.0);
-
-    public static final ModConfigSpec.IntValue COMPOST_TOWER_RAT_MAX_NEARBY = BUILDER
-            .comment("Maximum pests within 40 blocks of the tower before new spawns are skipped. 0 disables the cap.")
-            .defineInRange("compostTowerRatMaxNearby", 4, 0, 32);
-
     // Pest control
     public static final ModConfigSpec.BooleanValue CAT_HUNT_ENABLED = BUILDER
             .comment("Whether cats actively hunt pest animals inside their territory.")
@@ -1806,5 +1757,136 @@ public class Config
     public static final ModConfigSpec.BooleanValue TRADE_DAILY_DEMAND_ENABLED = BUILDER
         .comment("Show daily category bonuses on regular trade post buyback offers.")
         .define("tradeDailyDemandEnabled", true);
+    // High-temperature compost tower v3
+    public static final ModConfigSpec.IntValue COMPOST_TOWER_BATCH_TICKS = BUILDER
+        .defineInRange("compostTowerBatchTicks", 24000, 1, 2400000);
+    public static final ModConfigSpec.IntValue COMPOST_TOWER_WATER_CAPACITY = BUILDER
+        .defineInRange("compostTowerWaterCapacity", 4000, 1000, 32000);
+    public static final ModConfigSpec.IntValue COMPOST_TOWER_WATER_PER_BATCH = BUILDER
+        .defineInRange("compostTowerWaterPerBatch", 1000, 1, 32000);
+    public static final ModConfigSpec.IntValue COMPOST_TOWER_SPRAY_WATER_PER_TICK = BUILDER
+        .defineInRange("compostTowerSprayWaterPerTick", 5, 1, 32000);
+    public static final ModConfigSpec.DoubleValue COMPOST_TOWER_SPRAY_COOLING = BUILDER
+        .defineInRange("compostTowerSprayCooling", 0.06, 0.0, 10.0);
+    public static final ModConfigSpec.DoubleValue COMPOST_TOWER_FIREBOX_HEATING = BUILDER
+        .defineInRange("compostTowerFireboxHeating", 0.06, 0.0, 10.0);
+    public static final ModConfigSpec.IntValue COMPOST_TOWER_FUEL_MULTIPLIER = BUILDER
+        .defineInRange("compostTowerFuelMultiplier", 10, 1, 1000);
+    public static final ModConfigSpec.DoubleValue COMPOST_TOWER_BASE_HEAT = BUILDER
+        .defineInRange("compostTowerBaseHeat", 0.06, 0.0, 10.0);
+    public static final ModConfigSpec.DoubleValue COMPOST_TOWER_BASE_LOSS = BUILDER
+        .defineInRange("compostTowerBaseLoss", 0.0018, 0.0, 1.0);
+    public static final ModConfigSpec.DoubleValue COMPOST_TOWER_POWERED_HEAT = BUILDER
+        .defineInRange("compostTowerPoweredHeat", 0.10, 0.0, 10.0);
+    public static final ModConfigSpec.DoubleValue COMPOST_TOWER_POWERED_LOSS = BUILDER
+        .defineInRange("compostTowerPoweredLoss", 0.0032, 0.0, 1.0);
+    public static final ModConfigSpec.IntValue COMPOST_TOWER_TEMPERATURE_BAND_MIN = BUILDER
+        .defineInRange("compostTowerTemperatureBandMin", 40, -100, 200);
+    public static final ModConfigSpec.IntValue COMPOST_TOWER_TEMPERATURE_BAND_MAX = BUILDER
+        .defineInRange("compostTowerTemperatureBandMax", 70, -100, 200);
+    public static final ModConfigSpec.DoubleValue COMPOST_TOWER_COMPACTION_PER_TICK = BUILDER
+        .defineInRange("compostTowerCompactionPerTick", 0.01, 0.0, 100.0);
+    public static final ModConfigSpec.DoubleValue COMPOST_TOWER_TURN_HEAT = BUILDER
+        .defineInRange("compostTowerTurnHeat", 6.0, 0.0, 100.0);
+    public static final ModConfigSpec.IntValue COMPOST_TOWER_POWER_TURN_INTERVAL = BUILDER
+        .defineInRange("compostTowerPowerTurnInterval", 4000, 1, 2400000);
+    public static final ModConfigSpec.IntValue COMPOST_TOWER_POWERED_RATIO_MIN = BUILDER
+        .defineInRange("compostTowerPoweredRatioMin", 12, 8, 16);
+    public static final ModConfigSpec.IntValue COMPOST_TOWER_POWERED_RATIO_MAX = BUILDER
+        .defineInRange("compostTowerPoweredRatioMax", 20, 16, 24);
+    public static final ModConfigSpec.IntValue COMPOST_TOWER_BASE_OUTPUT = BUILDER
+        .defineInRange("compostTowerBaseOutput", 8, 1, 64);
+
+    public static final ModConfigSpec.IntValue COMPOST_TOWER_MOISTURE_BAND_MIN = BUILDER
+        .defineInRange("compostTowerMoistureBandMin", 40, 0, 100);
+    public static final ModConfigSpec.IntValue COMPOST_TOWER_MOISTURE_BAND_MAX = BUILDER
+        .defineInRange("compostTowerMoistureBandMax", 90, 0, 100);
+    public static final ModConfigSpec.IntValue COMPOST_TOWER_COMPACTION_BAND_MAX = BUILDER
+        .defineInRange("compostTowerCompactionBandMax", 70, 0, 100);
+    public static final ModConfigSpec.IntValue COMPOST_TOWER_CRISIS_WARNING_TICKS = BUILDER
+        .defineInRange("compostTowerCrisisWarningTicks", 200, 1, 12000);
+    public static final ModConfigSpec.DoubleValue COMPOST_TOWER_CRISIS_TOLERANCE_MIN = BUILDER
+        .defineInRange("compostTowerCrisisToleranceMin", 0.20, 0.01, 1.0);
+    public static final ModConfigSpec.DoubleValue COMPOST_TOWER_CRISIS_TOLERANCE_MAX = BUILDER
+        .defineInRange("compostTowerCrisisToleranceMax", 0.30, 0.01, 1.0);
+    public static final ModConfigSpec.IntValue COMPOST_TOWER_CRISIS_STABLE_TICKS = BUILDER
+        .defineInRange("compostTowerCrisisStableTicks", 100, 1, 12000);
+    public static final ModConfigSpec.IntValue COMPOST_TOWER_CRISIS_NOTIFY_RADIUS = BUILDER
+        .defineInRange("compostTowerCrisisNotifyRadius", 32, 0, 128);
+    public static final ModConfigSpec.BooleanValue COMPOST_TOWER_CRISIS_NOTIFY_OWNER = BUILDER
+        .define("compostTowerCrisisNotifyOwner", true);
+    public static final ModConfigSpec.BooleanValue COMPOST_TOWER_RAT_RAID_ENABLED = BUILDER
+        .define("compostTowerRatRaidEnabled", true);
+    public static final ModConfigSpec.IntValue COMPOST_TOWER_RAT_COUNT_MIN = BUILDER
+        .defineInRange("compostTowerRatCountMin", 4, 1, 32);
+    public static final ModConfigSpec.IntValue COMPOST_TOWER_RAT_COUNT_MAX = BUILDER
+        .defineInRange("compostTowerRatCountMax", 6, 1, 32);
+    public static final ModConfigSpec.IntValue COMPOST_TOWER_RAT_SEARCH_RADIUS = BUILDER
+        .defineInRange("compostTowerRatSearchRadius", 64, 1, 128);
+    public static final ModConfigSpec.IntValue COMPOST_TOWER_RAT_THEFT_CAP = BUILDER
+        .defineInRange("compostTowerRatTheftCap", 6, 0, 32);
+    public static final ModConfigSpec.IntValue COMPOST_TOWER_RAT_LIFETIME_TICKS = BUILDER
+        .defineInRange("compostTowerRatLifetimeTicks", 1200, 1, 12000);
+
+    public static final ModConfigSpec.IntValue ALGAE_POND_CONSUME_N = BUILDER
+        .defineInRange("algaePondConsumeN", 8, 0, 100);
+    public static final ModConfigSpec.IntValue ALGAE_POND_CONSUME_P = BUILDER
+        .defineInRange("algaePondConsumeP", 2, 0, 100);
+    public static final ModConfigSpec.IntValue ALGAE_POND_CONSUME_K = BUILDER
+        .defineInRange("algaePondConsumeK", 2, 0, 100);
+    public static final ModConfigSpec.IntValue ALGAE_POND_LOW_P = BUILDER
+        .defineInRange("algaePondLowPThreshold", 3, 1, 100);
+    public static final ModConfigSpec.IntValue ALGAE_POND_LOW_K = BUILDER
+        .defineInRange("algaePondLowKThreshold", 3, 1, 100);
+    public static final ModConfigSpec.IntValue ALGAE_POND_AERATION_TICKS = BUILDER
+        .defineInRange("algaePondAerationTicks", 24_000, 100, 240_000);
+    public static final ModConfigSpec.DoubleValue ALGAE_POND_ENRICH_UPTAKE = BUILDER
+        .defineInRange("algaePondEnrichmentUptakePerDay", 12.0, 0.1, 100.0);
+    public static final ModConfigSpec.DoubleValue ALGAE_POND_HARMFUL_CHANCE = BUILDER
+        .defineInRange("algaePondHarmfulChance", 0.15, 0.0, 1.0);
+    public static final ModConfigSpec.DoubleValue ALGAE_POND_GROWTH_RATE = BUILDER
+        .defineInRange("algaePondGrowthRate", 1.1, 0.05, 5.0);
+    public static final ModConfigSpec.DoubleValue ALGAE_POND_INOCULUM = BUILDER
+        .defineInRange("algaePondInoculum", 0.05, 0.01, 0.5);
+    public static final ModConfigSpec.IntValue ALGAE_POND_ASH_REPLACEMENT_TICKS = BUILDER
+        .defineInRange("algaePondAshReplacementTicks", 24000, 1, 240000);
+    public static final ModConfigSpec.IntValue POND_MAX_AREA = BUILDER.defineInRange("algaePondMaxArea", 256, 1, 1024);
+    public static final ModConfigSpec.IntValue POND_MAX_DEPTH = BUILDER.defineInRange("algaePondMaxDepth", 8, 1, 16);
+    public static final ModConfigSpec.IntValue POND_MAX_RIM = BUILDER.defineInRange("algaePondMaxRim", 128, 8, 256);
+    public static final ModConfigSpec.IntValue ALGAE_POND_FISH_GENERATION_TICKS = BUILDER
+        .defineInRange("algaePondFishGenerationTicks", 48_000, 100, 240_000);
+    public static final ModConfigSpec.BooleanValue ALGAE_POND_FISH_FAST_TEST = BUILDER
+        .define("algaePondFishFastTest", true);
+    public static final ModConfigSpec.DoubleValue ALGAE_POND_FISH_GENERALIST_GENERATION_MULTIPLIER = BUILDER
+        .defineInRange("algaePondFishGeneralistGenerationMultiplier", 1.5, 1.0, 5.0);
+    public static final ModConfigSpec.DoubleValue ALGAE_POND_FISH_FATTY_FAT_CHANCE = BUILDER
+        .defineInRange("algaePondFishFattyFatChance", 0.7, 0.0, 1.0);
+    public static final ModConfigSpec.DoubleValue ALGAE_POND_FISH_FATTY_MAW_CHANCE = BUILDER
+        .defineInRange("algaePondFishFattyMawChance", 0.15, 0.0, 1.0);
+    public static final ModConfigSpec.DoubleValue ALGAE_POND_FISH_MAW_FAT_CHANCE = BUILDER
+        .defineInRange("algaePondFishMawFatChance", 0.15, 0.0, 1.0);
+    public static final ModConfigSpec.DoubleValue ALGAE_POND_FISH_MAW_MAW_CHANCE = BUILDER
+        .defineInRange("algaePondFishMawMawChance", 0.7, 0.0, 1.0);
+    public static final ModConfigSpec.DoubleValue ALGAE_POND_FISH_GENERALIST_FAT_CHANCE = BUILDER
+        .defineInRange("algaePondFishGeneralistFatChance", 0.6, 0.0, 1.0);
+    public static final ModConfigSpec.DoubleValue ALGAE_POND_FISH_GENERALIST_MAW_CHANCE = BUILDER
+        .defineInRange("algaePondFishGeneralistMawChance", 0.6, 0.0, 1.0);
+    public static final ModConfigSpec.DoubleValue ALGAE_POND_FISH_SMALL_MULTIPLIER = BUILDER
+        .defineInRange("algaePondFishSmallMultiplier", 0.6, 0.0, 2.0);
+    public static final ModConfigSpec.DoubleValue ALGAE_POND_FISH_LARGE_MULTIPLIER = BUILDER
+        .defineInRange("algaePondFishLargeMultiplier", 1.1, 0.0, 2.0);
+    public static final ModConfigSpec.DoubleValue ALGAE_POND_FISH_DENSITY_PENALTY = BUILDER
+        .defineInRange("algaePondFishDensityPenalty", 0.3, 0.0, 1.0);
+    public static final ModConfigSpec.DoubleValue ALGAE_POND_FISH_WATER_PENALTY = BUILDER
+        .defineInRange("algaePondFishWaterPenalty", 0.7, 0.0, 1.0);
+    public static final ModConfigSpec.DoubleValue ALGAE_POND_FISH_DISEASE_PENALTY = BUILDER
+        .defineInRange("algaePondFishDiseasePenalty", 0.5, 0.0, 1.0);
+    public static final ModConfigSpec.DoubleValue ALGAE_POND_FISH_FEED_BONUS = BUILDER
+        .defineInRange("algaePondFishFeedBonus", 1.1, 0.0, 2.0);
+    public static final ModConfigSpec.DoubleValue ALGAE_POND_FISH_HUNGER_PENALTY = BUILDER
+        .defineInRange("algaePondFishHungerPenalty", 0.5, 0.0, 1.0);
+    public static final ModConfigSpec.IntValue ALGAE_POND_FISH_PER_WATER = BUILDER
+        .defineInRange("algaePondFishPerWater", 4, 1, 13);
+
     static final ModConfigSpec SPEC = BUILDER.build();
 }

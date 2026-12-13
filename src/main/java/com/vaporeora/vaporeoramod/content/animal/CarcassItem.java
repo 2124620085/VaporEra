@@ -6,6 +6,7 @@ import com.vaporeora.vaporeoramod.content.agriculture.icecellar.IceCellarPreserv
 import com.vaporeora.vaporeoramod.registry.ModDataComponents;
 import com.vaporeora.vaporeoramod.registry.ModItems;
 import com.vaporeora.vaporeoramod.registry.ModTags;
+import net.dries007.tfc.common.TFCTags;
 import net.dries007.tfc.common.component.food.FoodTrait;
 import net.dries007.tfc.common.component.size.IItemSize;
 import net.dries007.tfc.common.component.size.Size;
@@ -38,8 +39,8 @@ import java.util.List;
  * A carried carcass. Contents live on the item stack, so picking it up,
  * carrying it, or putting it on a future butcher's block never loses loot.
  *
- * <p>It deliberately reports {@link Size#HUGE} and {@link Weight#VERY_HEAVY}
- * to TFC, so it cannot fit in the woven backpack and takes a full stack slot.</p>
+ * <p>Small fish have their own TFC size and weight. Other carcasses are
+ * huge and very heavy.</p>
  */
 public class CarcassItem extends BlockItem implements IItemSize
 {
@@ -66,13 +67,29 @@ public class CarcassItem extends BlockItem implements IItemSize
     @Override
     public Size getSize(ItemStack stack)
     {
-        return Size.HUGE;
+        return isSmallFish(getSpecies(stack)) ? Size.SMALL : Size.HUGE;
     }
 
     @Override
     public Weight getWeight(ItemStack stack)
     {
-        return Weight.VERY_HEAVY;
+        return isSmallFish(getSpecies(stack)) ? Weight.LIGHT : Weight.VERY_HEAVY;
+    }
+
+    public static boolean isSmallFish(@Nullable ResourceLocation species)
+    {
+        return species != null && BuiltInRegistries.ENTITY_TYPE.getOptional(species)
+            .map(type -> type.is(TFCTags.Entities.SMALL_FISH)).orElse(false);
+    }
+
+    public static ItemStack createFromDrops(ResourceLocation species, List<ItemStack> drops)
+    {
+        final ItemStack carcass = createFromDrops(drops);
+        if (!carcass.isEmpty())
+        {
+            setSpecies(carcass, species);
+        }
+        return carcass;
     }
 
     /**
@@ -443,6 +460,10 @@ public class CarcassItem extends BlockItem implements IItemSize
             for (ItemStack item : contents.nonEmptyItems())
             {
                 count += item.getCount();
+                if (item.is(ModItems.FISH_FAT.get()) || item.is(ModItems.FISH_MAW.get()))
+                {
+                    tooltip.add(item.getHoverName().copy().withStyle(ChatFormatting.AQUA));
+                }
             }
             tooltip.add(Component.translatable("tooltip.vaporeora.carcass.contents", count)
                 .withStyle(ChatFormatting.GRAY));

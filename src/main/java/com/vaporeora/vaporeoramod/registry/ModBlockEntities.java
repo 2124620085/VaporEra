@@ -2,9 +2,11 @@ package com.vaporeora.vaporeoramod.registry;
 
 import java.util.Arrays;
 
-import com.vaporeora.vaporeoramod.content.agriculture.compost.CompostTowerBlockEntity;
 import com.vaporeora.vaporeoramod.content.sawmill.SawmillBlockEntity;
 import com.vaporeora.vaporeoramod.content.sawmill.StonePowderPileBlockEntity;
+import com.vaporeora.vaporeoramod.content.agriculture.compost.CompostTowerBlockEntity;
+import com.vaporeora.vaporeoramod.content.agriculture.pond.AlgaePondControllerBlockEntity;
+import com.vaporeora.vaporeoramod.content.agriculture.compost.CompostTowerPowerPort;
 import com.vaporeora.vaporeoramod.content.agriculture.greenhouse.ColdTankBlockEntity;
 import com.vaporeora.vaporeoramod.content.agriculture.icecellar.IceCellarColdTankBlockEntity;
 import com.vaporeora.vaporeoramod.content.agriculture.icecellar.IceCellarControllerBlockEntity;
@@ -225,11 +227,6 @@ public final class ModBlockEntities
             .of(NiterFieldBlockEntity::new, ModBlocks.NITER_FIELD.get())
             .build(null));
 
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CompostTowerBlockEntity>> COMPOST_TOWER =
-        BLOCK_ENTITIES.register("compost_tower", () -> BlockEntityType.Builder
-            .of(CompostTowerBlockEntity::new, ModBlocks.COMPOST_TOWER.get())
-            .build(null));
-
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RatBaitStationBlockEntity>> RAT_BAIT_STATION =
         BLOCK_ENTITIES.register("rat_bait_station", () -> BlockEntityType.Builder
             .of(RatBaitStationBlockEntity::new, ModBlocks.RAT_BAIT_STATION.get())
@@ -255,6 +252,21 @@ public final class ModBlockEntities
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CreativeEnergyBlockEntity>> CREATIVE_ENERGY =
         BLOCK_ENTITIES.register("creative_energy", () -> BlockEntityType.Builder
             .of(CreativeEnergyBlockEntity::new, ModBlocks.CREATIVE_ENERGY.get())
+            .build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AlgaePondControllerBlockEntity>> ALGAE_POND_CONTROLLER =
+        BLOCK_ENTITIES.register("algae_pond_controller", () -> BlockEntityType.Builder
+            .of(AlgaePondControllerBlockEntity::new, ModBlocks.ALGAE_POND_CONTROLLER.get())
+            .build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CompostTowerBlockEntity>> COMPOST_TOWER =
+        BLOCK_ENTITIES.register("compost_tower", () -> BlockEntityType.Builder
+            .of(CompostTowerBlockEntity::new, ModBlocks.COMPOST_TOWER.get())
+            .build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CompostTowerPowerPort>> COMPOST_TOWER_POWER_PORT =
+        BLOCK_ENTITIES.register("compost_tower_power_port", () -> BlockEntityType.Builder
+            .of(CompostTowerPowerPort::new, ModBlocks.COMPOST_TOWER_TOP.get())
             .build(null));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FireboxBlockEntity>> FIREBOX =

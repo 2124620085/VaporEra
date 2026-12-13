@@ -1,6 +1,7 @@
 package com.vaporeora.vaporeoramod.registry;
 
 import com.vaporeora.vaporeoramod.content.agriculture.compost.CompostTowerMenu;
+import com.vaporeora.vaporeoramod.content.agriculture.pond.AlgaePondMenu;
 import com.vaporeora.vaporeoramod.content.agriculture.greenhouse.ColdTankMenu;
 import com.vaporeora.vaporeoramod.content.agriculture.greenhouse.FireboxMenu;
 import com.vaporeora.vaporeoramod.content.agriculture.fertigation.FertigationTankMenu;
@@ -25,6 +26,7 @@ import com.vaporeora.vaporeoramod.content.trade.TestTradePostMenu;
 import com.vaporeora.vaporeoramod.content.trade.TradeMenu;
 import com.vaporeora.vaporeoramod.content.trade.TradePostView;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -84,8 +86,11 @@ public final class ModMenus
             new MechanicalHammerMenu(containerId, inventory, data)));
 
     public static final DeferredHolder<MenuType<?>, MenuType<CompostTowerMenu>> COMPOST_TOWER =
-        MENUS.register("compost_tower", () -> IMenuTypeExtension.create((containerId, inventory, data) ->
-            new CompostTowerMenu(containerId, inventory, data)));
+        MENUS.register("compost_tower", () -> IMenuTypeExtension.create(
+            (id, inventory, buffer) -> new CompostTowerMenu(id, inventory, buffer)));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<AlgaePondMenu>> ALGAE_POND =
+        MENUS.register("algae_pond", () -> new MenuType<>(AlgaePondMenu::new, FeatureFlags.DEFAULT_FLAGS));
 
     public static final DeferredHolder<MenuType<?>, MenuType<FireboxMenu>> FIREBOX =
         MENUS.register("firebox", () -> IMenuTypeExtension.create((containerId, inventory, data) ->

@@ -28,14 +28,6 @@
     "tfc:caribou",
     "tfc:boar",
     "tfc:rabbit",
-    "tfc:northern_pike",
-    "tfc:red_piranha",
-    "tfc:burbot",
-    "tfc:peacock_bass",
-    "tfc:largemouth_bass",
-    "tfc:smallmouth_bass",
-    "tfc:lake_trout",
-    "tfc:salmon",
-    "tfc:cod"
+    "#tfc:small_fish"
   ]
 }

@@ -161,22 +161,9 @@ function bucketOverlay(file, color) {
 bucketOverlay('cold_water_bucket_overlay.png', [86, 168, 200, 255]);
 bucketOverlay('ice_water_bucket_overlay.png', [176, 232, 246, 255]);
 
-// Block/item models.
-writeJson(path.join(models, 'block', 'cold_tank.json'), {
-  parent: 'minecraft:block/cube_all',
-  textures: { all: 'vaporeora:block/cold_tank' },
-});
-writeJson(path.join(models, 'item', 'cold_tank.json'), {
-  parent: 'vaporeora:block/cold_tank',
-});
-
-const variants = {};
-for (const facing of ['north', 'east', 'south', 'west']) {
-  for (const lit of ['false', 'true']) {
-    variants[`facing=${facing},lit=${lit}`] = { model: 'vaporeora:block/cold_tank' };
-  }
-}
-writeJson(path.join(blockstates, 'cold_tank.json'), { variants });
+// Block/item models and the cold tank blockstate are generated from the
+// approved .bbmodel by tools/generate_cold_tank_model.js. Do not write them
+// here, or running this placeholder script would overwrite the OBJ model.
 
 // Fluid blocks.
 for (const fluid of ['cold_water', 'ice_water']) {

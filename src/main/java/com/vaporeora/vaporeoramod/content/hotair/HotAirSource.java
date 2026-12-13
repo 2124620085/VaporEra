@@ -17,6 +17,11 @@ public interface HotAirSource
 
     int getAirTier();
 
+    default int getAirFlow()
+    {
+        return getAirTier();
+    }
+
     /**
      * Real-time temperature of the air this source provides, in °C.
      * Machines that idle at the source's temperature use this instead of the

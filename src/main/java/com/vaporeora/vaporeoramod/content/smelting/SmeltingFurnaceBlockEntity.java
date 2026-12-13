@@ -1,5 +1,6 @@
 package com.vaporeora.vaporeoramod.content.smelting;
 
+import com.vaporeora.vaporeoramod.content.FurnaceFootprint;
 import com.vaporeora.vaporeoramod.Config;
 import com.vaporeora.vaporeoramod.content.hotair.HotAirSource;
 import com.vaporeora.vaporeoramod.recipe.SlagRecyclingRecipe;
@@ -244,7 +245,7 @@ public class SmeltingFurnaceBlockEntity extends BlockEntity implements MenuProvi
         }
         for (Direction direction : Direction.values())
         {
-            if (!(level.getBlockEntity(worldPosition.relative(direction)) instanceof CrucibleBlockEntity crucible))
+            if (!(level.getBlockEntity(FurnaceFootprint.adjacentPort(level, worldPosition, direction, 0)) instanceof CrucibleBlockEntity crucible))
             {
                 continue;
             }
@@ -267,7 +268,7 @@ public class SmeltingFurnaceBlockEntity extends BlockEntity implements MenuProvi
         }
         for (Direction direction : Direction.values())
         {
-            if (!(level.getBlockEntity(worldPosition.relative(direction)) instanceof CrucibleBlockEntity crucible))
+            if (!(level.getBlockEntity(FurnaceFootprint.adjacentPort(level, worldPosition, direction, 0)) instanceof CrucibleBlockEntity crucible))
             {
                 continue;
             }
@@ -442,11 +443,11 @@ public class SmeltingFurnaceBlockEntity extends BlockEntity implements MenuProvi
             {
                 continue;
             }
-            provideHeat(worldPosition.relative(direction), direction.getOpposite(), heat);
+            provideHeat(FurnaceFootprint.adjacentPort(level, worldPosition, direction, 0), direction.getOpposite(), heat);
         }
         for (Direction direction : Direction.Plane.HORIZONTAL)
         {
-            provideHeat(worldPosition.above().relative(direction), direction.getOpposite(), heat);
+            provideHeat(FurnaceFootprint.adjacentPort(level, worldPosition, direction, 1), direction.getOpposite(), heat);
         }
     }
 
@@ -472,7 +473,7 @@ public class SmeltingFurnaceBlockEntity extends BlockEntity implements MenuProvi
             {
                 continue;
             }
-            if (level.getBlockEntity(worldPosition.relative(direction)) instanceof HotAirSource source
+            if (level.getBlockEntity(FurnaceFootprint.adjacentPort(level, worldPosition, direction, 0)) instanceof HotAirSource source
                 && source.canOutputTo(direction.getOpposite()))
             {
                 best = Math.max(best, source.getAirTier());
@@ -500,7 +501,7 @@ public class SmeltingFurnaceBlockEntity extends BlockEntity implements MenuProvi
             {
                 continue;
             }
-            if (level.getBlockEntity(worldPosition.relative(direction)) instanceof HotAirSource source
+            if (level.getBlockEntity(FurnaceFootprint.adjacentPort(level, worldPosition, direction, 0)) instanceof HotAirSource source
                 && source.canOutputTo(direction.getOpposite()))
             {
                 best = Math.max(best, source.getAirTemperature());
@@ -511,6 +512,10 @@ public class SmeltingFurnaceBlockEntity extends BlockEntity implements MenuProvi
 
     private void ensureTopMarker()
     {
+        if (level != null)
+        {
+            FurnaceFootprint.SMELTING.fillFreeCells(level, worldPosition, getBlockState());
+        }
         if (level != null && level.getBlockState(worldPosition.above()).isAir())
         {
             level.setBlock(worldPosition.above(), ModBlocks.SMELTING_FURNACE_TOP.get().defaultBlockState(), Block.UPDATE_ALL);

@@ -2,41 +2,31 @@ package com.vaporeora.vaporeoramod.content.agriculture.compost;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 import javax.annotation.Nullable;
 
 import com.vaporeora.vaporeoramod.Config;
 import com.vaporeora.vaporeoramod.content.agriculture.niter.FluidContainerHelper;
+import com.vaporeora.vaporeoramod.content.agriculture.pest.CompostRatRaid;
 import com.vaporeora.vaporeoramod.registry.ModBlockEntities;
-import com.vaporeora.vaporeoramod.registry.ModBlocks;
 import com.vaporeora.vaporeoramod.registry.ModItems;
 import net.dries007.tfc.common.TFCTags;
-import net.dries007.tfc.common.blockentities.rotation.RotationSinkBlockEntity;
-import net.dries007.tfc.common.entities.ai.prey.PestAi;
-import net.dries007.tfc.common.entities.prey.Pest;
-import net.dries007.tfc.util.Helpers;
+import net.dries007.tfc.util.climate.Climate;
 import net.dries007.tfc.util.data.Fuel;
-import net.dries007.tfc.util.rotation.NetworkAction;
-import net.dries007.tfc.util.rotation.Node;
-import net.dries007.tfc.util.rotation.Rotation;
-import net.dries007.tfc.util.rotation.SinkNode;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.particles.ItemParticleOption;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.MenuProvider;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.PathfinderMob;
-import net.minecraft.world.entity.ai.util.LandRandomPos;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -45,752 +35,706 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.event.EventHooks;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
-/**
- * Two-block-tall high-temperature compost tower.
- *
- * <p>The machine is batch based: 32 organic items, optional additives, water,
- * and fuel are loaded; the firebox holds 60°C; the batch reaches 50% and waits
- * for one turn (hoe/shovel, or a powered axle at the back); then it finishes
- * and outputs three compost items. Missing fuel or water pauses the batch;
- * missing the turn window for a full day spoils it into rotten compost, and
- * the longer it waits the more likely it is to attract pests.</p>
- */
-public class CompostTowerBlockEntity extends BlockEntity implements MenuProvider, RotationSinkBlockEntity
+public final class CompostTowerBlockEntity extends BlockEntity implements MenuProvider
 {
-    public static final int SLOT_FUEL = 0;
-    public static final int SLOT_GREEN = 1;
-    public static final int SLOT_BROWN = 2;
-    public static final int SLOT_ADDITIVE_1 = 3;
-    public static final int SLOT_ADDITIVE_2 = 4;
-    public static final int SLOT_ADDITIVE_3 = 5;
-    public static final int SLOT_ADDITIVE_4 = 6;
-    public static final int SLOT_OUTPUT = 7;
-    public static final int SLOT_COUNT = 8;
-
-    public static final int MIN_ORGANIC = 8;
-    public static final int TOTAL_ORGANIC = 32;
-    public static final int MAX_ADDITIVES = 4;
-    public static final int OUTPUT_LIMIT = 16;
-
-    private static final float AMBIENT_TEMPERATURE = 20f;
-    private static final float MIN_WORK_TEMPERATURE = 40f;
-    private static final float TARGET_TEMPERATURE = 60f;
+    private static final int ROTTEN_COMPOST_PER_FAILURE = 3;
+    public static final int BED_SLOTS = 8;
+    public static final int RAW_START = BED_SLOTS;
+    public static final int OUTPUT_START = RAW_START + 4;
+    public static final int FUEL_SLOT = OUTPUT_START + 4;
+    public static final int SLOT_COUNT = FUEL_SLOT + 1;
+    private static final int BED_COUNT = 32;
+    private static final int MIN_EACH_BED = 8;
+    private static final int TURN_COOLDOWN = 100;
+    static final int POWERED_OUTPUT_LIMIT = 12;
+    public static final int CONTAINER_WATER = 1_000;
 
     private final ItemStackHandler inventory = new ItemStackHandler(SLOT_COUNT)
     {
         @Override
-        protected void onContentsChanged(int slot)
-        {
-            setChanged();
-        }
-
-        @Override
         public int getSlotLimit(int slot)
         {
-            return switch (slot)
-            {
-                case SLOT_FUEL -> 16;
-                case SLOT_GREEN, SLOT_BROWN -> TOTAL_ORGANIC;
-                case SLOT_ADDITIVE_1, SLOT_ADDITIVE_2, SLOT_ADDITIVE_3, SLOT_ADDITIVE_4 -> MAX_ADDITIVES;
-                default -> OUTPUT_LIMIT;
-            };
+            if (slot < BED_SLOTS) return 4;
+            if (slot < OUTPUT_START) return 1;
+            return 16;
         }
 
         @Override
         public boolean isItemValid(int slot, ItemStack stack)
         {
-            return switch (slot)
+            if (slot < BED_SLOTS) return isGreen(stack) || isBrown(stack);
+            if (slot < OUTPUT_START) return CompostRaw.accepts(stack);
+            return slot == FUEL_SLOT && Fuel.get(stack) != null;
+        }
+
+        @Override
+        protected void onContentsChanged(int slot)
+        {
+            if (slot < BED_SLOTS && batchTicks == 0 && planPrepared && isBedEmpty())
             {
-                case SLOT_FUEL -> Fuel.get(stack) != null;
-                case SLOT_GREEN -> isGreen(stack);
-                case SLOT_BROWN -> isBrown(stack);
-                case SLOT_ADDITIVE_1, SLOT_ADDITIVE_2, SLOT_ADDITIVE_3, SLOT_ADDITIVE_4 ->
-                    CompostAdditive.of(stack) != null;
-                default -> false;
-            };
+                clearPlan();
+            }
+            setChanged();
         }
     };
 
-    private final FluidTank waterTank = new FluidTank(Config.COMPOST_TOWER_WATER_CAPACITY.get())
+    private final FluidTank water = new FluidTank(Config.COMPOST_TOWER_WATER_CAPACITY.get(), stack -> stack.getFluid().isSame(Fluids.WATER))
     {
-        @Override
-        public boolean isFluidValid(FluidStack stack)
-        {
-            return stack.getFluid().isSame(Fluids.WATER);
-        }
-
         @Override
         protected void onContentsChanged()
         {
-            CompostTowerBlockEntity.this.setChanged();
+            setChanged();
         }
     };
 
-    private final SinkNode node;
+    // Old towers used eight different slot indices. Keep any items that
+    // cannot fit the new layout available as drops, including after a reload.
+    private final ItemStackHandler legacyOverflow = new ItemStackHandler(8);
 
-    private boolean lit;
-    private int burnTicks;
-    private int burnDuration;
-    private float temperature = AMBIENT_TEMPERATURE;
-    private float progress;
-    private boolean turned;
-    private int turnWait;
-    private int ratTheftTicks;
-    private boolean spoiled;
-    private ItemStack batchOutput = ItemStack.EMPTY;
+    private int batchTicks;
+    private double progress;
+    private int batchGreens;
+    private int pendingOutput;
+    private int outputTypes;
+    @Nullable private UUID owner;
+    private List<CompostCrisisState> crises = List.of();
+    private boolean planPrepared;
+    private boolean plannedPowered;
+    private boolean hasPlanSeed;
+    private long planSeed;
+    private double planAmbient;
+    private int plannedBatchTicks;
+    private int plannedCrisisLimit = CompostCrisisState.MAX_CRISIS_COUNT;
+    private int crisisIndex;
+    private int crisisGap;
+    private double temperature;
+    private double moisture;
+    private double compaction;
+    private double temperatureTrend;
+    private int turnCooldown;
+    private double poweredTurnTicks;
+    private int turnSequence;
+    private int burnRemaining;
+    private boolean firebox;
+    private boolean spray;
+    private boolean failed;
 
     public CompostTowerBlockEntity(BlockPos pos, BlockState state)
     {
         super(ModBlockEntities.COMPOST_TOWER.get(), pos, state);
-        // The axle connects to the back of the lower half, opposite the facing.
-        this.node = new SinkNode(pos, state.getValue(CompostTowerBlock.FACING).getOpposite())
-        {
-            @Override
-            public String toString()
-            {
-                return "CompostTower[pos=" + pos() + "]";
-            }
-        };
     }
 
-    public void serverTick()
-    {
-        if (level == null || level.isClientSide)
-        {
-            return;
-        }
-
-        tickTemperature();
-
-        if (batchOutput.isEmpty())
-        {
-            if (lit && temperature >= MIN_WORK_TEMPERATURE)
-            {
-                tryStartBatch();
-            }
-        }
-        else
-        {
-            tickBatch();
-        }
-
-        if (level.getGameTime() % 20 == 0)
-        {
-            ensureTopMarker();
-            syncLitState();
-            setChanged();
-        }
-    }
-
-    private void tickTemperature()
-    {
-        if (lit)
-        {
-            if (burnTicks > 0)
-            {
-                burnTicks--;
-                temperature = Math.min(TARGET_TEMPERATURE, temperature + 1f);
-            }
-            else if (consumeFuel())
-            {
-                temperature = Math.min(TARGET_TEMPERATURE, temperature + 1f);
-            }
-            else
-            {
-                lit = false;
-            }
-        }
-        else
-        {
-            temperature = Math.max(AMBIENT_TEMPERATURE, temperature - 0.5f);
-        }
-    }
-
-    private void tickBatch()
-    {
-        final float max = maxTicks();
-        final float half = max / 2f;
-
-        if (spoiled)
-        {
-            progress = max;
-            tryOutput();
-            return;
-        }
-
-        if (temperature < MIN_WORK_TEMPERATURE)
-        {
-            setChanged();
-            return;
-        }
-
-        final boolean powered = isPowered();
-        final float speed = (temperature >= 55f ? 1f : 0.5f)
-            * (powered ? Config.COMPOST_TOWER_POWERED_SPEED_MULTIPLIER.get().floatValue() : 1f);
-
-        if (!turned)
-        {
-            if (progress < half)
-            {
-                progress = Math.min(half, progress + speed);
-            }
-            else if (powered)
-            {
-                turned = true;
-                turnWait = 0;
-                ratTheftTicks = 0;
-            }
-            else
-            {
-                turnWait++;
-                trySpawnRats();
-                tickRatTheft();
-                if (turnWait > Config.COMPOST_TOWER_TURN_GRACE_TICKS.get())
-                {
-                    spoil();
-                }
-            }
-        }
-        else
-        {
-            progress = Math.min(max, progress + speed);
-            if (progress >= max)
-            {
-                tryOutput();
-            }
-        }
-    }
-
-    /**
-     * Rolls for a pest while an unpowered tower sits at 50% waiting for its
-     * turn. The chance ramps linearly from zero at 50% progress to
-     * {@code compostTowerRatMaxChance} when the spoil timer runs out.
-     */
-    private void trySpawnRats()
-    {
-        if (!Config.COMPOST_TOWER_RAT_INFESTATION.get())
-        {
-            return;
-        }
-        final int grace = Config.COMPOST_TOWER_TURN_GRACE_TICKS.get();
-        final int interval = Math.max(1, Config.COMPOST_TOWER_RAT_CHECK_INTERVAL.get());
-        if (grace <= 0 || turnWait <= 0 || turnWait % interval != 0)
-        {
-            return;
-        }
-        final float risk = Mth.clamp(turnWait / (float) grace, 0f, 1f);
-        final float chance = (float) (Config.COMPOST_TOWER_RAT_MAX_CHANCE.get().doubleValue() * risk);
-        if (chance <= 0f || level == null || level.random.nextFloat() >= chance)
-        {
-            return;
-        }
-        if (level instanceof ServerLevel serverLevel)
-        {
-            spawnPest(serverLevel);
-        }
-    }
-
-    private void spawnPest(ServerLevel serverLevel)
-    {
-        final int maxNearby = Config.COMPOST_TOWER_RAT_MAX_NEARBY.get();
-        if (maxNearby > 0
-            && serverLevel.getEntitiesOfClass(Pest.class, new AABB(worldPosition).inflate(40d)).size() >= maxNearby)
-        {
-            return;
-        }
-        Helpers.choosePest(serverLevel, worldPosition).ifPresent(type -> {
-            final Entity entity = type.create(serverLevel);
-            if (!(entity instanceof PathfinderMob mob))
-            {
-                return;
-            }
-            final Vec3 spawnPos = LandRandomPos.getPos(mob, 15, 5);
-            if (spawnPos == null)
-            {
-                return;
-            }
-            mob.moveTo(spawnPos);
-            EventHooks.finalizeMobSpawn(mob, serverLevel,
-                serverLevel.getCurrentDifficultyAt(BlockPos.containing(spawnPos)), MobSpawnType.EVENT, null);
-            serverLevel.addFreshEntity(mob);
-            if (mob instanceof Pest pest)
-            {
-                // Make the pest path to the tower and treat its inventory as food.
-                PestAi.setSmelledPos(pest, worldPosition);
-            }
-            // TFC's feast behavior requires the pest to stand inside the
-            // container block, which a full-height tower does not allow. Give
-            // the rat a few seconds to arrive, then take one edible item.
-            ratTheftTicks = 100;
-            notifyNearbyPlayers(serverLevel);
-        });
-    }
-
-    private void tickRatTheft()
-    {
-        if (ratTheftTicks <= 0)
-        {
-            return;
-        }
-        if (--ratTheftTicks > 0 || !(level instanceof ServerLevel serverLevel))
-        {
-            return;
-        }
-        if (!Config.COMPOST_TOWER_RAT_INFESTATION.get()
-            || serverLevel.getEntitiesOfClass(Pest.class, new AABB(worldPosition).inflate(16d)).isEmpty())
-        {
-            return;
-        }
-        // A rat reached the tower: steal one edible item from the machine.
-        for (int slot = 0; slot < inventory.getSlots(); slot++)
-        {
-            final ItemStack stack = inventory.getStackInSlot(slot);
-            if (!stack.isEmpty() && stack.is(Tags.Items.FOODS))
-            {
-                final ItemStack stolen = inventory.extractItem(slot, 1, false);
-                if (!stolen.isEmpty())
-                {
-                    final double x = worldPosition.getX() + 0.5;
-                    final double y = worldPosition.getY() + 1.5;
-                    final double z = worldPosition.getZ() + 0.5;
-                    serverLevel.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, stolen),
-                        x, y, z, 10, 0.25, 0.25, 0.25, 0.02);
-                    serverLevel.playSound(null, worldPosition, SoundEvents.GENERIC_EAT,
-                        SoundSource.BLOCKS, 0.7f, 1.15f);
-                    setChanged();
-                }
-                return;
-            }
-        }
-    }
-
-    private void notifyNearbyPlayers(ServerLevel serverLevel)
-    {
-        final Component message = Component.translatable("message.vaporeora.compost_tower.rats");
-        final double x = worldPosition.getX() + 0.5;
-        final double y = worldPosition.getY() + 0.5;
-        final double z = worldPosition.getZ() + 0.5;
-        for (Player player : serverLevel.players())
-        {
-            if (player.distanceToSqr(x, y, z) <= 32d * 32d)
-            {
-                player.displayClientMessage(message, true);
-            }
-        }
-    }
-
-    private void tryStartBatch()
-    {
-        if (!batchOutput.isEmpty() || !hasMaterials())
-        {
-            return;
-        }
-        if (waterTank.getFluidAmount() < waterPerBatch())
-        {
-            return;
-        }
-        if (!canOutput(previewOutput()))
-        {
-            return;
-        }
-        startBatch();
-    }
-
-    private void startBatch()
-    {
-        final int green = inventory.getStackInSlot(SLOT_GREEN).getCount();
-        final int brown = inventory.getStackInSlot(SLOT_BROWN).getCount();
-
-        // Consume 32 total, keeping at least 8 of each side. A 24/8 or 8/24
-        // split is legal, so the recipe is much looser than the tumbler's
-        // green/brown difference rule.
-        int takeBrown = Mth.clamp(Math.round(TOTAL_ORGANIC * brown / (float) (green + brown)),
-            MIN_ORGANIC, TOTAL_ORGANIC - MIN_ORGANIC);
-        int takeGreen = TOTAL_ORGANIC - takeBrown;
-        if (takeGreen > green)
-        {
-            takeGreen = green;
-            takeBrown = TOTAL_ORGANIC - takeGreen;
-        }
-        if (takeBrown > brown)
-        {
-            takeBrown = brown;
-            takeGreen = TOTAL_ORGANIC - takeBrown;
-        }
-        if (takeGreen < MIN_ORGANIC || takeBrown < MIN_ORGANIC
-            || takeGreen > green || takeBrown > brown)
-        {
-            return;
-        }
-
-        inventory.extractItem(SLOT_GREEN, takeGreen, false);
-        inventory.extractItem(SLOT_BROWN, takeBrown, false);
-
-        final List<ItemStack> additives = consumeAdditives();
-        batchOutput = new ItemStack(CompostAdditive.chooseOutput(additives), outputCount());
-        waterTank.drain(waterPerBatch(), IFluidHandler.FluidAction.EXECUTE);
-
-        progress = 0f;
-        turned = false;
-        turnWait = 0;
-        ratTheftTicks = 0;
-        spoiled = false;
-        setChanged();
-    }
-
-    private List<ItemStack> consumeAdditives()
-    {
-        final List<ItemStack> used = new ArrayList<>(MAX_ADDITIVES);
-        int remaining = MAX_ADDITIVES;
-        for (int slot = SLOT_ADDITIVE_1; slot <= SLOT_ADDITIVE_4 && remaining > 0; slot++)
-        {
-            final ItemStack stack = inventory.getStackInSlot(slot);
-            if (stack.isEmpty())
-            {
-                continue;
-            }
-            final int take = Math.min(remaining, stack.getCount());
-            final ItemStack extracted = inventory.extractItem(slot, take, false);
-            for (int i = 0; i < extracted.getCount(); i++)
-            {
-                used.add(extracted.copyWithCount(1));
-            }
-            remaining -= take;
-        }
-        return used;
-    }
-
-    private List<ItemStack> additiveStacks()
-    {
-        final List<ItemStack> stacks = new ArrayList<>(MAX_ADDITIVES);
-        for (int slot = SLOT_ADDITIVE_1; slot <= SLOT_ADDITIVE_4 && stacks.size() < MAX_ADDITIVES; slot++)
-        {
-            final ItemStack stack = inventory.getStackInSlot(slot);
-            if (stack.isEmpty())
-            {
-                continue;
-            }
-            final int count = Math.min(stack.getCount(), MAX_ADDITIVES - stacks.size());
-            for (int i = 0; i < count; i++)
-            {
-                stacks.add(stack.copyWithCount(1));
-            }
-        }
-        return stacks;
-    }
-
-    private ItemStack previewOutput()
-    {
-        return new ItemStack(CompostAdditive.chooseOutput(additiveStacks()), outputCount());
-    }
-
-    private boolean canOutput(ItemStack output)
-    {
-        if (output.isEmpty())
-        {
-            return true;
-        }
-        final ItemStack current = inventory.getStackInSlot(SLOT_OUTPUT);
-        if (current.isEmpty())
-        {
-            return true;
-        }
-        if (!ItemStack.isSameItemSameComponents(current, output))
-        {
-            return false;
-        }
-        return current.getCount() + output.getCount() <= Math.min(OUTPUT_LIMIT, current.getMaxStackSize());
-    }
-
-    private void tryOutput()
-    {
-        if (batchOutput.isEmpty() || !canOutput(batchOutput))
-        {
-            return;
-        }
-        final ItemStack current = inventory.getStackInSlot(SLOT_OUTPUT);
-        if (current.isEmpty())
-        {
-            inventory.setStackInSlot(SLOT_OUTPUT, batchOutput.copy());
-        }
-        else
-        {
-            current.grow(batchOutput.getCount());
-        }
-        batchOutput = ItemStack.EMPTY;
-        progress = 0f;
-        turned = false;
-        turnWait = 0;
-        ratTheftTicks = 0;
-        spoiled = false;
-        setChanged();
-    }
-
-    private void spoil()
-    {
-        spoiled = true;
-        progress = maxTicks();
-        ratTheftTicks = 0;
-        batchOutput = new ItemStack(ModItems.ROTTEN_COMPOST.get(), outputCount());
-        setChanged();
-        tryOutput();
-    }
-
-    private boolean consumeFuel()
-    {
-        final ItemStack stack = inventory.getStackInSlot(SLOT_FUEL);
-        final Fuel fuel = Fuel.get(stack);
-        if (fuel == null)
-        {
-            return false;
-        }
-        inventory.extractItem(SLOT_FUEL, 1, false);
-        burnTicks = Math.max(1, fuel.duration() * Config.COMPOST_TOWER_FUEL_MULTIPLIER.get());
-        burnDuration = burnTicks;
-        setChanged();
-        return true;
-    }
-
-    public boolean ignite(Player player)
-    {
-        if (lit)
-        {
-            message(player, "message.vaporeora.compost_tower.already_lit");
-            return false;
-        }
-        if (batchOutput.isEmpty())
-        {
-            if (!hasMaterials())
-            {
-                message(player, "message.vaporeora.compost_tower.need_materials");
-                return false;
-            }
-            if (waterTank.getFluidAmount() < waterPerBatch())
-            {
-                message(player, "message.vaporeora.compost_tower.need_water");
-                return false;
-            }
-            if (!canOutput(previewOutput()))
-            {
-                message(player, "message.vaporeora.compost_tower.output_full");
-                return false;
-            }
-        }
-        if (!hasFuel())
-        {
-            message(player, "message.vaporeora.compost_tower.need_fuel");
-            return false;
-        }
-        lit = true;
-        consumeFuel();
-        setChanged();
-        return true;
-    }
-
-    public boolean tryTurn(Player player)
-    {
-        if (batchOutput.isEmpty())
-        {
-            message(player, "message.vaporeora.compost_tower.no_batch");
-            return false;
-        }
-        if (spoiled)
-        {
-            message(player, "message.vaporeora.compost_tower.spoiled");
-            return false;
-        }
-        if (turned)
-        {
-            message(player, "message.vaporeora.compost_tower.already_turned");
-            return false;
-        }
-        if (progress < maxTicks() / 2f)
-        {
-            message(player, "message.vaporeora.compost_tower.turn_early");
-            return false;
-        }
-        turned = true;
-        turnWait = 0;
-        ratTheftTicks = 0;
-        setChanged();
-        return true;
-    }
-
-    public boolean fillWater(Player player, InteractionHand hand, ItemStack stack)
-    {
-        if (waterTank.getFluidAmount() + 1000 > waterTank.getCapacity())
-        {
-            return false;
-        }
-        if (!FluidContainerHelper.drain(player, hand, stack, Fluids.WATER, 1000))
-        {
-            return false;
-        }
-        waterTank.fill(new FluidStack(Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE);
-        setChanged();
-        return true;
-    }
-
-    public boolean hasMaterials()
-    {
-        final int green = inventory.getStackInSlot(SLOT_GREEN).getCount();
-        final int brown = inventory.getStackInSlot(SLOT_BROWN).getCount();
-        return green >= MIN_ORGANIC && brown >= MIN_ORGANIC && green + brown >= TOTAL_ORGANIC;
-    }
-
-    public boolean hasFuel()
-    {
-        return Fuel.get(inventory.getStackInSlot(SLOT_FUEL)) != null;
-    }
-
-    public boolean isPowered()
-    {
-        final Rotation rotation = node.rotation();
-        return rotation != null
-            && rotation.positiveSpeed() >= Config.COMPOST_TOWER_MIN_ROTATION_SPEED.get().floatValue();
-    }
-
-    public CompostTowerStatus getStatus()
-    {
-        if (!batchOutput.isEmpty())
-        {
-            if (progress >= maxTicks() && !canOutput(batchOutput))
-            {
-                return CompostTowerStatus.OUTPUT_FULL;
-            }
-            if (spoiled)
-            {
-                return CompostTowerStatus.SPOILED;
-            }
-            if (!lit)
-            {
-                return CompostTowerStatus.NEED_FUEL;
-            }
-            if (temperature < MIN_WORK_TEMPERATURE)
-            {
-                return CompostTowerStatus.TOO_COLD;
-            }
-            if (progress >= maxTicks() / 2f && !turned)
-            {
-                return CompostTowerStatus.NEED_TURN;
-            }
-            if (progress < maxTicks() / 2f && temperature < TARGET_TEMPERATURE)
-            {
-                return CompostTowerStatus.HEATING;
-            }
-            return CompostTowerStatus.FERMENTING;
-        }
-
-        if (!hasMaterials())
-        {
-            return CompostTowerStatus.NEED_MATERIALS;
-        }
-        if (waterTank.getFluidAmount() < waterPerBatch())
-        {
-            return CompostTowerStatus.NEED_WATER;
-        }
-        if (!canOutput(previewOutput()))
-        {
-            return CompostTowerStatus.OUTPUT_FULL;
-        }
-        if (!lit)
-        {
-            return hasFuel() ? CompostTowerStatus.IDLE : CompostTowerStatus.NEED_FUEL;
-        }
-        return CompostTowerStatus.HEATING;
-    }
-
-    public int getProgressPermille()
-    {
-        if (batchOutput.isEmpty())
-        {
-            return 0;
-        }
-        return Math.min(1000, Math.max(0, Math.round(progress * 1000f / maxTicks())));
-    }
-
-    /**
-     * Linear 0-1000 danger meter for the unturned batch. 1000 means the batch
-     * is at the end of its turn grace period and is about to spoil.
-     */
-    public int getRatRiskPermille()
-    {
-        final int grace = Config.COMPOST_TOWER_TURN_GRACE_TICKS.get();
-        if (grace <= 0 || batchOutput.isEmpty() || spoiled || turned || progress < maxTicks() / 2f)
-        {
-            return 0;
-        }
-        return Math.min(1000, Math.max(0, Math.round(turnWait * 1000f / grace)));
-    }
-
-    public int getTemperature()
-    {
-        return Math.round(temperature);
-    }
-
-    public int getBurnPermille()
-    {
-        return burnDuration <= 0 ? 0 : Math.min(1000, Math.max(0, burnTicks * 1000 / burnDuration));
-    }
-
-    public int getWaterAmount()
-    {
-        return waterTank.getFluidAmount();
-    }
-
-    public int getWaterPermille()
-    {
-        final int capacity = waterTank.getCapacity();
-        return capacity <= 0 ? 0 : Math.min(1000, waterTank.getFluidAmount() * 1000 / capacity);
-    }
-
-    public int getWaterCapacity()
-    {
-        return waterTank.getCapacity();
-    }
-
-    public boolean isLit()
-    {
-        return lit;
-    }
-
-    public boolean isTurned()
-    {
-        return turned;
-    }
-
-    public ItemStackHandler getInventory()
+    ItemStackHandler inventory()
     {
         return inventory;
     }
 
-    public FluidTank getWaterTank()
+    public IFluidHandler waterTank()
     {
-        return waterTank;
+        return water;
+    }
+
+    int waterAmount()
+    {
+        return water.getFluidAmount();
+    }
+
+    int waterCapacity()
+    {
+        return water.getCapacity();
+    }
+
+    CompostTowerStatus status()
+    {
+        if (batchTicks > 0)
+        {
+            if (!isFermenting()) return CompostTowerStatus.OUTPUT_FULL;
+            return visibleCrisis() != null || temperatureInRange() ? CompostTowerStatus.FERMENTING : CompostTowerStatus.TEMPERATURE_PAUSED;
+        }
+        if (failed) return CompostTowerStatus.FAILED;
+        return readiness();
+    }
+
+    private CompostTowerStatus readiness()
+    {
+        if (!enoughBed(isPowered())) return CompostTowerStatus.NEEDS_BED;
+        return waterAmount() < waterPerBatch() ? CompostTowerStatus.NEEDS_WATER : CompostTowerStatus.READY;
+    }
+
+    boolean canStart()
+    {
+        return batchTicks == 0 && readiness() == CompostTowerStatus.READY;
+    }
+
+    int bedCount(boolean green)
+    {
+        int count = 0;
+        for (int slot = 0; slot < BED_SLOTS; slot++)
+        {
+            final ItemStack stack = inventory.getStackInSlot(slot);
+            // A datapack item in both tags counts once.
+            if (!stack.isEmpty() && (green ? isGreen(stack) : !isGreen(stack) && isBrown(stack)))
+            {
+                count += stack.getCount();
+            }
+        }
+        return count;
+    }
+
+    private boolean isBedEmpty()
+    {
+        for (int slot = 0; slot < BED_SLOTS; slot++)
+        {
+            if (!inventory.getStackInSlot(slot).isEmpty()) return false;
+        }
+        return true;
+    }
+
+    private boolean enoughBed(boolean powered)
+    {
+        final int greens = bedCount(true);
+        final int browns = bedCount(false);
+        final int min = powered ? Config.COMPOST_TOWER_POWERED_RATIO_MIN.get() : MIN_EACH_BED;
+        final int max = powered ? Config.COMPOST_TOWER_POWERED_RATIO_MAX.get() : BED_COUNT - MIN_EACH_BED;
+        return greens + browns == BED_COUNT && greens >= min && greens <= max && browns >= min && browns <= max;
+    }
+
+    @Nullable
+    private CompostTowerPowerPort powerPort()
+    {
+        return level != null && level.getBlockEntity(worldPosition.above()) instanceof CompostTowerPowerPort port ? port : null;
+    }
+
+    boolean isPowered()
+    {
+        return shaftSpeedPercent() > 0;
+    }
+
+    private int shaftSpeedPercent()
+    {
+        final CompostTowerPowerPort port = powerPort();
+        return port == null ? 0 : port.speedPercent();
+    }
+
+    int fermentationSpeedPercent()
+    {
+        return fermentationSpeedPercent(shaftSpeedPercent());
+    }
+
+    private static int fermentationSpeedPercent(int shaftSpeed)
+    {
+        return 100 + shaftSpeed / 2;
+    }
+
+    private static int turnSpeedPercent(int shaftSpeed)
+    {
+        // Even a very slow connected shaft can turn the pile before normal compaction maxes out.
+        return Math.max(50, shaftSpeed);
+    }
+
+    int poweredTurnIntervalSeconds()
+    {
+        final int shaftSpeed = shaftSpeedPercent();
+        return shaftSpeed == 0 ? 0 : Mth.ceil(Config.COMPOST_TOWER_POWER_TURN_INTERVAL.get()
+            * 5.0 / turnSpeedPercent(shaftSpeed));
     }
 
     private int waterPerBatch()
     {
-        return Math.max(0, Config.COMPOST_TOWER_WATER_PER_BATCH.get());
+        return Math.min(waterCapacity(), Config.COMPOST_TOWER_WATER_PER_BATCH.get());
     }
 
-    private int outputCount()
+    boolean startBatch(Player player)
     {
-        return Math.max(1, Config.COMPOST_TOWER_OUTPUT_COUNT.get());
+        final boolean started = startBatch(Climate.getInstantTemperature(level, worldPosition));
+        if (started)
+        {
+            owner = player.getUUID();
+        }
+        return started;
     }
 
-    private float maxTicks()
+    boolean startBatch(double ambient)
     {
-        return Math.max(20, Config.COMPOST_TOWER_BATCH_TICKS.get());
+        final boolean powered = isPowered();
+        if (batchTicks > 0 || !enoughBed(powered) || waterAmount() < waterPerBatch())
+        {
+            return false;
+        }
+        batchGreens = bedCount(true);
+        outputTypes = CompostOutput.winners(inventory);
+        preparePlan(ambient, powered, outputTypes);
+        owner = null;
+        batchTicks = plannedBatchTicks;
+        water.drain(waterPerBatch(), IFluidHandler.FluidAction.EXECUTE);
+        for (int slot = 0; slot < OUTPUT_START; slot++)
+        {
+            inventory.setStackInSlot(slot, ItemStack.EMPTY);
+        }
+        pendingOutput = outputTypes == CompostRaw.HARMFUL_ALGAE.bit() ? ROTTEN_COMPOST_PER_FAILURE
+            : Math.min(outputLimit(), scaleOutput(Config.COMPOST_TOWER_BASE_OUTPUT.get()));
+        progress = 0;
+        temperature = ambient + 10;
+        moisture = 70;
+        compaction = 0;
+        temperatureTrend = 0;
+        turnCooldown = 0;
+        poweredTurnTicks = 0;
+        failed = false;
+        setChanged();
+        return true;
+    }
+
+    boolean tryTurn()
+    {
+        if (!isFermenting() || turnCooldown > 0 || isPowered())
+        {
+            return false;
+        }
+        compaction = 0;
+        temperature += Config.COMPOST_TOWER_TURN_HEAT.get();
+        moisture = Math.max(0, moisture - 5);
+        turnCooldown = TURN_COOLDOWN;
+        recordTurn();
+        setChanged();
+        return true;
+    }
+
+    boolean toggleFirebox()
+    {
+        if (!firebox && (!isFermenting() || burnRemaining == 0 && Fuel.get(inventory.getStackInSlot(FUEL_SLOT)) == null))
+        {
+            return false;
+        }
+        firebox = !firebox;
+        if (!firebox)
+        {
+            syncLit(false);
+        }
+        setChanged();
+        return true;
+    }
+
+    boolean toggleSpray()
+    {
+        if (!spray && (!isFermenting() || waterAmount() < Config.COMPOST_TOWER_SPRAY_WATER_PER_TICK.get()))
+        {
+            return false;
+        }
+        spray = !spray;
+        setChanged();
+        return true;
+    }
+
+    private boolean isFermenting()
+    {
+        return batchTicks > 0 && (progress < batchTicks || crisisIndex < crises.size());
+    }
+
+    void serverTick()
+    {
+        // Existing towers may have a top block saved before the power port existed.
+        final CompostTowerPowerPort port = powerPort();
+        if (port != null)
+        {
+            port.register();
+        }
+        if (isFermenting())
+        {
+            tickFermentation(Climate.getInstantTemperature(level, worldPosition));
+        }
+        else if (batchTicks > 0)
+        {
+            finishIfSpace();
+        }
+        else
+        {
+            if (getBlockState().getValue(CompostTowerBlock.LIT))
+            {
+                syncLit(false);
+            }
+            final boolean powered = isPowered();
+            if ((!planPrepared || plannedPowered != powered) && enoughBed(powered) && waterAmount() >= waterPerBatch())
+            {
+                preparePlan(Climate.getInstantTemperature(level, worldPosition), powered, CompostOutput.winners(inventory));
+            }
+        }
+    }
+
+    private void preparePlan(double ambient, boolean powered, int winners)
+    {
+        final boolean algae = CompostOutput.hasAlgaeBonus(winners);
+        final int baseTicks = Config.COMPOST_TOWER_BATCH_TICKS.get();
+        final int ticks = algae ? Math.max(1, (int) ((3L * baseTicks + 2) / 4)) : baseTicks;
+        final int limit = winners == CompostRaw.HARMFUL_ALGAE.bit() ? 0 : algae ? 1 : CompostCrisisState.MAX_CRISIS_COUNT;
+        if (!planPrepared || plannedPowered != powered || plannedBatchTicks != ticks || plannedCrisisLimit != limit)
+        {
+            if (!hasPlanSeed)
+            {
+                planSeed = level.getRandom().nextLong();
+                planAmbient = ambient;
+                hasPlanSeed = true;
+            }
+            // Reuse the same roll for each mode until the bed is emptied or the batch ends.
+            crises = CompostCrisisState.roll(RandomSource.create(planSeed), planAmbient, ticks, powered, limit);
+            plannedBatchTicks = ticks;
+            plannedCrisisLimit = limit;
+            plannedPowered = powered;
+            planPrepared = true;
+            setChanged();
+        }
+    }
+
+    private void clearPlan()
+    {
+        crises = List.of();
+        planPrepared = false;
+        plannedPowered = false;
+        hasPlanSeed = false;
+        plannedBatchTicks = 0;
+        poweredTurnTicks = 0;
+        crisisIndex = 0;
+        crisisGap = 0;
+        owner = null;
+    }
+
+    @Nullable
+    private CompostCrisisState currentCrisis()
+    {
+        return batchTicks > 0 && crisisIndex < crises.size() ? crises.get(crisisIndex) : null;
+    }
+
+    @Nullable
+    CompostCrisisState visibleCrisis()
+    {
+        final CompostCrisisState current = currentCrisis();
+        return current != null && current.revealed() ? current : null;
+    }
+
+    void tickFermentation(double ambient)
+    {
+        final int shaftSpeed = shaftSpeedPercent();
+        final boolean powered = shaftSpeed > 0;
+        final CompostCrisisState current = currentCrisis();
+        if (crisisGap > 0)
+        {
+            crisisGap--;
+        }
+        if (current != null && crisisGap == 0 && current.reveal((int) progress))
+        {
+            notifyPlayers("warning", current.type().label(), seconds(current.warningTicks()), current.type().tip());
+        }
+        final boolean crisisActive = current != null && current.revealed();
+        final CompostCrisis impact = crisisActive && current.influencing() ? current.type() : null;
+        if (turnCooldown > 0)
+        {
+            turnCooldown--;
+        }
+        final boolean heating = tickFirebox();
+        final boolean spraying = tickSpray();
+        final double ratioQuality = 1 - 0.4 * Math.abs(batchGreens * 2 - BED_COUNT) / 16;
+        final double moistureQuality = Mth.clamp(1 - Math.abs(moisture - 60) / 120, 0.5, 1);
+        final double airQuality = 1 - 0.5 * compaction / 100;
+        final double baseHeat = powered ? Config.COMPOST_TOWER_POWERED_HEAT.get() : Config.COMPOST_TOWER_BASE_HEAT.get();
+        final double baseLoss = powered ? Config.COMPOST_TOWER_POWERED_LOSS.get() : Config.COMPOST_TOWER_BASE_LOSS.get();
+        temperatureTrend = baseHeat * ratioQuality * moistureQuality * airQuality
+            - (temperature - ambient) * baseLoss
+            + (heating ? Config.COMPOST_TOWER_FIREBOX_HEATING.get() : 0)
+            - (spraying ? Config.COMPOST_TOWER_SPRAY_COOLING.get() : 0)
+            + (impact == null ? 0 : impact.heat);
+        temperature += temperatureTrend;
+        moisture = Mth.clamp(moisture - 1.0 / 400 + (spraying ? 0.1 : 0)
+            + (impact == null ? 0 : impact.moisture), 0, 100);
+        compaction = Math.min(100, compaction + Config.COMPOST_TOWER_COMPACTION_PER_TICK.get()
+            * (impact == null ? 1 : impact.compactionMultiplier));
+        if (powered)
+        {
+            final int interval = Config.COMPOST_TOWER_POWER_TURN_INTERVAL.get();
+            poweredTurnTicks += turnSpeedPercent(shaftSpeed) / 100.0;
+            if (poweredTurnTicks >= interval)
+            {
+                compaction = 0;
+                poweredTurnTicks %= interval;
+                recordTurn();
+            }
+        }
+
+        if (compaction >= 100 - 1e-9)
+        {
+            compaction = 100;
+            notifyPlayers("failed_compaction");
+            failBatch();
+        }
+        else
+        {
+            if (progress < batchTicks && (crisisActive || temperatureInRange()))
+            {
+                progress = Math.min(batchTicks, progress + fermentationSpeedPercent(shaftSpeed) / 100.0);
+            }
+            if (crisisActive)
+            {
+                tickCrisis(current, impact);
+            }
+            if (batchTicks > 0 && !isFermenting())
+            {
+                stopControls();
+                finishIfSpace();
+            }
+        }
+        setChanged();
+    }
+
+    private void tickCrisis(CompostCrisisState current, @Nullable CompostCrisis impact)
+    {
+        if (impact == null)
+        {
+            if (current.advanceWarning())
+            {
+                notifyPlayers("impact", current.type().label(), seconds(current.remaining()));
+            }
+            return;
+        }
+
+        switch (current.advanceImpact(impact.affectedValue(temperature, moisture, compaction)))
+        {
+            case RESOLVED ->
+            {
+                final int reward = Math.min(Math.max(0, outputLimit() - pendingOutput), scaleOutput(4 >> crisisIndex));
+                pendingOutput += reward;
+                crisisIndex++;
+                crisisGap = CompostCrisisState.GAP_TICKS;
+                notifyPlayers("resolved", impact.label(), reward, pendingOutput);
+            }
+            case HALF, QUARTER -> notifyPlayers("low_tolerance", impact.label(), seconds(current.remaining()));
+            case FAILED ->
+            {
+                notifyPlayers("failed", impact.label());
+                failBatch();
+            }
+            case NONE -> { }
+        }
+    }
+
+    private void failBatch()
+    {
+        failed = true;
+        batchTicks = 0;
+        progress = 0;
+        batchGreens = 0;
+        pendingOutput = 0;
+        outputTypes = 0;
+        clearPlan();
+        stopControls();
+        if (level instanceof ServerLevel serverLevel)
+        {
+            final ItemStack spoiled = new ItemStack(ModItems.ROTTEN_COMPOST.get(), ROTTEN_COMPOST_PER_FAILURE);
+            if (!CompostOutput.tryStore(inventory, List.of(spoiled)))
+            {
+                final BlockPos dropPos = worldPosition.above(2);
+                Containers.dropItemStack(serverLevel, dropPos.getX(), dropPos.getY(), dropPos.getZ(), spoiled);
+            }
+            CompostRatRaid.schedule(serverLevel, worldPosition);
+        }
+    }
+
+    private static int seconds(int ticks)
+    {
+        return (int) ((ticks + 19L) / 20);
+    }
+
+    private void notifyPlayers(String event, Object... arguments)
+    {
+        if (!(level instanceof ServerLevel serverLevel))
+        {
+            return;
+        }
+        final Component message = Component.translatable("message.vaporeora.compost_tower.crisis." + event, arguments);
+        final int radius = Config.COMPOST_TOWER_CRISIS_NOTIFY_RADIUS.get();
+        final ServerPlayer starter = owner != null && Config.COMPOST_TOWER_CRISIS_NOTIFY_OWNER.get()
+            ? serverLevel.getServer().getPlayerList().getPlayer(owner) : null;
+        for (ServerPlayer player : serverLevel.players())
+        {
+            if (radius > 0 && player != starter && player.distanceToSqr(
+                worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5) <= radius * radius)
+            {
+                player.sendSystemMessage(message);
+            }
+        }
+        if (starter != null)
+        {
+            starter.sendSystemMessage(message);
+        }
+    }
+
+    private boolean temperatureInRange()
+    {
+        final int low = Config.COMPOST_TOWER_TEMPERATURE_BAND_MIN.get();
+        final int high = Math.max(low, Config.COMPOST_TOWER_TEMPERATURE_BAND_MAX.get());
+        return temperature >= low && temperature <= high;
+    }
+
+    private boolean tickFirebox()
+    {
+        if (firebox && burnRemaining == 0)
+        {
+            final Fuel fuel = Fuel.get(inventory.getStackInSlot(FUEL_SLOT));
+            if (fuel == null || fuel.duration() <= 0)
+            {
+                firebox = false;
+            }
+            else
+            {
+                inventory.extractItem(FUEL_SLOT, 1, false);
+                burnRemaining = (int) Math.min(Integer.MAX_VALUE,
+                    (long) fuel.duration() * Config.COMPOST_TOWER_FUEL_MULTIPLIER.get());
+            }
+        }
+
+        syncLit(firebox);
+        if (firebox)
+        {
+            burnRemaining--;
+        }
+        return firebox;
+    }
+
+    private boolean tickSpray()
+    {
+        final int cost = Config.COMPOST_TOWER_SPRAY_WATER_PER_TICK.get();
+        if (spray && waterAmount() < cost)
+        {
+            spray = false;
+        }
+        if (spray)
+        {
+            water.drain(cost, IFluidHandler.FluidAction.EXECUTE);
+        }
+        return spray;
+    }
+
+    private void stopControls()
+    {
+        firebox = false;
+        spray = false;
+        temperatureTrend = 0;
+        syncLit(false);
+    }
+
+    private void syncLit(boolean lit)
+    {
+        final BlockState state = getBlockState();
+        if (state.getValue(CompostTowerBlock.LIT) != lit)
+        {
+            level.setBlock(worldPosition, state.setValue(CompostTowerBlock.LIT, lit), Block.UPDATE_ALL);
+        }
+    }
+
+    private void finishIfSpace()
+    {
+        if (!CompostOutput.tryStore(inventory, CompostOutput.split(outputTypes, pendingOutput)))
+        {
+            return;
+        }
+        notifyPlayers("complete", crisisIndex, pendingOutput);
+        batchTicks = 0;
+        progress = 0;
+        batchGreens = 0;
+        pendingOutput = 0;
+        outputTypes = 0;
+        clearPlan();
+        setChanged();
+    }
+
+    private int outputLimit()
+    {
+        if (plannedPowered)
+        {
+            return POWERED_OUTPUT_LIMIT;
+        }
+        // Three equal shares can use one 16-item slot apiece. The fourth
+        // slot can hold a remainder, but cannot fit three oversized shares.
+        return Integer.bitCount(outputTypes) == 3 ? 49 : 64;
+    }
+
+    private int scaleOutput(int count)
+    {
+        return CompostOutput.hasAlgaeBonus(outputTypes) ? (5 * count + 2) / 4 : count;
+    }
+
+    int currentOutput()
+    {
+        return batchTicks > 0 ? pendingOutput : 0;
+    }
+
+    int previewOutputTypes()
+    {
+        return batchTicks > 0 ? outputTypes : CompostOutput.winners(inventory);
+    }
+
+    int crisisRangeFlag()
+    {
+        final CompostCrisisState current = visibleCrisis();
+        if (current == null || !current.influencing()) return 0;
+        return current.inRange(current.type().affectedValue(temperature, moisture, compaction)) ? 1 : -1;
+    }
+
+    int progressPercent()
+    {
+        return batchTicks == 0 ? 0 : (int) (progress * 100 / batchTicks);
+    }
+
+    int temperatureDisplay()
+    {
+        return (int) Math.round(Mth.clamp(temperature, -32768, 32767));
+    }
+
+    int moistureDisplay()
+    {
+        return (int) Math.round(moisture);
+    }
+
+    int compactionDisplay()
+    {
+        return (int) Math.round(compaction);
+    }
+
+    int turnSequence()
+    {
+        return turnSequence;
+    }
+
+    private void recordTurn()
+    {
+        // Keep the animation signal within the signed menu data slot range.
+        turnSequence = (turnSequence + 1) & 0x7FFF;
+    }
+
+    int trendDisplay()
+    {
+        return (int) Math.round(Mth.clamp(temperatureTrend * 1000, -32768, 32767));
+    }
+
+    boolean fireboxEnabled()
+    {
+        return firebox;
+    }
+
+    boolean sprayEnabled()
+    {
+        return spray;
+    }
+
+    boolean fillWater(Player player, InteractionHand hand, ItemStack stack)
+    {
+        final FluidStack fill = new FluidStack(Fluids.WATER, CONTAINER_WATER);
+        return water.fill(fill, IFluidHandler.FluidAction.SIMULATE) == CONTAINER_WATER
+            && FluidContainerHelper.drain(player, hand, stack, Fluids.WATER, CONTAINER_WATER)
+            && water.fill(fill, IFluidHandler.FluidAction.EXECUTE) == CONTAINER_WATER;
     }
 
     private static boolean isGreen(ItemStack stack)
@@ -809,31 +753,23 @@ public class CompostTowerBlockEntity extends BlockEntity implements MenuProvider
             || stack.is(TFCTags.Items.COMPOST_BROWNS_HIGH);
     }
 
-    private void syncLitState()
+    void dropContents()
     {
-        if (level == null)
-        {
-            return;
-        }
-        final BlockState state = getBlockState();
-        if (state.hasProperty(CompostTowerBlock.LIT) && state.getValue(CompostTowerBlock.LIT) != lit)
-        {
-            level.setBlock(worldPosition, state.setValue(CompostTowerBlock.LIT, lit), Block.UPDATE_ALL);
-        }
+        dropInventory(inventory);
+        dropInventory(legacyOverflow);
     }
 
-    private void ensureTopMarker()
+    private void dropInventory(ItemStackHandler handler)
     {
-        if (level != null && level.getBlockState(worldPosition.above()).isAir())
+        for (int slot = 0; slot < handler.getSlots(); slot++)
         {
-            level.setBlock(worldPosition.above(), ModBlocks.COMPOST_TOWER_TOP.get().defaultBlockState(),
-                Block.UPDATE_ALL);
+            final ItemStack stack = handler.getStackInSlot(slot);
+            if (!stack.isEmpty())
+            {
+                handler.setStackInSlot(slot, ItemStack.EMPTY);
+                Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), stack);
+            }
         }
-    }
-
-    private static void message(Player player, String key)
-    {
-        player.displayClientMessage(Component.translatable(key), true);
     }
 
     @Override
@@ -842,11 +778,10 @@ public class CompostTowerBlockEntity extends BlockEntity implements MenuProvider
         return Component.translatable("block.vaporeora.compost_tower");
     }
 
-    @Nullable
     @Override
-    public AbstractContainerMenu createMenu(int containerId, Inventory playerInventory, Player player)
+    public AbstractContainerMenu createMenu(int id, Inventory playerInventory, Player player)
     {
-        return new CompostTowerMenu(containerId, playerInventory, this);
+        return new CompostTowerMenu(id, playerInventory, this);
     }
 
     @Override
@@ -856,97 +791,143 @@ public class CompostTowerBlockEntity extends BlockEntity implements MenuProvider
     }
 
     @Override
-    public Node getRotationNode()
-    {
-        return node;
-    }
-
-    @Override
-    public void onLoad()
-    {
-        super.onLoad();
-        if (level != null && !level.isClientSide)
-        {
-            performNetworkAction(NetworkAction.ADD);
-        }
-    }
-
-    @Override
-    public void onChunkUnloaded()
-    {
-        if (level != null && !level.isClientSide)
-        {
-            performNetworkAction(NetworkAction.REMOVE);
-        }
-        super.onChunkUnloaded();
-    }
-
-    @Override
-    public void setRemoved()
-    {
-        if (level != null && !level.isClientSide)
-        {
-            performNetworkAction(NetworkAction.REMOVE);
-        }
-        super.setRemoved();
-    }
-
-    public void dropContents()
-    {
-        if (level == null)
-        {
-            return;
-        }
-        for (int slot = 0; slot < inventory.getSlots(); slot++)
-        {
-            final ItemStack stack = inventory.getStackInSlot(slot);
-            if (!stack.isEmpty())
-            {
-                Block.popResource(level, worldPosition, stack);
-                inventory.setStackInSlot(slot, ItemStack.EMPTY);
-            }
-        }
-        // A batch that has not reached the end has not earned its output yet.
-        if (!batchOutput.isEmpty() && progress >= maxTicks())
-        {
-            Block.popResource(level, worldPosition, batchOutput);
-        }
-        batchOutput = ItemStack.EMPTY;
-    }
-
-    @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries)
     {
         super.saveAdditional(tag, registries);
-        tag.put("Inventory", inventory.serializeNBT(registries));
-        tag.put("Water", waterTank.writeToNBT(registries, new CompoundTag()));
-        tag.putBoolean("Lit", lit);
-        tag.putInt("BurnTicks", burnTicks);
-        tag.putInt("BurnDuration", burnDuration);
-        tag.putFloat("Temperature", temperature);
-        tag.putFloat("Progress", progress);
-        tag.putBoolean("Turned", turned);
-        tag.putInt("TurnWait", turnWait);
-        tag.putInt("RatTheftTicks", ratTheftTicks);
-        tag.putBoolean("Spoiled", spoiled);
-        tag.put("BatchOutput", batchOutput.saveOptional(registries));
+        tag.put("TowerInventory", inventory.serializeNBT(registries));
+        tag.put("Water", water.writeToNBT(registries, new CompoundTag()));
+        tag.put("LegacyOverflow", legacyOverflow.serializeNBT(registries));
+        final CompoundTag fermentation = new CompoundTag();
+        fermentation.putInt("BatchTicks", batchTicks);
+        fermentation.putDouble("Progress", progress);
+        fermentation.putInt("Greens", batchGreens);
+        fermentation.putInt("PendingOutput", pendingOutput);
+        fermentation.putDouble("Temperature", temperature);
+        fermentation.putDouble("Moisture", moisture);
+        fermentation.putDouble("Compaction", compaction);
+        fermentation.putInt("TurnCooldown", turnCooldown);
+        fermentation.putDouble("PoweredTurnTicks", poweredTurnTicks);
+        fermentation.putInt("BurnRemaining", burnRemaining);
+        fermentation.putBoolean("Firebox", firebox);
+        fermentation.putBoolean("Spray", spray);
+        fermentation.putBoolean("Failed", failed);
+        fermentation.putInt("OutputTypes", outputTypes);
+        fermentation.putBoolean("PlanPrepared", planPrepared);
+        fermentation.putBoolean("PlannedPowered", plannedPowered);
+        if (hasPlanSeed)
+        {
+            fermentation.putLong("PlanSeed", planSeed);
+            fermentation.putDouble("PlanAmbient", planAmbient);
+        }
+        fermentation.putInt("PlannedBatchTicks", plannedBatchTicks);
+        fermentation.putInt("PlannedCrisisLimit", plannedCrisisLimit);
+        fermentation.putInt("CrisisIndex", crisisIndex);
+        fermentation.putInt("CrisisGap", crisisGap);
+        if (owner != null)
+        {
+            fermentation.putUUID("Owner", owner);
+        }
+        final ListTag plan = new ListTag();
+        for (CompostCrisisState crisis : crises)
+        {
+            plan.add(crisis.save());
+        }
+        fermentation.put("CrisisPlan", plan);
+        tag.put("Fermentation", fermentation);
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries)
     {
         super.loadAdditional(tag, registries);
-        inventory.deserializeNBT(registries, tag.getCompound("Inventory"));
-        waterTank.readFromNBT(registries, tag.getCompound("Water"));
-        lit = tag.getBoolean("Lit");
-        burnTicks = Math.max(0, tag.getInt("BurnTicks"));
-        burnDuration = Math.max(0, tag.getInt("BurnDuration"));
-        temperature = Mth.clamp(tag.getFloat("Temperature"), AMBIENT_TEMPERATURE, TARGET_TEMPERATURE);
-        progress = Math.max(0f, Math.min(maxTicks(), tag.getFloat("Progress")));
-        turned = tag.getBoolean("Turned");
-        turnWait = Math.max(0, tag.getInt("TurnWait"));
-        ratTheftTicks = Math.max(0, tag.getInt("RatTheftTicks"));
-        spoiled = tag.getBoolean("Spoiled");
-        batchOutput = ItemStack.parseOptional(registries, tag.getCompound("BatchOutput"));
+        if (tag.contains("TowerInventory", Tag.TAG_COMPOUND))
+        {
+            inventory.deserializeNBT(registries, tag.getCompound("TowerInventory"));
+            if (tag.contains("LegacyOverflow", Tag.TAG_COMPOUND))
+            {
+                legacyOverflow.deserializeNBT(registries, tag.getCompound("LegacyOverflow"));
+            }
+        }
+        else if (tag.contains("Inventory", Tag.TAG_COMPOUND))
+        {
+            migrateInventory(tag.getCompound("Inventory"), registries);
+        }
+        final CompoundTag fermentation = tag.getCompound("Fermentation");
+        batchTicks = Math.max(0, fermentation.getInt("BatchTicks"));
+        progress = Mth.clamp(fermentation.getDouble("Progress"), 0, batchTicks);
+        batchGreens = batchTicks == 0 ? 0
+            : Mth.clamp(fermentation.getInt("Greens"), MIN_EACH_BED, BED_COUNT - MIN_EACH_BED);
+        outputTypes = fermentation.getInt("OutputTypes") & ((1 << CompostRaw.values().length) - 1);
+        plannedPowered = fermentation.getBoolean("PlannedPowered");
+        pendingOutput = Mth.clamp(fermentation.getInt("PendingOutput"), 0, outputLimit());
+        temperature = fermentation.getDouble("Temperature");
+        moisture = Mth.clamp(fermentation.getDouble("Moisture"), 0, 100);
+        compaction = Mth.clamp(fermentation.getDouble("Compaction"), 0, 100);
+        turnCooldown = Mth.clamp(fermentation.getInt("TurnCooldown"), 0, TURN_COOLDOWN);
+        poweredTurnTicks = Mth.clamp(fermentation.getDouble("PoweredTurnTicks"), 0,
+            Math.nextDown((double) Config.COMPOST_TOWER_POWER_TURN_INTERVAL.get()));
+        burnRemaining = Math.max(0, fermentation.getInt("BurnRemaining"));
+        planPrepared = fermentation.getBoolean("PlanPrepared");
+        hasPlanSeed = fermentation.contains("PlanSeed", Tag.TAG_LONG);
+        planSeed = fermentation.getLong("PlanSeed");
+        planAmbient = fermentation.getDouble("PlanAmbient");
+        plannedBatchTicks = Math.max(1, fermentation.getInt("PlannedBatchTicks"));
+        plannedCrisisLimit = fermentation.contains("PlannedCrisisLimit", Tag.TAG_INT)
+            ? Mth.clamp(fermentation.getInt("PlannedCrisisLimit"), 0, CompostCrisisState.MAX_CRISIS_COUNT)
+            : CompostCrisisState.MAX_CRISIS_COUNT;
+        final ListTag plan = fermentation.getList("CrisisPlan", Tag.TAG_COMPOUND);
+        final List<CompostCrisisState> loaded = new ArrayList<>();
+        for (int index = 0; index < Math.min(plan.size(), CompostCrisisState.MAX_CRISIS_COUNT); index++)
+        {
+            try
+            {
+                loaded.add(CompostCrisisState.load(plan.getCompound(index)));
+            }
+            catch (IllegalArgumentException ignored)
+            {
+                // A removed or unknown crisis type cannot be played.
+            }
+        }
+        crises = List.copyOf(loaded);
+        crisisIndex = Mth.clamp(fermentation.getInt("CrisisIndex"), 0, crises.size());
+        crisisGap = Mth.clamp(fermentation.getInt("CrisisGap"), 0, CompostCrisisState.GAP_TICKS);
+        owner = fermentation.hasUUID("Owner") ? fermentation.getUUID("Owner") : null;
+        firebox = isFermenting() && fermentation.getBoolean("Firebox");
+        spray = isFermenting() && fermentation.getBoolean("Spray");
+        failed = fermentation.getBoolean("Failed");
+        water.readFromNBT(registries, tag.getCompound("Water"));
+        if (!water.getFluid().isEmpty())
+        {
+            water.setFluid(water.isFluidValid(water.getFluid())
+                ? water.getFluid().copyWithAmount(Math.min(water.getFluidAmount(), water.getCapacity()))
+                : FluidStack.EMPTY);
+        }
+    }
+
+    private void migrateInventory(CompoundTag tag, HolderLookup.Provider registries)
+    {
+        final ItemStackHandler old = new ItemStackHandler(8);
+        old.deserializeNBT(registries, tag);
+        if (old.getSlots() != 8)
+        {
+            return;
+        }
+        for (int slot = 0; slot < 7; slot++)
+        {
+            ItemStack remaining = old.getStackInSlot(slot).copy();
+            final int start = slot == 0 ? FUEL_SLOT : slot <= 2 ? 0 : RAW_START;
+            final int end = slot == 0 ? SLOT_COUNT : slot <= 2 ? BED_SLOTS : OUTPUT_START;
+            for (int target = start; target < end && !remaining.isEmpty(); target++)
+            {
+                remaining = inventory.insertItem(target, remaining, false);
+            }
+            legacyOverflow.setStackInSlot(slot, remaining);
+        }
+        final ItemStack oldOutput = old.getStackInSlot(7).copy();
+        for (int slot = OUTPUT_START; slot < FUEL_SLOT && !oldOutput.isEmpty(); slot++)
+        {
+            inventory.setStackInSlot(slot, oldOutput.split(Math.min(inventory.getSlotLimit(slot), oldOutput.getMaxStackSize())));
+        }
+        legacyOverflow.setStackInSlot(7, oldOutput);
     }
 }

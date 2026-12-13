@@ -1,0 +1,8 @@
+{
+  "decay_modifier": 3.0,
+  "hunger": 1,
+  "ingredient": {
+    "item": "minecraft:pufferfish"
+  },
+  "protein": 0.7
+}

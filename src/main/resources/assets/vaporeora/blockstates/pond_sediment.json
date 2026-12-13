@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "type=basic,layers=1": {
+      "model": "vaporeora:block/pond_sediment_basic_1"
+    },
+    "type=basic,layers=2": {
+      "model": "vaporeora:block/pond_sediment_basic_2"
+    },
+    "type=basic,layers=3": {
+      "model": "vaporeora:block/pond_sediment_basic_3"
+    },
+    "type=basic,layers=4": {
+      "model": "vaporeora:block/pond_sediment_basic_4"
+    },
+    "type=rich_p,layers=1": {
+      "model": "vaporeora:block/pond_sediment_rich_p_1"
+    },
+    "type=rich_p,layers=2": {
+      "model": "vaporeora:block/pond_sediment_rich_p_2"
+    },
+    "type=rich_p,layers=3": {
+      "model": "vaporeora:block/pond_sediment_rich_p_3"
+    },
+    "type=rich_p,layers=4": {
+      "model": "vaporeora:block/pond_sediment_rich_p_4"
+    },
+    "type=rich_k,layers=1": {
+      "model": "vaporeora:block/pond_sediment_rich_k_1"
+    },
+    "type=rich_k,layers=2": {
+      "model": "vaporeora:block/pond_sediment_rich_k_2"
+    },
+    "type=rich_k,layers=3": {
+      "model": "vaporeora:block/pond_sediment_rich_k_3"
+    },
+    "type=rich_k,layers=4": {
+      "model": "vaporeora:block/pond_sediment_rich_k_4"
+    },
+    "type=harmful,layers=1": {
+      "model": "vaporeora:block/pond_sediment_harmful_1"
+    },
+    "type=harmful,layers=2": {
+      "model": "vaporeora:block/pond_sediment_harmful_2"
+    },
+    "type=harmful,layers=3": {
+      "model": "vaporeora:block/pond_sediment_harmful_3"
+    },
+    "type=harmful,layers=4": {
+      "model": "vaporeora:block/pond_sediment_harmful_4"
+    },
+    "type=fish_feces,layers=1": {
+      "model": "vaporeora:block/pond_sediment_fish_feces_1"
+    },
+    "type=fish_feces,layers=2": {
+      "model": "vaporeora:block/pond_sediment_fish_feces_2"
+    },
+    "type=fish_feces,layers=3": {
+      "model": "vaporeora:block/pond_sediment_fish_feces_3"
+    },
+    "type=fish_feces,layers=4": {
+      "model": "vaporeora:block/pond_sediment_fish_feces_4"
+    }
+  }
+}

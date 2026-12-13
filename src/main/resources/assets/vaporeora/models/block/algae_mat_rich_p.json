@@ -1,0 +1,7 @@
+{
+  "parent": "tfc:block/plant/template_floating",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "pad": "minecraft:block/azalea_leaves"
+  }
+}

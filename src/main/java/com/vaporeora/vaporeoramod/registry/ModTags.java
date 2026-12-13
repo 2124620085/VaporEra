@@ -33,6 +33,24 @@ public final class ModTags
 
     public static final class Items
     {
+        public static final TagKey<Item> COMPOST_ADDITIVE_FISH =
+            TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(vaporeora.MODID, "compost_additives/fish"));
+        public static final TagKey<Item> COMPOST_ADDITIVE_FEATHER =
+            TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(vaporeora.MODID, "compost_additives/feather"));
+        public static final TagKey<Item> COMPOST_ADDITIVE_MANURE =
+            TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(vaporeora.MODID, "compost_additives/manure"));
+        public static final TagKey<Item> COMPOST_ADDITIVE_ALGAE =
+            TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(vaporeora.MODID, "compost_additives/algae"));
+        public static final TagKey<Item> COMPOST_ADDITIVE_PHOSPHORUS_ALGAE =
+            TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(vaporeora.MODID, "compost_additives/phosphorus_algae"));
+        public static final TagKey<Item> COMPOST_ADDITIVE_POTASSIUM_ALGAE =
+            TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(vaporeora.MODID, "compost_additives/potassium_algae"));
+        public static final TagKey<Item> COMPOST_ADDITIVE_PHOSPHORUS_ALGAE_MAT =
+            TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(vaporeora.MODID, "compost_additives/phosphorus_algae_mat"));
+        public static final TagKey<Item> COMPOST_ADDITIVE_POTASSIUM_ALGAE_MAT =
+            TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(vaporeora.MODID, "compost_additives/potassium_algae_mat"));
+        public static final TagKey<Item> COMPOST_ADDITIVE_HARMFUL_ALGAE =
+            TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(vaporeora.MODID, "compost_additives/harmful_algae"));
         public static final TagKey<Item> IGNITERS = TagKey.create(
             Registries.ITEM,
             ResourceLocation.fromNamespaceAndPath(vaporeora.MODID, "igniters")
@@ -148,22 +166,6 @@ public final class ModTags
         public static final TagKey<Item> NITER_ASH = TagKey.create(
             Registries.ITEM,
             ResourceLocation.fromNamespaceAndPath(vaporeora.MODID, "niter_ash")
-        );
-
-        /** Organic additives for the compost tower. */
-        public static final TagKey<Item> COMPOST_ADDITIVE_FISH = TagKey.create(
-            Registries.ITEM,
-            ResourceLocation.fromNamespaceAndPath(vaporeora.MODID, "compost_additives/fish")
-        );
-
-        public static final TagKey<Item> COMPOST_ADDITIVE_FEATHER = TagKey.create(
-            Registries.ITEM,
-            ResourceLocation.fromNamespaceAndPath(vaporeora.MODID, "compost_additives/feather")
-        );
-
-        public static final TagKey<Item> COMPOST_ADDITIVE_MANURE = TagKey.create(
-            Registries.ITEM,
-            ResourceLocation.fromNamespaceAndPath(vaporeora.MODID, "compost_additives/manure")
         );
 
         // ---- Canning (P0, 2026-11-13) ----

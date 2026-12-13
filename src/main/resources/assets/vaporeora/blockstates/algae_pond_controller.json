@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "vaporeora:block/algae_pond_controller"
+    },
+    "facing=east": {
+      "model": "vaporeora:block/algae_pond_controller",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "vaporeora:block/algae_pond_controller",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "vaporeora:block/algae_pond_controller",
+      "y": 270
+    }
+  }
+}

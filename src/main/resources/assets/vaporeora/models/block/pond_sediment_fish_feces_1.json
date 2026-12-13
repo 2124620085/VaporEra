@@ -1,0 +1,7 @@
+{
+  "parent": "vaporeora:block/pond_sediment_layers_1",
+  "textures": {
+    "mud": "minecraft:block/podzol_top",
+    "particle": "minecraft:block/podzol_top"
+  }
+}

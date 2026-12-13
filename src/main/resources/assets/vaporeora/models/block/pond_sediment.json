@@ -1,0 +1,40 @@
+{
+  "textures": {
+    "mud": "minecraft:block/mud",
+    "particle": "minecraft:block/mud"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        3,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#mud"
+        },
+        "up": {
+          "texture": "#mud"
+        },
+        "north": {
+          "texture": "#mud"
+        },
+        "south": {
+          "texture": "#mud"
+        },
+        "west": {
+          "texture": "#mud"
+        },
+        "east": {
+          "texture": "#mud"
+        }
+      }
+    }
+  ]
+}

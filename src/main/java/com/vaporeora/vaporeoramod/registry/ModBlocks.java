@@ -1,6 +1,5 @@
 package com.vaporeora.vaporeoramod.registry;
 
-import com.vaporeora.vaporeoramod.content.agriculture.compost.CompostTowerBlock;
 import com.vaporeora.vaporeoramod.content.sawmill.SawmillBlock;
 import com.vaporeora.vaporeoramod.content.sawmill.SawmillPileBlock;
 import com.vaporeora.vaporeoramod.content.animal.ButcherBlock;
@@ -9,6 +8,11 @@ import com.vaporeora.vaporeoramod.content.animal.CarcassPartBlock;
 import com.vaporeora.vaporeoramod.content.animal.environment.StrawBeddingBlock;
 import com.vaporeora.vaporeoramod.content.animal.environment.AnimalWaterTroughBlock;
 import com.vaporeora.vaporeoramod.content.animal.environment.AnimalAirDuctBlock;
+import com.vaporeora.vaporeoramod.content.agriculture.compost.CompostTowerBlock;
+import com.vaporeora.vaporeoramod.content.agriculture.pond.AlgaeMatBlock;
+import com.vaporeora.vaporeoramod.content.agriculture.pond.AlgaePondControllerBlock;
+import com.vaporeora.vaporeoramod.content.agriculture.pond.PondSedimentBlock;
+import com.vaporeora.vaporeoramod.content.agriculture.pond.PondRoeBlock;
 import com.vaporeora.vaporeoramod.content.agriculture.compost.CompostTowerTopBlock;
 import com.vaporeora.vaporeoramod.content.agriculture.greenhouse.ColdTankBlock;
 import com.vaporeora.vaporeoramod.content.agriculture.icecellar.IceCellarColdTankBlock;
@@ -56,6 +60,7 @@ import com.vaporeora.vaporeoramod.content.roasting.LeachingVatBlock;
 import com.vaporeora.vaporeoramod.content.roasting.RoastingFurnaceBlock;
 import com.vaporeora.vaporeoramod.content.roasting.RoastingFurnaceTopBlock;
 import com.vaporeora.vaporeoramod.content.converting.ConvertingFurnaceBlock;
+import com.vaporeora.vaporeoramod.content.FurnaceExtensionBlock;
 import com.vaporeora.vaporeoramod.content.converting.ConvertingFurnaceTopBlock;
 import com.vaporeora.vaporeoramod.content.steelmaking.BessemerConverterBlock;
 import com.vaporeora.vaporeoramod.content.crucible.LargeCrucibleBlock;
@@ -70,6 +75,7 @@ import com.vaporeora.vaporeoramod.content.smoke.SmokePipeBlock;
 import com.vaporeora.vaporeoramod.content.smoke.SmokeVentBlock;
 import com.vaporeora.vaporeoramod.vaporeora;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -204,6 +210,18 @@ public final class ModBlocks
             .requiresCorrectToolForDrops()
             .sound(SoundType.METAL)
             .noOcclusion()
+            .pushReaction(PushReaction.BLOCK))
+    );
+
+    public static final DeferredBlock<FurnaceExtensionBlock> FURNACE_EXTENSION = BLOCKS.register(
+        "furnace_extension",
+        () -> new FurnaceExtensionBlock(BlockBehaviour.Properties.of()
+            .strength(3.5f, 6.0f)
+            .sound(SoundType.STONE)
+            .noOcclusion()
+            .dynamicShape()
+            .noLootTable()
+            .randomTicks()
             .pushReaction(PushReaction.BLOCK))
     );
 
@@ -443,6 +461,18 @@ public final class ModBlocks
             BlockBehaviour.Properties.ofFullCopy(Blocks.WATER).noLootTable())
     );
 
+    public static final DeferredBlock<LiquidBlock> IRON_ACETATE_SOLUTION = BLOCKS.register(
+        "iron_acetate_solution",
+        () -> new LiquidBlock(ModFluids.IRON_ACETATE_SOLUTION_SOURCE.get(),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.WATER).noLootTable())
+    );
+
+    public static final DeferredBlock<LiquidBlock> ALGAE_LIQUOR = BLOCKS.register(
+        "algae_liquor",
+        () -> new LiquidBlock(ModFluids.ALGAE_LIQUOR_SOURCE.get(),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.WATER).noLootTable())
+    );
+
     public static final DeferredBlock<LiquidBlock> MANURE_FERTILIZER = BLOCKS.register(
         "manure_fertilizer",
         () -> new LiquidBlock(ModFluids.MANURE_FERTILIZER_SOURCE.get(),
@@ -537,31 +567,6 @@ public final class ModBlocks
             .noOcclusion()
             .noLootTable()
             .pushReaction(PushReaction.DESTROY))
-    );
-
-    // Two-block-tall high-temperature compost tower. The lower half owns the
-    // block entity; the upper half is an invisible-in-the-future marker that
-    // forwards interactions.
-    public static final DeferredBlock<CompostTowerBlock> COMPOST_TOWER = BLOCKS.register(
-        "compost_tower",
-        () -> new CompostTowerBlock(BlockBehaviour.Properties.of()
-            .mapColor(MapColor.WOOD)
-            .strength(2.5f, 6.0f)
-            .requiresCorrectToolForDrops()
-            .sound(SoundType.WOOD)
-            .pushReaction(PushReaction.BLOCK)
-            .lightLevel(state -> state.getValue(CompostTowerBlock.LIT) ? 10 : 0))
-    );
-
-    public static final DeferredBlock<CompostTowerTopBlock> COMPOST_TOWER_TOP = BLOCKS.register(
-        "compost_tower_top",
-        () -> new CompostTowerTopBlock(BlockBehaviour.Properties.of()
-            .mapColor(MapColor.WOOD)
-            .strength(2.5f, 6.0f)
-            .requiresCorrectToolForDrops()
-            .sound(SoundType.WOOD)
-            .noLootTable()
-            .pushReaction(PushReaction.BLOCK))
     );
 
     public static final DeferredBlock<RatBaitStationBlock> RAT_BAIT_STATION = BLOCKS.register(
@@ -667,6 +672,40 @@ public final class ModBlocks
             .noOcclusion()
             .pushReaction(PushReaction.BLOCK))
     );
+
+    public static final DeferredBlock<Block> POND_RIM = BLOCKS.register("pond_rim",
+        () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0f, 4f).sound(SoundType.WOOD)));
+
+    public static final DeferredBlock<AlgaePondControllerBlock> ALGAE_POND_CONTROLLER = BLOCKS.register(
+        "algae_pond_controller", () -> new AlgaePondControllerBlock(BlockBehaviour.Properties.of()
+            .mapColor(MapColor.METAL).strength(2.5f, 6f).sound(SoundType.METAL)
+            .pushReaction(PushReaction.BLOCK)));
+
+    public static final DeferredBlock<AlgaeMatBlock> ALGAE_MAT = BLOCKS.register(
+        "algae_mat", () -> new AlgaeMatBlock(BlockBehaviour.Properties.of()
+            .mapColor(MapColor.PLANT).instabreak().noCollission().sound(SoundType.GRASS)
+            .pushReaction(PushReaction.DESTROY)));
+
+    public static final DeferredBlock<PondRoeBlock> POND_ROE = BLOCKS.register(
+        "pond_roe", () -> new PondRoeBlock(BlockBehaviour.Properties.of()
+            .mapColor(MapColor.COLOR_ORANGE).instabreak().noCollission().noOcclusion().sound(SoundType.SLIME_BLOCK)
+            .pushReaction(PushReaction.BLOCK)));
+
+    public static final DeferredBlock<PondSedimentBlock> POND_SEDIMENT = BLOCKS.register(
+        "pond_sediment", () -> new PondSedimentBlock(BlockBehaviour.Properties.of()
+            .mapColor(MapColor.DIRT).strength(0.5f).noOcclusion().sound(SoundType.MUD)
+            .pushReaction(PushReaction.BLOCK)));
+
+    public static final DeferredBlock<CompostTowerBlock> COMPOST_TOWER = BLOCKS.register(
+        "compost_tower", () -> new CompostTowerBlock(BlockBehaviour.Properties.of()
+            .strength(2.5f, 6f).sound(SoundType.WOOD).noOcclusion()
+            .pushReaction(PushReaction.BLOCK)
+            .lightLevel(state -> state.getValue(CompostTowerBlock.LIT) ? 10 : 0)));
+
+    public static final DeferredBlock<CompostTowerTopBlock> COMPOST_TOWER_TOP = BLOCKS.register(
+        "compost_tower_top", () -> new CompostTowerTopBlock(BlockBehaviour.Properties.of()
+            .strength(2.5f, 6f).sound(SoundType.WOOD).noOcclusion().noLootTable()
+            .pushReaction(PushReaction.BLOCK)));
 
     public static final DeferredBlock<FireboxBlock> FIREBOX = BLOCKS.register(
         "firebox",

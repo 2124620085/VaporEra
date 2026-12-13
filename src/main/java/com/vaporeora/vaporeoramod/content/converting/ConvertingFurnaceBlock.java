@@ -3,6 +3,7 @@ package com.vaporeora.vaporeoramod.content.converting;
 import javax.annotation.Nullable;
 import com.mojang.serialization.MapCodec;
 
+import com.vaporeora.vaporeoramod.content.FurnaceFootprint;
 import com.vaporeora.vaporeoramod.registry.ModBlocks;
 import net.dries007.tfc.client.particle.TFCParticles;
 import net.dries007.tfc.util.Helpers;
@@ -74,12 +75,14 @@ public class ConvertingFurnaceBlock extends BaseEntityBlock
     @Nullable
     public BlockState getStateForPlacement(BlockPlaceContext context)
     {
-        if (!context.getLevel().getBlockState(context.getClickedPos().above()).canBeReplaced(context))
+        Direction facing = context.getHorizontalDirection().getOpposite();
+        if (!context.getLevel().getBlockState(context.getClickedPos().above()).canBeReplaced(context)
+            || !FurnaceFootprint.CONVERTING.canPlace(context.getLevel(), context.getClickedPos(), facing))
         {
             return null;
         }
         return defaultBlockState()
-            .setValue(FACING, context.getHorizontalDirection().getOpposite())
+            .setValue(FACING, facing)
             .setValue(LIT, false);
     }
 
@@ -90,6 +93,7 @@ public class ConvertingFurnaceBlock extends BaseEntityBlock
         if (!level.isClientSide)
         {
             level.setBlock(pos.above(), ModBlocks.CONVERTING_FURNACE_TOP.get().defaultBlockState(), Block.UPDATE_ALL);
+            FurnaceFootprint.CONVERTING.fillFreeCells(level, pos, state);
         }
     }
 
@@ -199,6 +203,7 @@ public class ConvertingFurnaceBlock extends BaseEntityBlock
     {
         if (!level.isClientSide && state.getBlock() != newState.getBlock())
         {
+            FurnaceFootprint.CONVERTING.removeExtensions(level, pos, state);
             if (level.getBlockEntity(pos) instanceof ConvertingFurnaceBlockEntity furnace)
             {
                 furnace.dropContents();

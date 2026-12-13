@@ -1,0 +1,7 @@
+{
+  "parent": "vaporeora:block/algae_mat_layers_3",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "pad": "minecraft:block/brown_mushroom_block"
+  }
+}

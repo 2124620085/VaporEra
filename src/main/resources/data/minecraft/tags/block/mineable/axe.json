@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "vaporeora:compost_tower",
+    "vaporeora:compost_tower_top",
     "vaporeora:rat_bait_station"
   ]
 }

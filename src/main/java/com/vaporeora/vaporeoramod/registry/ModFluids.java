@@ -359,6 +359,36 @@ public final class ModFluids
         () -> new SimpleFluid.Flowing(potassiumSolutionProperties())
     );
 
+    public static final DeferredHolder<FluidType, FluidType> IRON_ACETATE_SOLUTION_TYPE = FLUID_TYPES.register(
+        "iron_acetate_solution",
+        () -> pureFertilizerType("iron_acetate_solution")
+    );
+
+    public static final DeferredHolder<Fluid, SimpleFluid.Source> IRON_ACETATE_SOLUTION_SOURCE = FLUIDS.register(
+        "iron_acetate_solution",
+        () -> new SimpleFluid.Source(ironAcetateSolutionProperties())
+    );
+
+    public static final DeferredHolder<Fluid, SimpleFluid.Flowing> IRON_ACETATE_SOLUTION_FLOWING = FLUIDS.register(
+        "flowing_iron_acetate_solution",
+        () -> new SimpleFluid.Flowing(ironAcetateSolutionProperties())
+    );
+
+    public static final DeferredHolder<FluidType, FluidType> ALGAE_LIQUOR_TYPE = FLUID_TYPES.register(
+        "algae_liquor",
+        () -> pureFertilizerType("algae_liquor")
+    );
+
+    public static final DeferredHolder<Fluid, SimpleFluid.Source> ALGAE_LIQUOR_SOURCE = FLUIDS.register(
+        "algae_liquor",
+        () -> new SimpleFluid.Source(algaeLiquorProperties())
+    );
+
+    public static final DeferredHolder<Fluid, SimpleFluid.Flowing> ALGAE_LIQUOR_FLOWING = FLUIDS.register(
+        "flowing_algae_liquor",
+        () -> new SimpleFluid.Flowing(algaeLiquorProperties())
+    );
+
     public static final DeferredHolder<FluidType, FluidType> MANURE_FERTILIZER_TYPE = FLUID_TYPES.register(
         "manure_fertilizer",
         () -> new FluidType(FluidType.Properties.create()
@@ -594,6 +624,20 @@ public final class ModFluids
         return new BaseFlowingFluid.Properties(POTASSIUM_SOLUTION_TYPE, POTASSIUM_SOLUTION_SOURCE, POTASSIUM_SOLUTION_FLOWING)
             .block(ModBlocks.POTASSIUM_SOLUTION)
             .bucket(ModItems.POTASSIUM_SOLUTION_BUCKET);
+    }
+
+    private static BaseFlowingFluid.Properties ironAcetateSolutionProperties()
+    {
+        return new BaseFlowingFluid.Properties(IRON_ACETATE_SOLUTION_TYPE, IRON_ACETATE_SOLUTION_SOURCE, IRON_ACETATE_SOLUTION_FLOWING)
+            .block(ModBlocks.IRON_ACETATE_SOLUTION)
+            .bucket(ModItems.IRON_ACETATE_SOLUTION_BUCKET);
+    }
+
+    private static BaseFlowingFluid.Properties algaeLiquorProperties()
+    {
+        return new BaseFlowingFluid.Properties(ALGAE_LIQUOR_TYPE, ALGAE_LIQUOR_SOURCE, ALGAE_LIQUOR_FLOWING)
+            .block(ModBlocks.ALGAE_LIQUOR)
+            .bucket(ModItems.ALGAE_LIQUOR_BUCKET);
     }
 
     private static FluidType pureFertilizerType(String id)

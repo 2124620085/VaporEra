@@ -3,6 +3,7 @@ package com.vaporeora.vaporeoramod.content.smelting;
 import javax.annotation.Nullable;
 import com.mojang.serialization.MapCodec;
 
+import com.vaporeora.vaporeoramod.content.FurnaceFootprint;
 import com.vaporeora.vaporeoramod.registry.ModBlocks;
 import net.dries007.tfc.client.particle.TFCParticles;
 import net.dries007.tfc.util.Helpers;
@@ -73,12 +74,14 @@ public class SmeltingFurnaceBlock extends BaseEntityBlock
     @Nullable
     public BlockState getStateForPlacement(BlockPlaceContext context)
     {
-        if (!context.getLevel().getBlockState(context.getClickedPos().above()).canBeReplaced(context))
+        Direction facing = context.getHorizontalDirection().getOpposite();
+        if (!context.getLevel().getBlockState(context.getClickedPos().above()).canBeReplaced(context)
+            || !FurnaceFootprint.SMELTING.canPlace(context.getLevel(), context.getClickedPos(), facing))
         {
             return null;
         }
         return defaultBlockState()
-            .setValue(FACING, context.getHorizontalDirection().getOpposite())
+            .setValue(FACING, facing)
             .setValue(LIT, false);
     }
 
@@ -89,6 +92,7 @@ public class SmeltingFurnaceBlock extends BaseEntityBlock
         if (!level.isClientSide)
         {
             level.setBlock(pos.above(), ModBlocks.SMELTING_FURNACE_TOP.get().defaultBlockState(), Block.UPDATE_ALL);
+            FurnaceFootprint.SMELTING.fillFreeCells(level, pos, state);
         }
     }
 
@@ -180,7 +184,7 @@ public class SmeltingFurnaceBlock extends BaseEntityBlock
         if (random.nextInt(10) == 0)
         {
             final double x = pos.getX() + 0.5;
-            final double y = pos.getY() + 2.02;
+            final double y = pos.getY() + 2.77;
             final double z = pos.getZ() + 0.5;
             for (int i = 0; i < 1 + random.nextInt(2); i++)
             {
@@ -200,6 +204,7 @@ public class SmeltingFurnaceBlock extends BaseEntityBlock
     {
         if (!level.isClientSide && state.getBlock() != newState.getBlock())
         {
+            FurnaceFootprint.SMELTING.removeExtensions(level, pos, state);
             if (level.getBlockEntity(pos) instanceof SmeltingFurnaceBlockEntity furnace)
             {
                 furnace.dropContents();

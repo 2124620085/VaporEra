@@ -1,7 +1,6 @@
 /*
- * Generates placeholder compost tower assets:
+ * Generates compost item assets:
  *   - six 16x16 compost item textures and their item models
- *   - the 176x166 compost tower GUI panel
  * Run from the project root: node tools/generate_compost_assets.js
  */
 const fs = require('fs');
@@ -11,7 +10,6 @@ const zlib = require('zlib');
 const root = path.resolve(__dirname, '..');
 const itemDir = path.join(root, 'src', 'main', 'resources', 'assets', 'vaporeora', 'textures', 'item');
 const modelDir = path.join(root, 'src', 'main', 'resources', 'assets', 'vaporeora', 'models', 'item');
-const guiDir = path.join(root, 'src', 'main', 'resources', 'assets', 'vaporeora', 'textures', 'gui');
 
 const CRC_TABLE = (() => {
   const table = new Uint32Array(256);
@@ -169,106 +167,4 @@ drawItem('rotten_compost', c => {
   drawFlies(c);
 });
 
-// --- GUI panel -------------------------------------------------------------
-
-const W = 176;
-const H = 186;
-const pixels = Buffer.alloc(W * H * 4);
-
-const BASE = [58, 53, 48, 255];
-const BASE_DARK = [48, 44, 40, 255];
-const BASE_LIGHT = [68, 62, 56, 255];
-const HEADER = [74, 66, 58, 255];
-const HEADER_DARK = [62, 55, 48, 255];
-const HEADER_LIGHT = [86, 77, 67, 255];
-const INVENTORY = [51, 46, 42, 255];
-const INVENTORY_DARK = [43, 39, 35, 255];
-const INVENTORY_LIGHT = [60, 54, 49, 255];
-const DARK = [28, 25, 22, 255];
-const INNER = [90, 81, 72, 255];
-const RECESS = [36, 31, 27, 255];
-const COPPER = [176, 122, 58, 255];
-const COPPER_LIGHT = [216, 168, 96, 255];
-const COPPER_DARK = [120, 80, 36, 255];
-
-function setPixel(x, y, color) {
-  if (x < 0 || y < 0 || x >= W || y >= H) return;
-  pixels.set(color, (y * W + x) * 4);
-}
-
-function rect(x, y, w, h, color) {
-  for (let yy = y; yy < y + h; yy++) for (let xx = x; xx < x + w; xx++) setPixel(xx, yy, color);
-}
-
-function noise(x, y, w, h, base, dark, light, seed) {
-  for (let yy = y; yy < y + h; yy++) {
-    for (let xx = x; xx < x + w; xx++) {
-      const n = (xx * 7 + yy * 13 + seed) % 23;
-      setPixel(xx, yy, n === 0 ? dark : n === 5 ? light : base);
-    }
-  }
-}
-
-function rivet(x, y) {
-  rect(x, y, 2, 2, COPPER_LIGHT);
-  setPixel(x + 1, y + 1, COPPER_DARK);
-}
-
-function slot(x, y) {
-  rect(x - 2, y - 2, 20, 20, COPPER);
-  rect(x - 1, y - 1, 18, 18, RECESS);
-  setPixel(x - 1, y - 1, INNER);
-}
-
-noise(0, 0, W, H, BASE, BASE_DARK, BASE_LIGHT, 0);
-
-rect(0, 0, W, 1, DARK);
-rect(0, H - 1, W, 1, DARK);
-rect(0, 0, 1, H, DARK);
-rect(W - 1, 0, 1, H, DARK);
-rect(1, 1, W - 2, 1, INNER);
-rect(1, H - 2, W - 2, 1, INNER);
-rect(1, 1, 1, H - 2, INNER);
-rect(W - 2, 1, 1, H - 2, INNER);
-
-noise(2, 2, W - 4, 12, HEADER, HEADER_DARK, HEADER_LIGHT, 3);
-rect(2, 13, W - 4, 1, COPPER);
-rect(2, 14, W - 4, 1, DARK);
-rivet(4, 4);
-rivet(W - 6, 4);
-
-// Machine slots: fuel, green, brown, four additives, output.
-slot(26, 20);
-slot(26, 38);
-slot(26, 56);
-slot(70, 20);
-slot(88, 20);
-slot(70, 38);
-slot(88, 38);
-slot(134, 38);
-
-// Batch progress track.
-rect(107, 19, 22, 9, COPPER);
-rect(108, 20, 20, 7, RECESS);
-rect(107, 19, 22, 1, COPPER_LIGHT);
-
-// Vertical water tank on the right of the item slots.
-rect(153, 17, 14, 58, COPPER);
-rect(154, 18, 12, 56, RECESS);
-rect(153, 17, 14, 1, COPPER_LIGHT);
-
-// Player inventory panel.
-rect(4, 88, 169, 1, COPPER);
-rect(4, 88, 1, 97, DARK);
-rect(W - 4, 88, 1, 97, DARK);
-rect(4, 185, 169, 1, DARK);
-noise(5, 89, W - 10, 96, INVENTORY, INVENTORY_DARK, INVENTORY_LIGHT, 7);
-rect(8, 157, W - 16, 1, HEADER);
-rivet(6, 90);
-rivet(W - 8, 90);
-rivet(6, 184);
-rivet(W - 8, 184);
-
-writePng(path.join(guiDir, 'compost_tower.png'), W, H, pixels);
-
-console.log('Generated compost item textures, item models and GUI panel.');
+console.log('Generated compost item textures and item models.');

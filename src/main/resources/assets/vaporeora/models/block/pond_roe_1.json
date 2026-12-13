@@ -1,0 +1,73 @@
+{
+  "textures": {
+    "egg": "minecraft:block/orange_concrete_powder",
+    "particle": "#egg",
+    "dot": "minecraft:block/brown_terracotta"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        0,
+        5
+      ],
+      "to": [
+        8,
+        3,
+        9
+      ],
+      "faces": {
+        "up": {
+          "texture": "#egg"
+        },
+        "down": {
+          "texture": "#egg"
+        },
+        "north": {
+          "texture": "#egg"
+        },
+        "south": {
+          "texture": "#egg"
+        },
+        "west": {
+          "texture": "#egg"
+        },
+        "east": {
+          "texture": "#egg"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        3,
+        6
+      ],
+      "to": [
+        7,
+        4,
+        8
+      ],
+      "faces": {
+        "up": {
+          "texture": "#dot"
+        },
+        "down": {
+          "texture": "#dot"
+        },
+        "north": {
+          "texture": "#dot"
+        },
+        "south": {
+          "texture": "#dot"
+        },
+        "west": {
+          "texture": "#dot"
+        },
+        "east": {
+          "texture": "#dot"
+        }
+      }
+    }
+  ]
+}

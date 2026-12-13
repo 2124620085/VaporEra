@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "vaporeora:manure"
+    "vaporeora:manure",
+    "#vaporeora:compost_additives/fish_feces"
   ]
 }

@@ -149,6 +149,7 @@ public final class ClientEvents
         event.register(ModMenus.CHARCOAL_KILN.get(), CharcoalKilnScreen::new);
         event.register(ModMenus.MECHANICAL_HAMMER.get(), MechanicalHammerScreen::new);
         event.register(ModMenus.COMPOST_TOWER.get(), CompostTowerScreen::new);
+        event.register(ModMenus.ALGAE_POND.get(), AlgaePondScreen::new);
         event.register(ModMenus.FIREBOX.get(), FireboxScreen::new);
         event.register(ModMenus.HOT_BLAST_STOVE.get(), HotBlastStoveScreen::new);
         event.register(ModMenus.LARGE_CRUCIBLE.get(), LargeCrucibleScreen::new);
@@ -366,6 +367,8 @@ public final class ClientEvents
         registerFertilizerTint(event, ModFluids.NITROGEN_SOLUTION_TYPE.get(), 0xFF6EAA78);
         registerFertilizerTint(event, ModFluids.PHOSPHORUS_SOLUTION_TYPE.get(), 0xFFBE7840);
         registerFertilizerTint(event, ModFluids.POTASSIUM_SOLUTION_TYPE.get(), 0xFFC8BEEB);
+        registerFertilizerTint(event, ModFluids.IRON_ACETATE_SOLUTION_TYPE.get(), 0xFFAA6243);
+        registerFertilizerTint(event, ModFluids.ALGAE_LIQUOR_TYPE.get(), 0xFF5C832D);
         registerFertilizerTint(event, ModFluids.COLD_WATER_TYPE.get(), 0xFF5FA8C8);
         registerFertilizerTint(event, ModFluids.ICE_WATER_TYPE.get(), 0xFFB8E8F0);
         registerFertilizerTint(event, ModFluids.MASTER_ALLOY_TYPE.get(), 0xFFB97958);
@@ -405,6 +408,7 @@ public final class ClientEvents
         event.registerEntityRenderer(ModEntities.CARAVAN_MULE.get(), context ->
             new net.dries007.tfc.client.render.entity.TFCChestedHorseRenderer<>(context, 0.92F,
                 net.dries007.tfc.client.RenderHelpers.layerId("mule"), "mule"));
+        event.registerBlockEntityRenderer(ModBlockEntities.ALGAE_POND_CONTROLLER.get(), PondFishRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.CARCASS.get(), CarcassRenderer.Ground::new);
         event.registerBlockEntityRenderer(ModBlockEntities.BUTCHER_BLOCK.get(), CarcassRenderer.Table::new);
         event.registerBlockEntityRenderer(ModBlockEntities.HAMMER_ANVIL.get(), HammerAnvilRenderer::new);

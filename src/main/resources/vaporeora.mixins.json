@@ -6,6 +6,7 @@
   "mixins": [
     "SheepskinWoolQualityMixin",
     "CarcassDeathMixin",
+    "CompostRatFeastMixin",
     "ProducingAnimalEnvironmentMixin",
     "ProducingMammalEnvironmentMixin",
     "BactrianCamelEnvironmentMixin",
@@ -34,7 +35,13 @@
     "IceCellarMenuMixin",
     "IceCellarInventoryDropMixin"
   ],
-  "client": [],
+  "client": [
+    "PondClientLevelMixin",
+    "PondFishWaterAccessor",
+    "PondSwimAnimationAccessor",
+    "PondRenderChunkRegionAccessor",
+    "PondLiquidRendererMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

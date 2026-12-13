@@ -1,0 +1,135 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "vaporeora:freshwater_algae",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "vaporeora:algae_mat",
+              "properties": {
+                "type": "fresh"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "vaporeora:marine_algae",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "vaporeora:algae_mat",
+              "properties": {
+                "type": "marine"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tfc:food/fresh_seaweed",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "vaporeora:algae_mat",
+              "properties": {
+                "type": "edible"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "vaporeora:starved_algae",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "vaporeora:algae_mat",
+              "properties": {
+                "type": "starved_p"
+              }
+            }
+          ],
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "vaporeora:algae_deficiency": "phosphorus"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "vaporeora:starved_algae",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "vaporeora:algae_mat",
+              "properties": {
+                "type": "starved_k"
+              }
+            }
+          ],
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "vaporeora:algae_deficiency": "potassium"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "vaporeora:phosphorus_algae",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "vaporeora:algae_mat",
+              "properties": {
+                "type": "rich_p"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "vaporeora:potassium_algae",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "vaporeora:algae_mat",
+              "properties": {
+                "type": "rich_k"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "vaporeora:floc_algae",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "vaporeora:algae_mat",
+              "properties": {
+                "type": "harmful"
+              }
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

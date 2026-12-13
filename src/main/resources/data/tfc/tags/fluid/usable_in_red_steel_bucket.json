@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "vaporeora:tar"
+    "vaporeora:tar",
+    "vaporeora:algae_liquor"
   ]
 }

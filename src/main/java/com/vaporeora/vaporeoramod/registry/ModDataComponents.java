@@ -30,6 +30,11 @@ public final class ModDataComponents
     public static final DeferredRegister.DataComponents DATA_COMPONENTS =
         DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, vaporeora.MODID);
 
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<String>> ALGAE_DEFICIENCY =
+        DATA_COMPONENTS.registerComponentType("algae_deficiency", builder -> builder
+            .persistent(Codec.STRING)
+            .networkSynchronized(ByteBufCodecs.STRING_UTF8));
+
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<TradeQuality>> QUALITY =
         DATA_COMPONENTS.registerComponentType("quality", builder -> builder
             .persistent(TradeQuality.CODEC)
