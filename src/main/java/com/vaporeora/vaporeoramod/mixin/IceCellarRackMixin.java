@@ -3,6 +3,7 @@ package com.vaporeora.vaporeoramod.mixin;
 import java.util.HashSet;
 import java.util.Set;
 
+import com.eerussianguy.firmalife.common.blockentities.FoodShelfBlockEntity;
 import com.eerussianguy.firmalife.common.blockentities.HangerBlockEntity;
 import com.vaporeora.vaporeoramod.content.agriculture.icecellar.IceCellarPreservation;
 import com.vaporeora.vaporeoramod.registry.ModFoodTraits;
@@ -16,19 +17,19 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * Hanger counterpart of {@link IceCellarShelfMixin}.
+ * Both Firmalife racks implement their own trait selection and removal lists.
  */
-@Mixin(HangerBlockEntity.class)
-public abstract class IceCellarHangerMixin
+@Mixin({FoodShelfBlockEntity.class, HangerBlockEntity.class})
+public abstract class IceCellarRackMixin
 {
     @Inject(method = "getFoodTrait", at = @At("HEAD"), cancellable = true)
     private void vaporeora$useIceCellarTrait(CallbackInfoReturnable<Holder<FoodTrait>> cir)
     {
-        final HangerBlockEntity hanger = (HangerBlockEntity) (Object) this;
-        final Level level = hanger.getLevel();
+        final FoodShelfBlockEntity shelf = (FoodShelfBlockEntity) (Object) this;
+        final Level level = shelf.getLevel();
         if (level != null)
         {
-            final Holder<FoodTrait> trait = IceCellarPreservation.traitFor(level, hanger.getBlockPos());
+            final Holder<FoodTrait> trait = IceCellarPreservation.traitFor(level, shelf.getBlockPos());
             if (trait != null)
             {
                 cir.setReturnValue(trait);
