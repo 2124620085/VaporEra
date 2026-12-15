@@ -15,7 +15,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Small server-to-client breath snapshot, sent once per second. The HUD and
+ * Small server-to-client breath snapshot, including dive recovery. The HUD and
  * the pathology page both read it; no client-side simulation is needed.
  */
 public record BreathStatusPacket(
@@ -24,7 +24,8 @@ public record BreathStatusPacket(
     int environment,
     boolean freshAir,
     int respiratorAir,
-    int respiratorMax
+    int respiratorMax,
+    boolean diving
 ) implements CustomPacketPayload
 {
     public static final CustomPacketPayload.Type<BreathStatusPacket> TYPE =
@@ -41,7 +42,8 @@ public record BreathStatusPacket(
                 buf.readVarInt(),
                 buf.readBoolean(),
                 buf.readVarInt(),
-                buf.readVarInt()
+                buf.readVarInt(),
+                buf.readBoolean()
             );
         }
 
@@ -54,6 +56,7 @@ public record BreathStatusPacket(
             buf.writeBoolean(packet.freshAir);
             buf.writeVarInt(packet.respiratorAir);
             buf.writeVarInt(packet.respiratorMax);
+            buf.writeBoolean(packet.diving);
         }
     };
 
@@ -74,16 +77,22 @@ public record BreathStatusPacket(
         final int oxygen = (int) Math.round(Math.max(0.0F, Math.min(max, data.getOxygen(max))));
         final BreathEnvironment environment = BreathManager.environmentFor(player);
         final ItemStack respirator = BreathManager.findRespirator(player);
+        return snapshot(oxygen, max, environment, BreathManager.isFreshAir(player), respirator, false);
+    }
+
+    public static BreathStatusPacket snapshot(float oxygen, float max, BreathEnvironment environment,
+                                              boolean freshAir, ItemStack respirator, boolean diving)
+    {
         final int respiratorAir = RespiratorItem.getAir(respirator);
         final int respiratorMax = respirator.isEmpty() ? 0 : RespiratorItem.MAX_AIR;
 
-        return new BreathStatusPacket(oxygen, max, environment.ordinal(),
-            BreathManager.isFreshAir(player), respiratorAir, respiratorMax);
+        return new BreathStatusPacket(Math.round(oxygen), Math.round(max), environment.ordinal(),
+            freshAir, respiratorAir, respiratorMax, diving);
     }
 
     public static BreathStatusPacket empty()
     {
-        return new BreathStatusPacket(0, 0, BreathEnvironment.SAFE.ordinal(), false, 0, 0);
+        return new BreathStatusPacket(0, 0, BreathEnvironment.SAFE.ordinal(), false, 0, 0, false);
     }
 
     @Override

@@ -396,7 +396,7 @@ public class Config
             .defineInRange("oxygenWeaknessPercent", 0.40, 0.0, 1.0);
 
     public static final ModConfigSpec.DoubleValue OXYGEN_CRITICAL_PERCENT = BUILDER
-            .comment("Breath percentage below which nausea/blindness pulses and slowness start.")
+            .comment("Breath percentage below which slowness starts.")
             .defineInRange("oxygenCriticalPercent", 0.20, 0.0, 1.0);
 
     public static final ModConfigSpec.BooleanValue OXYGEN_VIGNETTE_ENABLED = BUILDER

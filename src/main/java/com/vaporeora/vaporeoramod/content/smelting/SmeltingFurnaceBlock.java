@@ -39,7 +39,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * Two-block-tall reduction furnace. The lower block owns the model, block
+ * 3x3x4 reduction furnace. The lower block owns the model, block
  * entity and GUI; the upper marker only reserves collision space.
  */
 public class SmeltingFurnaceBlock extends BaseEntityBlock
@@ -184,7 +184,7 @@ public class SmeltingFurnaceBlock extends BaseEntityBlock
         if (random.nextInt(10) == 0)
         {
             final double x = pos.getX() + 0.5;
-            final double y = pos.getY() + 2.77;
+            final double y = pos.getY() + 4.02;
             final double z = pos.getZ() + 0.5;
             for (int i = 0; i < 1 + random.nextInt(2); i++)
             {

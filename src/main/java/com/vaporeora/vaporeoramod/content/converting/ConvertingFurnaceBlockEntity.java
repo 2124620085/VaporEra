@@ -37,7 +37,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
- * Lower half of the two-block converting furnace.
+ * Controller of the 3x3x3 converting furnace.
  *
  * Oxidizes copper matte into sponge copper and dead-roasts nickel matte into
  * nickel oxide. The batch carries its own toxic gas and flue dust data; the
@@ -65,7 +65,11 @@ public class ConvertingFurnaceBlockEntity extends BlockEntity implements MenuPro
         {
             if (slot == SLOT_INPUT)
             {
-                progress = 0;
+                ItemStack input = getStackInSlot(slot);
+                if (input.getCount() < batchSize || !ItemStack.isSameItemSameComponents(input, batchInput))
+                {
+                    progress = 0;
+                }
             }
             setChanged();
         }
@@ -88,6 +92,9 @@ public class ConvertingFurnaceBlockEntity extends BlockEntity implements MenuPro
         }
     };
 
+    private ItemStack batchInput = ItemStack.EMPTY;
+    private int batchSize;
+    private net.minecraft.world.item.crafting.Recipe<?> batchRecipe;
     private int progress;
     private float temperature;
     private ConvertingFurnaceStatus status = ConvertingFurnaceStatus.IDLE;
@@ -108,9 +115,19 @@ public class ConvertingFurnaceBlockEntity extends BlockEntity implements MenuPro
             return;
         }
 
+        if (level.getGameTime() % 20 == 0) ensureTopMarker();
+        if (!FurnaceFootprint.CONVERTING.isComplete(level, worldPosition))
+        {
+            status = ConvertingFurnaceStatus.INCOMPLETE;
+            setActiveState(false);
+            temperature = Math.max(0f, temperature - Config.SMELTING_COOL_RATE.get().floatValue());
+            if (level.getGameTime() % 20 == 0) setChanged();
+            return;
+        }
         final int airTier = getAirTier();
         final ItemStack input = inventory.getStackInSlot(SLOT_INPUT);
         final ConvertingRecipe recipe = ConvertingRecipe.find(level, input);
+        trackBatch(input, recipe, recipe == null ? 0 : recipe.getInputCount());
 
         final boolean airOk = recipe != null && airTier >= recipe.getMinAirTier();
         final boolean hasMaterials = recipe != null
@@ -150,7 +167,6 @@ public class ConvertingFurnaceBlockEntity extends BlockEntity implements MenuPro
 
         if (level.getGameTime() % EXHAUST_CHECK_INTERVAL == 0)
         {
-            ensureTopMarker();
             if (active && recipe != null && recipe.getHazard() != RoastingHazard.NONE
                 && !hasCompleteExhaustNetwork())
             {
@@ -158,6 +174,17 @@ public class ConvertingFurnaceBlockEntity extends BlockEntity implements MenuPro
             }
             setChanged();
         }
+    }
+
+    private void trackBatch(ItemStack input, net.minecraft.world.item.crafting.Recipe<?> recipe, int count)
+    {
+        if (batchRecipe != null && batchRecipe != recipe || !ItemStack.isSameItemSameComponents(input, batchInput))
+        {
+            progress = 0;
+            batchInput = input.copyWithCount(1);
+        }
+        batchRecipe = recipe;
+        batchSize = count;
     }
 
     private void updateTemperature(int airTier, boolean wantsToRun)
@@ -407,7 +434,8 @@ public class ConvertingFurnaceBlockEntity extends BlockEntity implements MenuPro
             connections.add(FurnaceFootprint.adjacentPort(level, worldPosition, direction, 0));
             connections.add(FurnaceFootprint.adjacentPort(level, worldPosition, direction, 1));
         }
-        connections.add(worldPosition.above(2));
+        // Existing chimneys stay connected if they occupy the old outlet.
+        connections.add(FurnaceFootprint.adjacentPort(level, worldPosition, Direction.UP, 1));
         return connections;
     }
 
@@ -435,7 +463,7 @@ public class ConvertingFurnaceBlockEntity extends BlockEntity implements MenuPro
             && (!Config.SMOKE_NETWORK_REQUIRES_CHAMBER.get() || network.hasChamber());
     }
 
-    private boolean isChamberFull()
+    boolean isChamberFull()
     {
         if (level == null)
         {
@@ -578,6 +606,7 @@ public class ConvertingFurnaceBlockEntity extends BlockEntity implements MenuPro
     {
         super.saveAdditional(tag, registries);
         tag.putInt("Progress", progress);
+        tag.putInt("BatchSize", batchSize);
         tag.putFloat("Temperature", temperature);
         tag.put("Inventory", inventory.serializeNBT(registries));
     }
@@ -592,5 +621,8 @@ public class ConvertingFurnaceBlockEntity extends BlockEntity implements MenuPro
         {
             inventory.deserializeNBT(registries, tag.getCompound("Inventory"));
         }
+        batchInput = inventory.getStackInSlot(SLOT_INPUT).copyWithCount(1);
+        batchSize = tag.getInt("BatchSize");
+        batchRecipe = null;
     }
 }

@@ -56,17 +56,22 @@ final class PondFishStock
                 if (feed < feedPerGeneration()) ticks = 0;
                 continue;
             }
-            final int offspring = Math.min(capacity - count, 1 + random.nextInt(3));
-            count += offspring;
-            if (hungry) underfedOffspring += offspring;
-            hungry = false;
-            eggs += 1 + random.nextInt(2);
-            generation++;
-            pendingMud++;
+            breed(capacity, random);
             if (ready() || feed < feedPerGeneration()) ticks = 0;
             break;
         }
         return true;
+    }
+
+    void breed(int capacity, RandomSource random)
+    {
+        final int offspring = Math.min(capacity - count, 1 + random.nextInt(3));
+        count += offspring;
+        if (hungry) underfedOffspring += offspring;
+        hungry = false;
+        eggs += 1 + random.nextInt(2);
+        generation++;
+        pendingMud++;
     }
 
     void nextBatch()

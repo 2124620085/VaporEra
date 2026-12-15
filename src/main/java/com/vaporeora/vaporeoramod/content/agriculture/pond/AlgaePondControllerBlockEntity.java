@@ -1,5 +1,6 @@
 package com.vaporeora.vaporeoramod.content.agriculture.pond;
 
+import com.vaporeora.vaporeoramod.content.DebugToolItem.Action;
 import com.vaporeora.vaporeoramod.Config;
 import com.vaporeora.vaporeoramod.content.agriculture.fertigation.LiquidFertilizerKind;
 import com.vaporeora.vaporeoramod.content.agriculture.pond.PondWaterQuality.Deficiency;
@@ -103,9 +104,86 @@ public final class AlgaePondControllerBlockEntity extends BlockEntity
         return result;
     }
 
+    private int debugFishTicks;
+
+    public String debugAction(Action action, boolean shift)
+    {
+        if (!(level instanceof ServerLevel server)) return "";
+        if (action == Action.FISH_BATCH && shift)
+        {
+            if (debugFishTicks == 0) return "没有待取消的倒计时";
+            debugFishTicks = 0;
+            return "已取消强制繁殖";
+        }
+        final PondScan pond = scan();
+        if (pond.condition() != PondScan.Condition.READY) return "池塘尚未就绪";
+        if (action == Action.FISH_BATCH)
+        {
+            if (fish == null || fish.species.water() != pond.water()) return "请先放养适合当前水域的鱼群";
+            if (fish.ready()) return "本批已完成，请先收鱼";
+            if (fish.count > fishCapacity(pond)) return "鱼塘容量不足";
+            if (debugFishTicks > 0) return "已在倒计时中";
+            debugFishTicks = 100;
+            return "鱼群将在 5 秒后繁殖一代";
+        }
+        if (action == Action.POND_WATER)
+        {
+            if (pond.water() != PondScan.Water.FRESH || waterUse == WaterUse.FISH) return "请选择非养鱼的淡水池";
+            reconcileWater(pond);
+            quality.nitrogen = Math.max(20, quality.nitrogen);
+            quality.phosphorus = shift ? Math.max(quality.phosphorus, Config.ALGAE_POND_LOW_P.get()) : 0;
+            quality.potassium = shift ? 0 : Math.max(quality.potassium, Config.ALGAE_POND_LOW_K.get());
+            treatment.debugClean(shift, quality);
+            refreshWaterTint(pond);
+            setChanged();
+            return shift ? "已设为低钾水" : "已设为低磷水";
+        }
+        if (mode != Mode.BASIC || seededWater != pond.water()) return "请选择已接种的藻肥塘";
+        var mat = matType(pond, quality.deficiency(pond.water()));
+        var mud = sedimentType();
+        var template = ModBlocks.ALGAE_MAT.get().defaultBlockState().setValue(AlgaeMatBlock.TYPE, mat).setValue(AlgaeMatBlock.LAYERS, 1);
+        int mats = 0, sediments = 0;
+        for (BlockPos pos : pond.surface())
+        {
+            BlockState state = server.getBlockState(pos);
+            if (state.is(ModBlocks.ALGAE_MAT.get()) && state.getValue(AlgaeMatBlock.TYPE) == mat && state.getValue(AlgaeMatBlock.LAYERS) < 4)
+            {
+                if (server.setBlockAndUpdate(pos, state.cycle(AlgaeMatBlock.LAYERS))) mats++;
+            }
+            else if (server.isEmptyBlock(pos) && template.canSurvive(server, pos) && server.setBlockAndUpdate(pos, template)) mats++;
+        }
+        for (BlockPos pos : pond.sediment())
+        {
+            BlockState state = server.getBlockState(pos);
+            if (canStackSediment(state, mud) && server.setBlockAndUpdate(pos, state.cycle(PondSedimentBlock.LAYERS))) sediments++;
+        }
+        for (BlockPos pos : pond.bottom())
+        {
+            BlockState state = server.getBlockState(pos);
+            if (!(state.getBlock() instanceof net.minecraft.world.level.block.LiquidBlock) || !state.getFluidState().isSource()) continue;
+            BlockState next = ModBlocks.POND_SEDIMENT.get().withWater(state.getFluidState(), mud, 1);
+            if (next != null && server.setBlockAndUpdate(pos, next)) sediments++;
+        }
+        return "新增藻萍 " + mats + " 格，藻泥 " + sediments + " 格";
+    }
+
     void serverTick()
     {
         if (!(level instanceof ServerLevel server)) return;
+        if (debugFishTicks > 0 && --debugFishTicks == 0 && fish != null && !fish.ready())
+        {
+            final PondScan pond = scan();
+            if (pond.condition() == PondScan.Condition.READY && pond.water() == fish.species.water() && fish.count <= fishCapacity(pond))
+            {
+                fish.nursery = false;
+                fish.ticks = 0;
+                fish.breed(fishCapacity(pond), server.random);
+                if (growSediment(server, pond, PondSedimentBlock.Type.FISH_FECES)) fish.pendingMud--;
+                refreshFishView(pond);
+                setChanged();
+            }
+            return;
+        }
         if (Math.floorMod(server.getGameTime() + worldPosition.hashCode(), CHECK_INTERVAL) == 0)
         {
             final PondScan pond = scan();
@@ -190,7 +268,7 @@ public final class AlgaePondControllerBlockEntity extends BlockEntity
         if (elapsed == 0) return;
         if (fish != null)
         {
-            advanceFish(server, pond, elapsed);
+            if (debugFishTicks == 0) advanceFish(server, pond, elapsed);
             refreshFishView(pond);
             return;
         }
@@ -318,6 +396,7 @@ public final class AlgaePondControllerBlockEntity extends BlockEntity
     private void clearCulture()
     {
         mode = Mode.IDLE;
+        debugFishTicks = 0;
         fish = null;
         seededWater = PondScan.Water.NONE;
         population.clearGrowth();

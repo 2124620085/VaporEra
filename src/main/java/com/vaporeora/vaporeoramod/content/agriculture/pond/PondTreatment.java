@@ -75,6 +75,13 @@ final class PondTreatment
         return true;
     }
 
+    void debugClean(boolean lowK, PondWaterQuality quality)
+    {
+        remaining = 0;
+        potassium = lowK;
+        apply(Input.NET, quality);
+    }
+
     void apply(Input input, PondWaterQuality quality)
     {
         if (input == Input.NET)

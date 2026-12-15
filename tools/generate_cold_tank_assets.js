@@ -2,6 +2,7 @@
  * Generates cold tank / cold water / ice water placeholder assets.
  * Run from the project root: node tools/generate_cold_tank_assets.js
  */
+const writeBucket = require('./write_bucket');
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
@@ -148,18 +149,6 @@ function frame(p, w, h, x, y, rw, rh, c, t = 1) {
   writePng(path.join(guiTexDir, 'cold_tank.png'), W, H, p);
 }
 
-// Bucket overlays.
-function bucketOverlay(file, color) {
-  const S = 16;
-  const p = makePixels(S, S);
-  rect(p, S, S, 3, 7, 10, 6, color);
-  rect(p, S, S, 4, 6, 8, 1, color);
-  rect(p, S, S, 5, 8, 6, 1, [255, 255, 255, 90]);
-  writePng(path.join(itemTexDir, file), S, S, p);
-}
-
-bucketOverlay('cold_water_bucket_overlay.png', [86, 168, 200, 255]);
-bucketOverlay('ice_water_bucket_overlay.png', [176, 232, 246, 255]);
 
 // Block/item models and the cold tank blockstate are generated from the
 // approved .bbmodel by tools/generate_cold_tank_model.js. Do not write them
@@ -176,13 +165,7 @@ for (const fluid of ['cold_water', 'ice_water']) {
   writeJson(path.join(blockstates, `${fluid}.json`), {
     variants: { '': { model: `vaporeora:block/fluid/${fluid}` } },
   });
-  writeJson(path.join(models, 'item', 'bucket', `${fluid}.json`), {
-    parent: 'minecraft:item/generated',
-    textures: {
-      layer0: 'minecraft:item/bucket',
-      layer1: `vaporeora:item/${fluid}_bucket_overlay`,
-    },
-  });
+  writeBucket(fluid);
 }
 
 console.log('cold tank assets written');

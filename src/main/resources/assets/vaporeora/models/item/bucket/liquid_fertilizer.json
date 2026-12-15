@@ -1,7 +1,5 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "minecraft:item/bucket",
-    "layer1": "vaporeora:item/liquid_fertilizer_bucket_overlay"
-  }
+  "loader": "neoforge:fluid_container",
+  "parent": "neoforge:item/bucket",
+  "fluid": "vaporeora:liquid_fertilizer"
 }

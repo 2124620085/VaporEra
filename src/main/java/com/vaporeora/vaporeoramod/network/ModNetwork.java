@@ -17,7 +17,7 @@ public final class ModNetwork
 
     public static void register(RegisterPayloadHandlersEvent event)
     {
-        final var registrar = event.registrar("1");
+        final var registrar = event.registrar("2");
         registrar.playToClient(CrucibleCompositionPacket.TYPE, CrucibleCompositionPacket.CODEC,
             (payload, context) -> context.enqueueWork(() -> {
                 if (context.player().containerMenu instanceof LargeCrucibleMenu menu && menu.containerId == payload.menuId())

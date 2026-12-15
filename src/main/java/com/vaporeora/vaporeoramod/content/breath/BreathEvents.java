@@ -8,12 +8,10 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDrownEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
@@ -39,7 +37,7 @@ public final class BreathEvents
             return;
         }
 
-        if (player.tickCount % 20 == 0)
+        if (!DiveState.tick(player) && player.tickCount % 20 == 0)
         {
             BreathManager.tick(player);
             PacketDistributor.sendToPlayer(player, BreathStatusPacket.of(player));
@@ -61,18 +59,6 @@ public final class BreathEvents
         {
             // Drowning in water is handled by BreathManager, not vanilla.
             event.setCanceled(true);
-        }
-    }
-
-    @SubscribeEvent
-    public static void onLivingDamage(LivingDamageEvent.Pre event)
-    {
-        if (event.getEntity() instanceof ServerPlayer player
-            && event.getSource().is(DamageTypes.DROWN)
-            && BreathManager.isActiveFor(player))
-        {
-            // Safety net in case another mod posts drowning damage directly.
-            event.setNewDamage(0.0F);
         }
     }
 

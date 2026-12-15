@@ -12,7 +12,8 @@ public enum SmeltingFurnaceStatus
     OUTPUT_FULL,
     RUNNING,
     READY,
-    NO_CRUCIBLE;
+    NO_CRUCIBLE,
+    INCOMPLETE;
 
     public String translationKey()
     {

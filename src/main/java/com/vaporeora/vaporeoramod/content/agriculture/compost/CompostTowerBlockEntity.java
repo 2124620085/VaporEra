@@ -207,7 +207,8 @@ public final class CompostTowerBlockEntity extends BlockEntity implements MenuPr
     @Nullable
     private CompostTowerPowerPort powerPort()
     {
-        return level != null && level.getBlockEntity(worldPosition.above()) instanceof CompostTowerPowerPort port ? port : null;
+        BlockPos portPos = worldPosition.above(getBlockState().getValue(CompostTowerBlock.LARGE) ? 4 : 1);
+        return level != null && level.getBlockEntity(portPos) instanceof CompostTowerPowerPort port ? port : null;
     }
 
     boolean isPowered()
@@ -270,6 +271,7 @@ public final class CompostTowerBlockEntity extends BlockEntity implements MenuPr
         outputTypes = CompostOutput.winners(inventory);
         preparePlan(ambient, powered, outputTypes);
         owner = null;
+        debugFailureTicks = 0;
         batchTicks = plannedBatchTicks;
         water.drain(waterPerBatch(), IFluidHandler.FluidAction.EXECUTE);
         for (int slot = 0; slot < OUTPUT_START; slot++)
@@ -336,9 +338,49 @@ public final class CompostTowerBlockEntity extends BlockEntity implements MenuPr
         return batchTicks > 0 && (progress < batchTicks || crisisIndex < crises.size());
     }
 
+    private boolean checkedPortLayout;
+
+    private void migrateRearPort()
+    {
+        if (checkedPortLayout || !getBlockState().getValue(CompostTowerBlock.LARGE)) return;
+        var front = getBlockState().getValue(CompostTowerBlock.FACING);
+        var rear = worldPosition.relative(front.getOpposite());
+        var top = worldPosition.above(4);
+        if (!level.hasChunkAt(rear)) return;
+        checkedPortLayout = true;
+        int oldIndex = CompostTowerPartBlock.REAR;
+        int newIndex = CompostTowerPartBlock.PORT;
+        var rearBody = CompostTowerBlock.part(oldIndex, front);
+        var newPort = CompostTowerBlock.part(newIndex, front);
+        var topState = level.getBlockState(top);
+        if (topState == newPort || (topState.getBlock() instanceof CompostTowerPartBlock && topState.getValue(CompostTowerPartBlock.PART) == newIndex && topState.getValue(CompostTowerBlock.FACING) == front))
+        {
+            if (topState != newPort) level.setBlock(top, newPort, Block.UPDATE_ALL);
+            var rearState = level.getBlockState(rear);
+            if (rearState.getBlock() instanceof CompostTowerTopBlock && CompostTowerPartBlock.owner(rearState, rear).equals(worldPosition))
+                level.setBlock(rear, rearBody, Block.UPDATE_ALL);
+        }
+    }
+
+    private int debugFailureTicks;
+
+    public String debugFailure(boolean cancel)
+    {
+        if (cancel)
+        {
+            if (debugFailureTicks == 0) return "没有待取消的倒计时";
+            debugFailureTicks = 0;
+            return "已取消强制失败";
+        }
+        if (!isFermenting()) return "请先启动堆肥发酵";
+        if (debugFailureTicks > 0) return "已在倒计时中";
+        debugFailureTicks = 100;
+        return "堆肥将在 5 秒后失败";
+    }
+
     void serverTick()
     {
-        // Existing towers may have a top block saved before the power port existed.
+        migrateRearPort();
         final CompostTowerPowerPort port = powerPort();
         if (port != null)
         {
@@ -346,6 +388,11 @@ public final class CompostTowerBlockEntity extends BlockEntity implements MenuPr
         }
         if (isFermenting())
         {
+            if (debugFailureTicks > 0)
+            {
+                if (--debugFailureTicks == 0) failBatch();
+                return;
+            }
             tickFermentation(Climate.getInstantTemperature(level, worldPosition));
         }
         else if (batchTicks > 0)
@@ -369,7 +416,7 @@ public final class CompostTowerBlockEntity extends BlockEntity implements MenuPr
     private void preparePlan(double ambient, boolean powered, int winners)
     {
         final boolean algae = CompostOutput.hasAlgaeBonus(winners);
-        final int baseTicks = Config.COMPOST_TOWER_BATCH_TICKS.get();
+        final int baseTicks = 10 * 20; // Temporary test duration. Restore Config.COMPOST_TOWER_BATCH_TICKS.get() after testing.
         final int ticks = algae ? Math.max(1, (int) ((3L * baseTicks + 2) / 4)) : baseTicks;
         final int limit = winners == CompostRaw.HARMFUL_ALGAE.bit() ? 0 : algae ? 1 : CompostCrisisState.MAX_CRISIS_COUNT;
         if (!planPrepared || plannedPowered != powered || plannedBatchTicks != ticks || plannedCrisisLimit != limit)
@@ -535,7 +582,8 @@ public final class CompostTowerBlockEntity extends BlockEntity implements MenuPr
             final ItemStack spoiled = new ItemStack(ModItems.ROTTEN_COMPOST.get(), ROTTEN_COMPOST_PER_FAILURE);
             if (!CompostOutput.tryStore(inventory, List.of(spoiled)))
             {
-                final BlockPos dropPos = worldPosition.above(2);
+                final BlockPos dropPos = getBlockState().getValue(CompostTowerBlock.LARGE)
+                    ? worldPosition.relative(getBlockState().getValue(CompostTowerBlock.FACING), 2) : worldPosition.above(2);
                 Containers.dropItemStack(serverLevel, dropPos.getX(), dropPos.getY(), dropPos.getZ(), spoiled);
             }
             CompostRatRaid.schedule(serverLevel, worldPosition);

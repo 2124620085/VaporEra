@@ -1,12 +1,12 @@
 /*
  * Generates placeholder potassium-chain assets:
  *   - item/crude_potash.png, potash.png, potassium_chloride.png
- *   - item/potassium_brine_bucket_overlay.png
  *   - block/potassium_brine_still.png, potassium_brine_flow.png
  *   - item models for the three powders and the brine bucket
  *   - blockstate + fluid model for potassium_brine
  * Run from the project root: node tools/generate_potassium_assets.js
  */
+const writeBucket = require('./write_bucket');
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
@@ -160,14 +160,6 @@ function mound(base, light, dark) {
   saveItem('potassium_chloride', c);
 }
 
-// Brine bucket overlay.
-{
-  const c = canvas();
-  c.rect(5, 6, 6, 6, [228, 222, 210, 255]);
-  c.rect(6, 6, 2, 1, [248, 244, 236, 255]);
-  c.rect(5, 11, 6, 1, [210, 204, 192, 255]);
-  writePng(path.join(texItem, 'potassium_brine_bucket_overlay.png'), 16, 16, c.pixels);
-}
 
 // Fluid still/flow textures (grayscale; the client extension tints them).
 {
@@ -196,10 +188,7 @@ function itemModel(file, layers) {
 itemModel('crude_potash', { layer0: 'vaporeora:item/crude_potash' });
 itemModel('potash', { layer0: 'vaporeora:item/potash' });
 itemModel('potassium_chloride', { layer0: 'vaporeora:item/potassium_chloride' });
-itemModel('bucket/potassium_brine', {
-  layer0: 'minecraft:item/bucket',
-  layer1: 'vaporeora:item/potassium_brine_bucket_overlay',
-});
+writeBucket('potassium_brine');
 
 // Fluid blockstate + model.
 writeJson(path.join(blockstates, 'potassium_brine.json'), {

@@ -5,6 +5,7 @@
  * The textures are grayscale; the fluid tint (dark brown) is applied by
  * IClientFluidTypeExtensions in ClientEvents.
  */
+const writeBucket = require('./write_bucket');
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
@@ -114,32 +115,5 @@ const flow = makePixels(16, 16, (x, y) => {
 writePng(path.join(outDir, 'tar_still.png'), 16, 16, still);
 writePng(path.join(outDir, 'tar_flow.png'), 16, 16, flow);
 
-// Bucket item icon: a simple metal bucket filled with dark tar.
-const bucket = new Uint8Array(16 * 16 * 4);
-function put(x, y, r, g, b, a = 255) {
-  if (x < 0 || y < 0 || x >= 16 || y >= 16) return;
-  const i = (y * 16 + x) * 4;
-  bucket[i] = r;
-  bucket[i + 1] = g;
-  bucket[i + 2] = b;
-  bucket[i + 3] = a;
-}
-function fillRect(x0, y0, x1, y1, r, g, b, a = 255) {
-  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) put(x, y, r, g, b, a);
-}
-// handle
-[[4, 3], [5, 2], [6, 1], [7, 1], [8, 1], [9, 1], [10, 2], [11, 3]].forEach(([x, y]) => put(x, y, 80, 80, 80));
-// body
-fillRect(3, 5, 12, 14, 170, 170, 170);
-fillRect(3, 5, 12, 5, 220, 220, 220);
-fillRect(4, 14, 11, 14, 110, 110, 110);
-// tar fill
-fillRect(4, 7, 11, 13, 38, 24, 12);
-// outline
-fillRect(3, 6, 3, 14, 70, 70, 70);
-fillRect(12, 6, 12, 14, 70, 70, 70);
-
-const itemDir = path.join(root, 'src', 'main', 'resources', 'assets', 'vaporeora', 'textures', 'item', 'bucket');
-writePng(path.join(itemDir, 'tar.png'), 16, 16, bucket);
-
-console.log('Wrote tar_still.png, tar_flow.png and item/bucket/tar.png');
+writeBucket('tar');
+console.log('Wrote tar textures and bucket model.');

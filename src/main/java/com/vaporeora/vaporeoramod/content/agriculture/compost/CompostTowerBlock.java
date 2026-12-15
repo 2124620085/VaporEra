@@ -1,6 +1,8 @@
 package com.vaporeora.vaporeoramod.content.agriculture.compost;
 
 import javax.annotation.Nullable;
+import net.minecraft.network.chat.Component;
+import static com.vaporeora.vaporeoramod.content.agriculture.compost.CompostTowerPartBlock.*;
 
 import com.mojang.serialization.MapCodec;
 import com.vaporeora.vaporeoramod.content.agriculture.niter.FluidContainerHelper;
@@ -42,12 +44,13 @@ public final class CompostTowerBlock extends BaseEntityBlock
 {
     public static final MapCodec<CompostTowerBlock> CODEC = simpleCodec(CompostTowerBlock::new);
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    public static final BooleanProperty LARGE = BooleanProperty.create("large");
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
     public CompostTowerBlock(Properties properties)
     {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(LIT, false));
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(LIT, false).setValue(LARGE, false));
     }
 
     @Override
@@ -59,7 +62,7 @@ public final class CompostTowerBlock extends BaseEntityBlock
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder)
     {
-        builder.add(FACING, LIT);
+        builder.add(FACING, LIT, LARGE);
     }
 
     @Override
@@ -67,20 +70,44 @@ public final class CompostTowerBlock extends BaseEntityBlock
     public BlockState getStateForPlacement(BlockPlaceContext context)
     {
         final Level level = context.getLevel();
-        final BlockPos above = context.getClickedPos().above();
-        if (!level.isInWorldBounds(above) || !level.getBlockState(above).canBeReplaced(context))
+        final Direction front = context.getHorizontalDirection().getOpposite();
+        for (int i = 0; i < LEGACY; i++)
         {
-            return null;
+            BlockPos target = context.getClickedPos().offset(offset(i, front));
+            if (!level.isInWorldBounds(target) || !level.getWorldBorder().isWithinBounds(target)
+                || !(i == CORE ? level.getBlockState(target).canBeReplaced(context) : level.getBlockState(target).canBeReplaced())
+                || (context.getPlayer() != null && !level.mayInteract(context.getPlayer(), target))
+                || (i != CORE && !level.isUnobstructed(part(i, front), target, net.minecraft.world.phys.shapes.CollisionContext.empty())))
+            {
+                if (!level.isClientSide && context.getPlayer() != null)
+                    context.getPlayer().displayClientMessage(Component.translatable("message.vaporeora.compost_space"), true);
+                return null;
+            }
         }
-        return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
+        return defaultBlockState().setValue(FACING, front).setValue(LARGE, true);
+    }
+
+    static BlockState part(int index, Direction front)
+    {
+        Block block = index == PORT ? ModBlocks.COMPOST_TOWER_TOP.get() : ModBlocks.COMPOST_TOWER_PART.get();
+        return block.defaultBlockState().setValue(PART, index).setValue(FACING, front);
     }
 
     @Override
     public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack)
     {
-        if (!level.isClientSide)
+        if (level.isClientSide) return;
+        Direction front = state.getValue(FACING);
+        for (int i = 0; i < LEGACY; i++)
         {
-            level.setBlock(pos.above(), ModBlocks.COMPOST_TOWER_TOP.get().defaultBlockState(), Block.UPDATE_ALL);
+            if (i == CORE) continue;
+            BlockPos target = pos.offset(offset(i, front));
+            if (!level.getBlockState(pos).is(this)) return;
+            if (!level.getBlockState(target).canBeReplaced() || !level.setBlock(target, part(i, front), Block.UPDATE_ALL))
+            {
+                level.destroyBlock(pos, !(placer instanceof Player player && player.isCreative()));
+                return;
+            }
         }
     }
 
@@ -107,6 +134,14 @@ public final class CompostTowerBlock extends BaseEntityBlock
     {
         if (!state.getValue(LIT) || random.nextInt(3) != 0)
         {
+            return;
+        }
+        if (state.getValue(LARGE))
+        {
+            Direction front = state.getValue(FACING);
+            Direction right = front.getClockWise();
+            level.addParticle(ParticleTypes.CLOUD, pos.getX() + 0.5 + right.getStepX() * 1.24 - front.getStepX() * 0.66,
+                pos.getY() + 3.56, pos.getZ() + 0.5 + right.getStepZ() * 1.24 - front.getStepZ() * 0.66, 0, 0.045, 0);
             return;
         }
         final Direction side = Direction.Plane.HORIZONTAL.getRandomDirection(random);
@@ -200,9 +235,15 @@ public final class CompostTowerBlock extends BaseEntityBlock
             {
                 tower.dropContents();
             }
-            if (level.getBlockState(pos.above()).is(ModBlocks.COMPOST_TOWER_TOP.get()))
+            Direction front = state.getValue(FACING);
+            boolean large = state.getValue(LARGE);
+            for (int i = large ? 0 : LEGACY; i <= (large ? LEGACY - 1 : LEGACY); i++)
             {
-                level.removeBlock(pos.above(), false);
+                if (i == CORE) continue;
+                BlockPos target = pos.offset(offset(i, front));
+                BlockState other = level.getBlockState(target);
+                if (other.getBlock() instanceof CompostTowerPartBlock && owner(other, target).equals(pos))
+                    level.removeBlock(target, false);
             }
         }
         super.onRemove(state, level, pos, replacement, movedByPiston);

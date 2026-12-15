@@ -2,13 +2,13 @@
  * Generates the blood fluid assets:
  *   - textures/block/blood_still.png (grayscale, tinted red by ClientEvents)
  *   - textures/block/blood_flow.png  (grayscale, tinted red by ClientEvents)
- *   - textures/item/blood_bucket_overlay.png
  *   - models/item/bucket/blood.json
  *   - blockstates/blood.json
  *   - models/block/fluid/blood.json
  *
  * Run from the project root: node tools/generate_blood_assets.js
  */
+const writeBucket = require('./write_bucket');
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
@@ -16,7 +16,6 @@ const zlib = require('zlib');
 const root = path.resolve(__dirname, '..');
 const assets = path.join(root, 'src', 'main', 'resources', 'assets', 'vaporeora');
 const texBlock = path.join(assets, 'textures', 'block');
-const texItem = path.join(assets, 'textures', 'item');
 const models = path.join(assets, 'models');
 const blockstates = path.join(assets, 'blockstates');
 
@@ -117,26 +116,7 @@ for (let x = 1; x < 16; x += 4) {
 }
 writePng(path.join(texBlock, 'blood_flow.png'), SIZE, SIZE, flow);
 
-// Bucket overlay is drawn in real red because item models are not tinted.
-const bucket = Buffer.alloc(SIZE * SIZE * 4);
-const fill = [150, 26, 26, 255];
-const light = [196, 62, 62, 255];
-for (let y = 6; y < 12; y++) {
-  for (let x = 5; x < 11; x++) {
-    bucket.set(fill, (y * SIZE + x) * 4);
-  }
-}
-for (let x = 6; x < 8; x++) bucket.set(light, (6 * SIZE + x) * 4);
-for (let x = 5; x < 11; x++) bucket.set(fill, (11 * SIZE + x) * 4);
-writePng(path.join(texItem, 'blood_bucket_overlay.png'), SIZE, SIZE, bucket);
-
-writeJson(path.join(models, 'item', 'bucket', 'blood.json'), {
-  parent: 'minecraft:item/generated',
-  textures: {
-    layer0: 'minecraft:item/bucket',
-    layer1: 'vaporeora:item/blood_bucket_overlay',
-  },
-});
+writeBucket('blood');
 
 writeJson(path.join(blockstates, 'blood.json'), {
   variants: {

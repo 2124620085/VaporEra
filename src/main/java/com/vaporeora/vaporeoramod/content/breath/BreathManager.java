@@ -12,6 +12,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -77,8 +78,7 @@ public final class BreathManager
         // matters below that line and for respirator refills.
         final boolean normalAir = inTent
             ? tentBand == BreathEnvironment.SAFE
-            : (!inFume && !player.isUnderWater()
-                && (freshAir || player.getY() >= Config.OXYGEN_THIN_START_Y.get()));
+            : (!inFume && (freshAir || player.getY() >= Config.OXYGEN_THIN_START_Y.get()));
         final float lowDrain = Config.OXYGEN_LOW_DRAIN_PER_SECOND.get().floatValue();
         final float anoxicDrain = Config.OXYGEN_ANOXIC_DRAIN_PER_SECOND.get().floatValue();
 
@@ -91,21 +91,13 @@ public final class BreathManager
         else
         {
             float outsideDrain = normalAir ? 0.0F : baseDrainPerSecond(player.getY());
-            if (player.isUnderWater())
-            {
-                // Match vanilla's 15-second air bar: the reserve drains at a
-                // fixed fraction per second, independent of depth.
-                final double seconds = Math.max(1.0, Config.OXYGEN_UNDERWATER_SECONDS.get());
-                outsideDrain = (float) (max / seconds);
-            }
-            else if (outsideDrain > 0.0F && Config.OXYGEN_ENCLOSURE_ENABLED.get())
+            if (outsideDrain > 0.0F && Config.OXYGEN_ENCLOSURE_ENABLED.get())
             {
                 outsideDrain *= enclosureMultiplier(player);
             }
             if (inFume)
             {
-                // Toxic smoke is an anoxic pocket even if the player is also
-                // underwater or ventilated.
+                // Toxic smoke is an anoxic pocket even with ventilation.
                 outsideDrain = Math.max(outsideDrain, anoxicDrain);
             }
             drain = outsideDrain;
@@ -290,7 +282,7 @@ public final class BreathManager
 
     public static boolean isFreshAir(ServerPlayer player)
     {
-        if (player.isUnderWater())
+        if (player.isEyeInFluid(FluidTags.WATER))
         {
             return false;
         }
@@ -299,7 +291,7 @@ public final class BreathManager
             return false;
         }
         if (Config.OXYGEN_OPEN_SKY_IS_SAFE.get()
-            && player.level().canSeeSky(player.blockPosition()))
+            && player.level().canSeeSky(BlockPos.containing(player.getEyePosition())))
         {
             return true;
         }
@@ -322,7 +314,7 @@ public final class BreathManager
         {
             return tent.getBand() == BreathEnvironment.SAFE;
         }
-        if (ToxinExposureManager.isInFume(player) || player.isUnderWater())
+        if (ToxinExposureManager.isInFume(player) || player.isEyeInFluid(FluidTags.WATER))
         {
             return false;
         }
@@ -403,7 +395,7 @@ public final class BreathManager
      * inventory and offhand are scanned; a respirator inside a container does
      * not recharge until it is taken out into the inventory.
      */
-    private static void refillUnequippedRespirators(ServerPlayer player, boolean freshAir)
+    static void refillUnequippedRespirators(ServerPlayer player, boolean freshAir)
     {
         if (!freshAir)
         {
@@ -449,11 +441,6 @@ public final class BreathManager
         if (percent < (float) (double) Config.OXYGEN_CRITICAL_PERCENT.get())
         {
             addEffect(player, MobEffects.MOVEMENT_SLOWDOWN, 60, 0);
-            if (player.tickCount % 80 == 0)
-            {
-                addEffect(player, MobEffects.CONFUSION, 40, 0);
-                addEffect(player, MobEffects.BLINDNESS, 40, 0);
-            }
         }
     }
 
@@ -465,7 +452,6 @@ public final class BreathManager
             data.setGraceUntil(now + Config.OXYGEN_SUFFOCATION_GRACE_TICKS.get());
         }
 
-        addEffect(player, MobEffects.BLINDNESS, 60, 0);
         addEffect(player, MobEffects.MOVEMENT_SLOWDOWN, 60, 1);
 
         if (now < data.getGraceUntil())
@@ -537,6 +523,7 @@ public final class BreathManager
 
     public static void onRespawn(ServerPlayer player)
     {
+        clear(player.getUUID());
         final float max = Config.BREATH_MAX.get();
         BreathData.get(player).reset(max,
             player.level().getGameTime() + Config.OXYGEN_RESPAWN_GRACE_TICKS.get());
@@ -544,6 +531,7 @@ public final class BreathManager
 
     public static void onDimensionChanged(ServerPlayer player)
     {
+        clear(player.getUUID());
         BreathData.get(player).setGraceUntil(
             player.level().getGameTime() + Config.OXYGEN_LOGIN_GRACE_TICKS.get());
         BreathData.get(player).setLastEnvironment(-1);
@@ -551,12 +539,14 @@ public final class BreathManager
 
     public static void clear(UUID playerId)
     {
+        DiveState.clear(playerId);
         FRESH_AIR_UNTIL.remove(playerId);
         LAST_CONSUME.remove(playerId);
     }
 
     public static void clearAll()
     {
+        DiveState.clearAll();
         FRESH_AIR_UNTIL.clear();
         LAST_CONSUME.clear();
     }

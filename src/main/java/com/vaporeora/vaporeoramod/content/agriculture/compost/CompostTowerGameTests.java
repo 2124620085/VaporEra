@@ -51,10 +51,25 @@ public final class CompostTowerGameTests
         helper.assertTrue(!placeItem(helper, player), "Tower must reject obstructed headroom");
         helper.assertBlockPresent(Blocks.AIR, BASE);
         helper.setBlock(BASE.above(), Blocks.AIR);
+        BlockPos corner = BASE.offset(1, 4, 1);
+        helper.setBlock(corner, Blocks.STONE);
+        helper.assertTrue(!placeItem(helper, player), "Occupied upper corner must prevent placement");
+        helper.assertBlockPresent(Blocks.AIR, BASE);
+        helper.setBlock(corner, Blocks.AIR);
         final CompostTowerBlockEntity tower = placeTower(helper, player);
         tower.inventory().insertItem(CompostTowerBlockEntity.RAW_START, new ItemStack(ModItems.FISH_MEAL.get()), false);
 
-        helper.getLevel().destroyBlock(helper.absolutePos(BASE.above()), true);
+        for (BlockPos cell : BlockPos.betweenClosed(BASE.offset(-1, 0, -1), corner))
+        {
+            if (cell.equals(BASE)) continue;
+            BlockPos absolute = helper.absolutePos(cell);
+            var state = helper.getLevel().getBlockState(absolute);
+            helper.assertTrue(state.getBlock() instanceof CompostTowerPartBlock &&
+                CompostTowerPartBlock.owner(state, absolute).equals(helper.absolutePos(BASE)), "Invalid part at " + cell);
+        }
+        helper.getLevel().destroyBlock(helper.absolutePos(corner), true);
+        for (BlockPos cell : BlockPos.betweenClosed(BASE.offset(-1, 0, -1), corner))
+            helper.assertBlockPresent(Blocks.AIR, cell);
         helper.assertBlockPresent(Blocks.AIR, BASE);
         helper.assertBlockPresent(Blocks.AIR, BASE.above());
         helper.assertItemEntityCountIs(ModItems.COMPOST_TOWER.get(), BASE, 2, 1);
@@ -360,7 +375,7 @@ public final class CompostTowerGameTests
             helper.assertTrue(stored.is(ModItems.CURED_COMPOST.get()) && stored.getCount() == 1,
                 "A failed batch must preserve existing output when all slots are occupied");
         }
-        helper.assertItemEntityCountIs(ModItems.ROTTEN_COMPOST.get(), BASE.above(2), 2, 3);
+        helper.assertItemEntityCountIs(ModItems.ROTTEN_COMPOST.get(), BASE.north(2), 2, 3);
         helper.succeed();
     }
 
@@ -418,7 +433,7 @@ public final class CompostTowerGameTests
     {
         final CompostTowerBlockEntity tower = placeTower(helper, helper.makeMockPlayer(GameType.SURVIVAL));
         final var level = helper.getLevel();
-        final var portPos = BASE.above();
+        final var portPos = BASE.above(4);
         final var axlePos = portPos.above();
         final var axle = TFCBlocks.WOODS.get(Wood.OAK).get(Wood.BlockType.AXLE).get();
         final var network = RotationNetworkManager.get(level);
@@ -432,7 +447,7 @@ public final class CompostTowerGameTests
         helper.startSequence()
             .thenIdle(2)
             .thenExecute(() -> {
-                helper.assertTrue(!tower.isPowered(), "A horizontal axle over the top must not connect");
+                helper.assertTrue(!tower.isPowered(), "A horizontal top axle must not connect");
                 helper.setBlock(axlePos, Blocks.AIR);
                 helper.setBlock(axlePos, axle.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y));
             })
@@ -455,6 +470,9 @@ public final class CompostTowerGameTests
     {
         final var level = helper.getLevel();
         helper.assertTrue(tower.isPowered(), "A rotating vertical TFC axle must power the tower");
+        CompostTowerPowerPort port = helper.getBlockEntity(portPos);
+        helper.assertTrue(port.hasShaftModel() && Math.abs(Math.sin(port.shaftAngle(1) - port.shaftAngle(0))) > 0.04,
+            "Shaft angle must interpolate with axle speed");
 
         final int turnInterval = Config.COMPOST_TOWER_POWER_TURN_INTERVAL.get();
         loadBed(tower);
@@ -522,7 +540,9 @@ public final class CompostTowerGameTests
                 && powered.getDouble("Progress") == slow.getDouble("Progress") + 2,
             "Fast reversed rotation must double both rates and preserve fractional progress after reload");
 
+        float beforeDisconnect = port.shaftAngle(0.5f);
         helper.setBlock(axlePos, Blocks.AIR);
+        helper.assertTrue(port.shaftAngle(1) == beforeDisconnect, "Shaft must hold position after disconnect");
         helper.assertTrue(!tower.isPowered(), "Breaking the shaft must disconnect immediately");
         tower.tickFermentation(30);
         final var stopped = fermentation(helper, tower);
@@ -586,8 +606,74 @@ public final class CompostTowerGameTests
         }
     }
 
+    @GameTest(template = "compost_tower_test")
+    public static void orientationsAndLegacyTower(GameTestHelper helper)
+    {
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        helper.setBlock(BASE.below(), Blocks.STONE);
+        var level = helper.getLevel();
+        for (Direction back : Direction.Plane.HORIZONTAL)
+        {
+            helper.assertTrue(placeItem(helper, player, back.toYRot()), "Placement failed for " + back);
+            helper.assertBlockPresent(ModBlocks.COMPOST_TOWER_TOP.get(), BASE.above(4));
+            helper.assertBlockPresent(ModBlocks.COMPOST_TOWER_PART.get(), BASE.relative(back));
+            Direction left = back.getClockWise();
+            BlockPos corner = helper.absolutePos(BASE.relative(back).relative(left));
+            for (int y = 0; y < 5; y++)
+            {
+                BlockPos rung = corner.above(y);
+                player.setPos(rung.getX() + 0.5 + (back.getStepX() + left.getStepX()) * 0.16,
+                    rung.getY(), rung.getZ() + 0.5 + (back.getStepZ() + left.getStepZ()) * 0.16);
+                helper.assertTrue(level.noCollision(player), "Ladder obstructed at " + rung);
+                helper.assertTrue(player.onClimbable() == (y < 4), "Wrong ladder height at " + rung);
+                BlockPos wall = rung.relative(left.getOpposite());
+                helper.assertTrue(!level.getBlockState(wall).isLadder(level, wall, player), "Rear wall climbable");
+            }
+            var side = helper.absolutePos(BASE.relative(back.getClockWise()));
+            CompostTowerBlockEntity tower = helper.getBlockEntity(BASE);
+            helper.assertTrue(level.getCapability(Capabilities.FluidHandler.BLOCK, side, back.getClockWise())
+                == tower.waterTank(), "Outer water connection must share the core tank");
+            level.destroyBlock(helper.absolutePos(BASE), false);
+        }
+        helper.setBlock(BASE, ModBlocks.COMPOST_TOWER.get());
+        helper.setBlock(BASE.above(), ModBlocks.COMPOST_TOWER_TOP.get());
+        helper.setBlock(BASE.east(), Blocks.STONE);
+        helper.assertTrue(level.getBlockEntity(helper.absolutePos(BASE.above())) instanceof CompostTowerPowerPort,
+            "Legacy upper port missing");
+        level.destroyBlock(helper.absolutePos(BASE.above()), false);
+        helper.assertBlockPresent(Blocks.AIR, BASE);
+        helper.assertBlockPresent(Blocks.STONE, BASE.east());
+        helper.succeed();
+    }
+
+    @GameTest(template = "compost_tower_test")
+    public static void migrateCompostPort(GameTestHelper helper)
+    {
+        var tower = placeTower(helper, helper.makeMockPlayer(GameType.SURVIVAL));
+        var top = BASE.above(4);
+        var rear = BASE.south();
+        helper.setBlock(top, ModBlocks.COMPOST_TOWER_PART.get().defaultBlockState()
+            .setValue(CompostTowerPartBlock.PART, CompostTowerPartBlock.PORT));
+        helper.setBlock(rear, ModBlocks.COMPOST_TOWER_TOP.get().defaultBlockState()
+            .setValue(CompostTowerPartBlock.PART, CompostTowerPartBlock.REAR));
+        tower.serverTick();
+        helper.assertBlockPresent(ModBlocks.COMPOST_TOWER_TOP.get(), top);
+        helper.assertBlockPresent(ModBlocks.COMPOST_TOWER_PART.get(), rear);
+        helper.assertTrue(helper.getLevel().getBlockEntity(helper.absolutePos(BASE)) == tower,
+            "Port migration must keep the original controller");
+        helper.assertTrue(helper.getLevel().getBlockEntity(helper.absolutePos(rear)) == null,
+            "Rear port must not survive migration");
+        helper.succeed();
+    }
+
     private static boolean placeItem(GameTestHelper helper, Player player)
     {
+        return placeItem(helper, player, 0);
+    }
+
+    private static boolean placeItem(GameTestHelper helper, Player player, float yaw)
+    {
+        player.setYRot(yaw);
         final BlockPos floor = helper.absolutePos(BASE.below());
         final ItemStack held = new ItemStack(ModItems.COMPOST_TOWER.get());
         player.setItemInHand(InteractionHand.MAIN_HAND, held);
@@ -601,7 +687,7 @@ public final class CompostTowerGameTests
         helper.setBlock(BASE.below(), Blocks.STONE);
         helper.assertTrue(placeItem(helper, player), "Tower item could not be placed");
         helper.assertBlockPresent(ModBlocks.COMPOST_TOWER.get(), BASE);
-        helper.assertBlockPresent(ModBlocks.COMPOST_TOWER_TOP.get(), BASE.above());
+        helper.assertBlockPresent(ModBlocks.COMPOST_TOWER_PART.get(), BASE.above());
         return helper.getBlockEntity(BASE);
     }
 }

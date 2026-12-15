@@ -15,25 +15,47 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 public enum FurnaceFootprint
 {
-    // Model bounds relative to the core block in 1/16ths, for a north-facing furnace.
-    CONVERTING(-16, -5, 32, 32, 21),
-    SMELTING(-11, -17, 32, 44, 32);
+    CONVERTING(3), SMELTING(4);
 
     private final Map<BlockPos, VoxelShape> cells = new HashMap<>();
 
-    FurnaceFootprint(int minX, int minZ, int maxX, int maxY, int maxZ)
+    FurnaceFootprint(int height)
     {
-        for (int y = 0; y * 16 < maxY; y++)
+        for (int y = 0; y < height; y++)
+        for (int x = -1; x <= 1; x++)
+        for (int z = -1; z <= 1; z++)
         {
-            for (int x = Math.floorDiv(minX, 16); x * 16 < maxX; x++)
+            // Local coordinates in sixteenths. Keep the full placement envelope,
+            // but only collide with the actual deck, housing and flue.
+            int width, depth, top = 16;
+            if (height == 3)
             {
-                for (int z = Math.floorDiv(minZ, 16); z * 16 < maxZ; z++)
-                {
-                    cells.put(new BlockPos(x, y, z), Block.box(
-                        Math.max(0, minX - x * 16), 0, Math.max(0, minZ - z * 16),
-                        Math.min(16, maxX - x * 16), Math.min(16, maxY - y * 16), Math.min(16, maxZ - z * 16)));
-                }
+                if (y == 2 && z != 0) { cells.put(new BlockPos(x,y,z), Shapes.empty()); continue; }
+                width = y == 0 ? 24 : y == 1 ? 23 : x == 0 ? 6 : 18;
+                depth = y == 0 ? 24 : y == 1 ? 12 : 4;
+                if (y == 0 && z != 0 && x != 0) top = 6;
+                if (y == 2 && x != 0) top = 2;
             }
+            else
+            {
+                width = y == 0 ? 19 : y == 1 ? 14 : y == 2 ? 12 : 17;
+                depth = width;
+            }
+            // West ladder face at x=6; keep a continuous approach up to the deck at y=58.
+            if (height == 4)
+            {
+                if (x == -1 && z == 0)
+                {
+                    cells.put(new BlockPos(x,y,z), Block.box(6,0,0,16,y == 3 ? 10 : 16,16));
+                    continue;
+                }
+                if (y == 3) top = x == 0 && z == 0 ? 12 : 10;
+            }
+            int minZ = height == 4 && y == 0 && x == 0 ? -16 : 8 - depth;
+            int maxX = height == 4 && y == 0 && z == 0 ? 32 : 8 + width;
+            cells.put(new BlockPos(x, y, z), Block.box(
+                Math.max(0, 8 - width - x * 16), 0, Math.max(0, minZ - z * 16),
+                Math.min(16, maxX - x * 16), top, Math.min(16, 8 + depth - z * 16)));
         }
     }
 
@@ -64,9 +86,24 @@ public enum FurnaceFootprint
         return true;
     }
 
+    public boolean isComplete(Level level, BlockPos core)
+    {
+        Block top = this == SMELTING ? ModBlocks.SMELTING_FURNACE_TOP.get() : ModBlocks.CONVERTING_FURNACE_TOP.get();
+        if (!level.getBlockState(core.above()).is(top)) return false;
+        // Both envelopes are square, so rotation changes shapes but not occupied positions.
+        for (BlockPos offset : cells.keySet())
+        {
+            if (!isExtension(offset)) continue;
+            BlockPos pos = core.offset(offset);
+            if (!level.hasChunkAt(pos) || !FurnaceExtensionBlock.belongsTo(level.getBlockState(pos), pos, core)) return false;
+        }
+        return true;
+    }
+
     public void fillFreeCells(Level level, BlockPos core, BlockState state)
     {
         Direction facing = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
+        if (this == SMELTING) clearOldSpout(level, core, facing);
         for (BlockPos offset : cells.keySet())
         {
             if (!isExtension(offset)) continue;
@@ -81,14 +118,32 @@ public enum FurnaceFootprint
         }
     }
 
+    private static void clearOldSpout(Level level, BlockPos core, Direction facing)
+    {
+        for (int y = 0; y < 3; y++)
+        for (int x = -1; x <= 1; x++)
+        {
+            BlockPos pos = core.relative(facing, 2).relative(facing.getClockWise(), x).above(y);
+            if (level.hasChunkAt(pos) && FurnaceExtensionBlock.belongsTo(level.getBlockState(pos), pos, core))
+                level.removeBlock(pos, false);
+        }
+    }
+
+    boolean contains(BlockPos offset)
+    {
+        return cells.containsKey(offset);
+    }
+
     private boolean isUnobstructed(Level level, BlockPos pos, BlockPos offset, Direction facing)
     {
-        return level.isUnobstructed(null, shape(offset, facing).move(pos.getX(), pos.getY(), pos.getZ()));
+        VoxelShape bounds = shape(offset, facing);
+        return bounds.isEmpty() || level.isUnobstructed(null, bounds.move(pos.getX(), pos.getY(), pos.getZ()));
     }
 
     public void removeExtensions(Level level, BlockPos core, BlockState state)
     {
         Direction facing = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
+        if (this == SMELTING) clearOldSpout(level, core, facing);
         for (BlockPos offset : cells.keySet())
         {
             if (!isExtension(offset)) continue;
@@ -104,7 +159,7 @@ public enum FurnaceFootprint
     {
         Direction inverse = facing == Direction.EAST ? Direction.WEST : facing == Direction.WEST ? Direction.EAST : facing;
         VoxelShape northShape = cells.get(turn(offset, inverse));
-        if (northShape == null) return Shapes.empty();
+        if (northShape == null || northShape.isEmpty()) return Shapes.empty();
         var box = northShape.bounds();
         return switch (facing)
         {

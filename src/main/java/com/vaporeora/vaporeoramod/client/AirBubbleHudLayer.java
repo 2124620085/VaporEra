@@ -29,7 +29,7 @@ public final class AirBubbleHudLayer implements LayeredDraw.Layer
         {
             return;
         }
-        if (!minecraft.player.isEyeInFluid(FluidTags.WATER))
+        if (!minecraft.player.isEyeInFluid(FluidTags.WATER) && !ClientBreathStatus.diving())
         {
             return;
         }
@@ -44,7 +44,7 @@ public final class AirBubbleHudLayer implements LayeredDraw.Layer
         final int right = graphics.guiWidth() / 2 + 91;
         final int left = right - 81;
         final int y = graphics.guiHeight() - minecraft.gui.rightHeight;
-        final int full = Mth.ceil((oxygen - 2) * 10.0 / max);
+        final int full = Mth.ceil((oxygen - max / 150.0) * 10.0 / max);
         final int total = Mth.ceil(oxygen * 10.0 / max);
 
         RenderSystem.enableBlend();

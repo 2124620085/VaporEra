@@ -1,11 +1,12 @@
 /*
  * Generates placeholder niter-field assets:
  *   - block/loam.png, niter_overlay_0..3.png, rich_nitrate_soil.png, niter_pile.png
- *   - item/niter_soil.png, manure.png, bucket/urine|niter_liquor overlays
+ *   - item/niter_soil.png, manure.png
  *   - fluid still/flow textures
  *   - blockstates/models for niter_pile, niter_field, rich_nitrate_soil, fluids
  * Run from the project root: node tools/generate_niter_assets.js
  */
+const writeBucket = require('./write_bucket');
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
@@ -98,8 +99,6 @@ const FLUID_LIGHT = [238, 238, 238, 255];
 const FLUID_DARK = [204, 204, 204, 255];
 const BUCKET_YELLOW = [214, 196, 104, 255];
 const BUCKET_YELLOW_LIGHT = [238, 224, 142, 255];
-const BUCKET_GRAY = [186, 182, 168, 255];
-const BUCKET_GRAY_LIGHT = [216, 212, 198, 255];
 
 function lcg(seed) {
   let s = seed >>> 0;
@@ -241,16 +240,6 @@ for (let level = 0; level <= 3; level++) {
   saveItem('niter_mix', c);
 }
 
-// Bucket overlays.
-function bucketOverlay(file, fill, light) {
-  const c = canvas();
-  c.rect(5, 6, 6, 6, fill);
-  c.rect(6, 6, 2, 1, light);
-  c.rect(5, 11, 6, 1, fill);
-  writePng(path.join(texItem, `${file}.png`), 16, 16, c.pixels);
-}
-bucketOverlay('urine_bucket_overlay', BUCKET_YELLOW, BUCKET_YELLOW_LIGHT);
-bucketOverlay('niter_liquor_bucket_overlay', BUCKET_GRAY, BUCKET_GRAY_LIGHT);
 
 // Fluid still/flow textures (grayscale; the client extension tints them).
 function fluidTextures(name) {
@@ -285,14 +274,8 @@ function itemModel(file, layers) {
 itemModel('niter_soil', { layer0: 'vaporeora:item/niter_soil' });
 itemModel('niter_mix', { layer0: 'vaporeora:item/niter_mix' });
 itemModel('manure', { layer0: 'vaporeora:item/manure' });
-itemModel('bucket/urine', {
-  layer0: 'minecraft:item/bucket',
-  layer1: 'vaporeora:item/urine_bucket_overlay',
-});
-itemModel('bucket/niter_liquor', {
-  layer0: 'minecraft:item/bucket',
-  layer1: 'vaporeora:item/niter_liquor_bucket_overlay',
-});
+writeBucket('urine');
+writeBucket('niter_liquor');
 
 // Block model helpers.
 function cubeModel(file, texture, height = 16) {

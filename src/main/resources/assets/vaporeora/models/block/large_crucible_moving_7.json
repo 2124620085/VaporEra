@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:obj",
+  "model": "vaporeora:models/block/large_crucible_moving_7.obj",
+  "automatic_culling": false,
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "vaporeora:block/large_crucible_palette"
+  }
+}

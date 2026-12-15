@@ -1,6 +1,7 @@
 package com.vaporeora.vaporeoramod.content;
 
 import com.vaporeora.vaporeoramod.registry.ModBlocks;
+import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -26,7 +27,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class FurnaceExtensionBlock extends Block
 {
     private static final IntegerProperty X_OFFSET = IntegerProperty.create("x_offset", 0, 4);
-    private static final IntegerProperty Y_OFFSET = IntegerProperty.create("y_offset", 0, 2);
+    private static final IntegerProperty Y_OFFSET = IntegerProperty.create("y_offset", 0, 3);
     private static final IntegerProperty Z_OFFSET = IntegerProperty.create("z_offset", 0, 4);
 
     public FurnaceExtensionBlock(Properties properties)
@@ -57,6 +58,18 @@ public class FurnaceExtensionBlock extends Block
     static boolean belongsTo(BlockState state, BlockPos pos, BlockPos core)
     {
         return state.is(ModBlocks.FURNACE_EXTENSION.get()) && corePos(state, pos).equals(core);
+    }
+
+    @Override
+    public boolean isLadder(BlockState state, net.minecraft.world.level.LevelReader level, BlockPos pos,
+                            net.minecraft.world.entity.LivingEntity entity)
+    {
+        BlockPos core = corePos(state, pos);
+        if (!level.hasChunkAt(core)) return false;
+        BlockState controller = level.getBlockState(core);
+        if (FurnaceFootprint.of(controller) != FurnaceFootprint.SMELTING) return false;
+        Direction side = controller.getValue(BlockStateProperties.HORIZONTAL_FACING).getCounterClockWise();
+        return core.relative(side).above(state.getValue(Y_OFFSET)).equals(pos) && state.getValue(Y_OFFSET) < 4;
     }
 
     @Override
@@ -118,7 +131,9 @@ public class FurnaceExtensionBlock extends Block
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random)
     {
         BlockPos core = corePos(state, pos);
-        if (level.hasChunkAt(core) && getShape(state, level, pos, CollisionContext.empty()).isEmpty())
+        if (!level.hasChunkAt(core)) return;
+        FurnaceFootprint footprint = FurnaceFootprint.of(level.getBlockState(core));
+        if (footprint == null || !footprint.contains(pos.subtract(core)))
         {
             level.removeBlock(pos, false);
         }

@@ -13,7 +13,7 @@ import net.neoforged.neoforge.items.SlotItemHandler;
 
 public class ConvertingFurnaceMenu extends AbstractContainerMenu
 {
-    private static final int DATA_COUNT = 5;
+    private static final int DATA_COUNT = 6;
 
     private final ConvertingFurnaceBlockEntity furnace;
     private final BlockPos pos;
@@ -26,7 +26,7 @@ public class ConvertingFurnaceMenu extends AbstractContainerMenu
         this.furnace = furnace;
         this.pos = furnace.getBlockPos();
 
-        addSlot(new SlotItemHandler(furnace.getInventory(), ConvertingFurnaceBlockEntity.SLOT_INPUT, 26, 18)
+        addSlot(new SlotItemHandler(furnace.getInventory(), ConvertingFurnaceBlockEntity.SLOT_INPUT, 47, 40)
         {
             @Override
             public boolean mayPlace(ItemStack stack)
@@ -34,7 +34,7 @@ public class ConvertingFurnaceMenu extends AbstractContainerMenu
                 return furnace.isInputValid(stack);
             }
         });
-        addSlot(new SlotItemHandler(furnace.getInventory(), ConvertingFurnaceBlockEntity.SLOT_FLUX, 26, 40)
+        addSlot(new SlotItemHandler(furnace.getInventory(), ConvertingFurnaceBlockEntity.SLOT_FLUX, 47, 74)
         {
             @Override
             public boolean mayPlace(ItemStack stack)
@@ -42,7 +42,7 @@ public class ConvertingFurnaceMenu extends AbstractContainerMenu
                 return furnace.isFluxValid(stack);
             }
         });
-        addSlot(new SlotItemHandler(furnace.getInventory(), ConvertingFurnaceBlockEntity.SLOT_RESULT, 110, 18)
+        addSlot(new SlotItemHandler(furnace.getInventory(), ConvertingFurnaceBlockEntity.SLOT_RESULT, 225, 40)
         {
             @Override
             public boolean mayPlace(ItemStack stack)
@@ -50,7 +50,7 @@ public class ConvertingFurnaceMenu extends AbstractContainerMenu
                 return false;
             }
         });
-        addSlot(new SlotItemHandler(furnace.getInventory(), ConvertingFurnaceBlockEntity.SLOT_SLAG, 110, 40)
+        addSlot(new SlotItemHandler(furnace.getInventory(), ConvertingFurnaceBlockEntity.SLOT_SLAG, 225, 74)
         {
             @Override
             public boolean mayPlace(ItemStack stack)
@@ -63,12 +63,12 @@ public class ConvertingFurnaceMenu extends AbstractContainerMenu
         {
             for (int col = 0; col < 9; col++)
             {
-                addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 94 + row * 18));
+                addSlot(new Slot(playerInventory, col + row * 9 + 9, 64 + col * 18, 150 + row * 18));
             }
         }
         for (int col = 0; col < 9; col++)
         {
-            addSlot(new Slot(playerInventory, col, 8 + col * 18, 152));
+            addSlot(new Slot(playerInventory, col, 64 + col * 18, 208));
         }
 
         this.data = new ContainerData()
@@ -85,6 +85,7 @@ public class ConvertingFurnaceMenu extends AbstractContainerMenu
                         case 2 -> furnace.getTemperatureInt();
                         case 3 -> furnace.getAirTier();
                         case 4 -> furnace.getStatus().ordinal();
+                        case 5 -> furnace.isChamberFull() ? 1 : 0;
                         default -> 0;
                     };
                 }
@@ -113,6 +114,11 @@ public class ConvertingFurnaceMenu extends AbstractContainerMenu
     {
         this(containerId, playerInventory,
             (ConvertingFurnaceBlockEntity) playerInventory.player.level().getBlockEntity(data.readBlockPos()));
+    }
+
+    public boolean isChamberFull()
+    {
+        return data.get(5) != 0;
     }
 
     public int getProgress()
@@ -182,6 +188,8 @@ public class ConvertingFurnaceMenu extends AbstractContainerMenu
     @Override
     public boolean stillValid(Player player)
     {
-        return player.level().getBlockEntity(pos) == furnace;
+        return player.level() == furnace.getLevel() && !furnace.isRemoved()
+            && player.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) <= 64.0
+            && player.level().getBlockEntity(pos) == furnace;
     }
 }

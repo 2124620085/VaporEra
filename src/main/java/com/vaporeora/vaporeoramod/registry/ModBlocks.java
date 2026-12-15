@@ -14,6 +14,7 @@ import com.vaporeora.vaporeoramod.content.agriculture.pond.AlgaePondControllerBl
 import com.vaporeora.vaporeoramod.content.agriculture.pond.PondSedimentBlock;
 import com.vaporeora.vaporeoramod.content.agriculture.pond.PondRoeBlock;
 import com.vaporeora.vaporeoramod.content.agriculture.compost.CompostTowerTopBlock;
+import com.vaporeora.vaporeoramod.content.agriculture.compost.CompostTowerPartBlock;
 import com.vaporeora.vaporeoramod.content.agriculture.greenhouse.ColdTankBlock;
 import com.vaporeora.vaporeoramod.content.agriculture.icecellar.IceCellarColdTankBlock;
 import com.vaporeora.vaporeoramod.content.agriculture.icecellar.IceCellarControllerBlock;
@@ -704,6 +705,11 @@ public final class ModBlocks
 
     public static final DeferredBlock<CompostTowerTopBlock> COMPOST_TOWER_TOP = BLOCKS.register(
         "compost_tower_top", () -> new CompostTowerTopBlock(BlockBehaviour.Properties.of()
+            .strength(2.5f, 6f).sound(SoundType.WOOD).noOcclusion().noLootTable()
+            .pushReaction(PushReaction.BLOCK)));
+
+    public static final DeferredBlock<CompostTowerPartBlock> COMPOST_TOWER_PART = BLOCKS.register(
+        "compost_tower_part", () -> new CompostTowerPartBlock(BlockBehaviour.Properties.of()
             .strength(2.5f, 6f).sound(SoundType.WOOD).noOcclusion().noLootTable()
             .pushReaction(PushReaction.BLOCK)));
 

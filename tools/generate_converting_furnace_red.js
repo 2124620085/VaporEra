@@ -7,15 +7,15 @@ const furnaces = {
     source: 'blowing_converter_red_v2.bbmodel',
     center: 0,
     hotParts: ['mouth_bath'],
-    guiScale: 0.28,
-    guiOffset: -2,
+    guiScale: 0.22,
+    guiOffset: -3.5,
   },
   smelting: {
     source: 'smelting_furnace_3x3_v2_red.bbmodel',
     center: 24,
     hotParts: ['tap_lip_throat', 'tap_spout_melt', 'slag_lip_throat', 'slag_spout_melt'],
-    guiScale: 0.24,
-    guiOffset: -3,
+    guiScale: 0.18,
+    guiOffset: -3.5,
   },
 };
 const kind = process.argv[2] ?? 'converting';
@@ -26,6 +26,8 @@ const root = path.resolve(__dirname, '..');
 const source = path.join(root, 'references/models', furnace.source);
 const assets = path.join(root, 'src/main/resources/assets/vaporeora');
 const model = JSON.parse(fs.readFileSync(source, 'utf8'));
+require('./enlarge_furnaces')(model, kind);
+fs.writeFileSync(path.join(root, 'references/models', name + '_large.bbmodel'), JSON.stringify(model));
 const [texture] = model.textures;
 const atlas = `vaporeora:block/${name}_red`;
 const modelPath = `vaporeora:models/block/${name}_red`;

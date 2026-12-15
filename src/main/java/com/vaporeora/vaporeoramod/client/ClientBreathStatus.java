@@ -25,6 +25,11 @@ public final class ClientBreathStatus
         snapshot = BreathStatusPacket.empty();
     }
 
+    public static boolean diving()
+    {
+        return snapshot.diving();
+    }
+
     public static int oxygen()
     {
         return snapshot.oxygen();

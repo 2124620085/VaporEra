@@ -21,7 +21,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * Upper half marker of the two-block converting furnace. It renders nothing and
+ * Second-layer center marker of the large converting furnace. It renders nothing and
  * forwards interactions to the lower block.
  */
 public class ConvertingFurnaceTopBlock extends Block

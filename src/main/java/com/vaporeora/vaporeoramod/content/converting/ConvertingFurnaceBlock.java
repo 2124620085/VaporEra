@@ -39,7 +39,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * Two-block-tall oxidative furnace for matte converting and nickel dead
+ * 3x3x3 oxidative furnace for matte converting and nickel dead
  * roasting. The lower block owns the model, block entity and GUI; the upper
  * marker only reserves collision space.
  */
@@ -183,15 +183,15 @@ public class ConvertingFurnaceBlock extends BaseEntityBlock
         if (random.nextInt(8) == 0)
         {
             final double x = pos.getX() + 0.5;
-            final double y = pos.getY() + 2.02;
+            final double y = pos.getY() + 3.02;
             final double z = pos.getZ() + 0.5;
             for (int i = 0; i < 1 + random.nextInt(2); i++)
             {
                 level.addAlwaysVisibleParticle(
                     TFCParticles.SMOKES.get(smoke).get(),
-                    x + Helpers.triangle(random) * 0.4,
+                    x + Helpers.triangle(random) * 0.09,
                     y + random.nextDouble() * 0.4,
-                    z + Helpers.triangle(random) * 0.4,
+                    z + Helpers.triangle(random) * 0.09,
                     0.0, 0.06, 0.0
                 );
             }

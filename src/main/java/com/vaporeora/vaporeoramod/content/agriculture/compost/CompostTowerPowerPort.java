@@ -6,11 +6,10 @@ import net.dries007.tfc.util.rotation.NetworkAction;
 import net.dries007.tfc.util.rotation.SinkNode;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** The upper half is the only place where the tower receives rotation. */
+/** Vertical power input shared by both tower sizes. */
 public final class CompostTowerPowerPort extends BlockEntity implements RotationSinkBlockEntity
 {
     private static final float MIN_SPEED = 0.001f;
@@ -29,6 +28,19 @@ public final class CompostTowerPowerPort extends BlockEntity implements Rotation
     public SinkNode getRotationNode()
     {
         return node;
+    }
+
+    public boolean hasShaftModel()
+    {
+        return getBlockState().getValue(CompostTowerPartBlock.PART) == CompostTowerPartBlock.PORT;
+    }
+
+    private float lastAngle;
+
+    public float shaftAngle(float partialTick)
+    {
+        if (node.rotation() != null) lastAngle = -getRotationAngle(partialTick);
+        return lastAngle;
     }
 
     int speedPercent()
@@ -50,7 +62,7 @@ public final class CompostTowerPowerPort extends BlockEntity implements Rotation
 
     void register()
     {
-        if (!registered && !isRemoved() && level instanceof ServerLevel)
+        if (!registered && !isRemoved() && level != null && getBlockState().getValue(CompostTowerPartBlock.PART) != CompostTowerPartBlock.REAR)
         {
             performNetworkAction(NetworkAction.ADD);
             registered = true;

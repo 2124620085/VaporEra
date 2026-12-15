@@ -2,6 +2,8 @@ package com.vaporeora.vaporeoramod.client;
 
 import com.vaporeora.vaporeoramod.Config;
 import com.vaporeora.vaporeoramod.content.breath.BreathEnvironment;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.Util;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
@@ -12,8 +14,7 @@ import net.minecraft.tags.FluidTags;
 
 /**
  * Minimal breath readout shown only when the player is in bad air or carrying
- * a respirator. The vignette is deliberately subtle; it should warn without
- * making the deep caves unreadable.
+ * a respirator.
  */
 public final class BreathHudLayer implements LayeredDraw.Layer
 {
@@ -38,6 +39,9 @@ public final class BreathHudLayer implements LayeredDraw.Layer
         lastEnvironment = Integer.MIN_VALUE;
         lastFreshAir = false;
         lastChangeMillis = 0L;
+        intensity = 0;
+        phase = 0;
+        lastFrame = 0;
     }
 
     @Override
@@ -129,34 +133,67 @@ public final class BreathHudLayer implements LayeredDraw.Layer
         }
     }
 
+    private static long lastFrame;
+    private static float intensity;
+    private static double phase;
+    private static final int SEGMENTS = 80;
+    private static final float[] COS = new float[SEGMENTS];
+    private static final float[] SIN = new float[SEGMENTS];
+    static
+    {
+        for (int i = 0; i < SEGMENTS; i++)
+        {
+            double angle = 2 * Math.PI * i / SEGMENTS;
+            COS[i] = (float) Math.cos(angle);
+            SIN[i] = (float) Math.sin(angle);
+        }
+    }
+
     public static void renderVignette(GuiGraphics graphics, DeltaTracker delta)
     {
-        if (!Config.OXYGEN_VIGNETTE_ENABLED.get())
+        final Minecraft mc = Minecraft.getInstance();
+        if (!Config.OXYGEN_VIGNETTE_ENABLED.get() || ClientBreathStatus.maxOxygen() <= 0
+            || mc.player == null || !mc.player.isAlive())
         {
+            intensity = 0;
+            lastFrame = 0;
             return;
         }
+        final long now = Util.getMillis();
+        final double elapsed = mc.isPaused() ? 0 : Math.min(100, now - lastFrame) / 1000.0;
+        lastFrame = now;
+        final float target = Math.max(0, 1 - ClientBreathStatus.percent() / 0.4F);
+        intensity += (target - intensity) * (float) (1 - Math.exp(-elapsed * 5));
+        if (intensity < 0.002F) return;
 
-        final int max = ClientBreathStatus.maxOxygen();
-        if (max <= 0)
+        final float critical = Math.max(0, 2 * intensity - 1);
+        phase += elapsed * (2.2 + 2.4 * critical);
+        final float pulse = critical * (float) Math.sin(phase);
+        final float inner = 0.84F - 0.69F * intensity + 0.025F * pulse;
+        final float opacity = 0.97F * intensity;
+        final float x = graphics.guiWidth() * 0.5F;
+        final float y = graphics.guiHeight() * 0.5F;
+        final var pose = graphics.pose().last().pose();
+        final VertexConsumer vertices = graphics.bufferSource().getBuffer(RenderType.gui());
+        // Interpolate alpha across concentric ellipses. The last ring covers all four corners.
+        float radius = inner;
+        int alpha = 0;
+        for (int ring = 1; ring <= 13; ring++)
         {
-            return;
+            float t = Math.min(1, ring / 12F);
+            float outer = ring == 13 ? 1.45F : inner + 0.56F * t;
+            int next = Math.round(255 * opacity * t * t * (3 - 2 * t));
+            for (int i = 0; i < SEGMENTS; i++)
+            {
+                int j = (i + 1) % SEGMENTS;
+                vertices.addVertex(pose, x + x * radius * COS[i], y + y * radius * SIN[i], 0).setColor(0, 0, 0, alpha);
+                vertices.addVertex(pose, x + x * radius * COS[j], y + y * radius * SIN[j], 0).setColor(0, 0, 0, alpha);
+                vertices.addVertex(pose, x + x * outer * COS[j], y + y * outer * SIN[j], 0).setColor(0, 0, 0, next);
+                vertices.addVertex(pose, x + x * outer * COS[i], y + y * outer * SIN[i], 0).setColor(0, 0, 0, next);
+            }
+            radius = outer;
+            alpha = next;
         }
-
-        final float percent = ClientBreathStatus.oxygen() / (float) max;
-        if (percent >= 0.30F)
-        {
-            return;
-        }
-
-        final float strength = 1.0F - percent / 0.30F;
-        final int alpha = Math.min(120, Math.round(110.0F * strength));
-        final int argb = alpha << 24;
-        final int width = graphics.guiWidth();
-        final int height = graphics.guiHeight();
-
-        graphics.fillGradient(0, 0, width, Math.round(height * 0.22F), argb, 0);
-        graphics.fillGradient(0, Math.round(height * 0.78F), width, height, 0, argb);
-        graphics.fillGradient(0, 0, Math.round(width * 0.18F), height, argb, 0);
-        graphics.fillGradient(Math.round(width * 0.82F), 0, width, height, 0, argb);
+        graphics.flush();
     }
 }

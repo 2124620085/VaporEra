@@ -18,7 +18,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.WanderingTraderRenderer;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.FluidTags;
+import com.vaporeora.vaporeoramod.registry.ModItems;
+import net.neoforged.neoforge.client.model.DynamicFluidContainerModel;
+import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
@@ -88,6 +90,19 @@ public final class ClientEvents
                     (stack, level, entity, seed) -> hasDriedLook(stack) ? 1f : 0f);
             }
         });
+    }
+
+    @SubscribeEvent
+    public static void registerBucketTints(RegisterColorHandlersEvent.Item event)
+    {
+        final var colors = new DynamicFluidContainerModel.Colors();
+        for (var entry : ModItems.ITEMS.getEntries())
+        {
+            if (entry.get() instanceof BucketItem bucket)
+            {
+                event.register(colors, bucket);
+            }
+        }
     }
 
     /**
@@ -177,7 +192,7 @@ public final class ClientEvents
     @SubscribeEvent
     public static void registerGuiLayers(RegisterGuiLayersEvent event)
     {
-        event.registerAboveAll(
+        event.registerBelowAll(
             ResourceLocation.fromNamespaceAndPath(vaporeora.MODID, "breath_vignette"),
             BreathHudLayer::renderVignette);
         event.registerAboveAll(
@@ -194,7 +209,6 @@ public final class ClientEvents
         final Minecraft minecraft = Minecraft.getInstance();
         if (VanillaGuiLayers.AIR_LEVEL.equals(event.getName())
             && minecraft.player != null
-            && minecraft.player.isEyeInFluid(FluidTags.WATER)
             && ClientBreathStatus.maxOxygen() > 0)
         {
             // The custom row draws the same sprites but empties from the
@@ -418,6 +432,7 @@ public final class ClientEvents
         event.registerBlockEntityRenderer(ModBlockEntities.TINNING_POT.get(), TinningPotRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.BESSEMER_CONVERTER.get(), BessemerConverterRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.LARGE_CRUCIBLE.get(), LargeCrucibleRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.COMPOST_TOWER_POWER_PORT.get(), CompostShaftRenderer::new);
     }
 
     @SubscribeEvent

@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:obj",
+  "model": "vaporeora:models/block/compost_tower_large_lit.obj",
+  "automatic_culling": false,
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "vaporeora:block/compost_tower_large"
+  }
+}

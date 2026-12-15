@@ -6,6 +6,8 @@ import com.vaporeora.vaporeoramod.content.agriculture.greenhouse.GreenhouseManag
 import com.vaporeora.vaporeoramod.content.food.canning.EmptyCanItem;
 import net.dries007.tfc.common.capabilities.BlockCapabilities;
 import net.dries007.tfc.common.component.fluid.FluidContainerHandler;
+import com.vaporeora.vaporeoramod.content.agriculture.compost.CompostTowerPartBlock;
+import com.vaporeora.vaporeoramod.content.agriculture.compost.CompostTowerBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -65,6 +67,9 @@ public final class ModCapabilities
             (be, side) -> be.getTank());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ModBlockEntities.COMPOST_TOWER.get(),
             (tower, side) -> tower.waterTank());
+        event.registerBlock(Capabilities.FluidHandler.BLOCK,
+            (level, pos, state, be, side) -> level.getBlockEntity(CompostTowerPartBlock.owner(state, pos))
+                instanceof CompostTowerBlockEntity tower ? tower.waterTank() : null, ModBlocks.COMPOST_TOWER_PART.get());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ModBlockEntities.FIREBOX.get(),
             (be, side) -> be.getWaterTank());
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ModBlockEntities.GREENHOUSE_CONTROLLER.get(),

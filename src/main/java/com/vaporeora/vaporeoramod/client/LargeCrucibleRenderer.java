@@ -35,19 +35,19 @@ public final class LargeCrucibleRenderer implements BlockEntityRenderer<LargeCru
 {
     private static final ModelResourceLocation ASSEMBLED = new ModelResourceLocation(
         ResourceLocation.fromNamespaceAndPath(vaporeora.MODID, "block/large_crucible_assembled"), "standalone");
-    private static final ModelResourceLocation LID = new ModelResourceLocation(
-        ResourceLocation.fromNamespaceAndPath(vaporeora.MODID, "block/large_crucible_lid"), "standalone");
-    private static final ModelResourceLocation LID_EXTENSION = new ModelResourceLocation(
-        ResourceLocation.fromNamespaceAndPath(vaporeora.MODID, "block/large_crucible_lid_extension"), "standalone");
-
+    private static final ModelResourceLocation[] MOVING = new ModelResourceLocation[LargeCrucibleMotion.TRACKS.length];
     public LargeCrucibleRenderer(BlockEntityRendererProvider.Context context) {}
 
     @SubscribeEvent
     public static void registerModel(ModelEvent.RegisterAdditional event)
     {
         event.register(ASSEMBLED);
-        event.register(LID);
-        event.register(LID_EXTENSION);
+        for (int i = 0; i < MOVING.length; i++)
+        {
+            MOVING[i] = new ModelResourceLocation(ResourceLocation.fromNamespaceAndPath(
+                vaporeora.MODID, "block/large_crucible_moving_" + i), "standalone");
+            event.register(MOVING[i]);
+        }
     }
 
     @Override
@@ -66,13 +66,21 @@ public final class LargeCrucibleRenderer implements BlockEntityRenderer<LargeCru
         pose.scale(3, 3, 3);
         final var consumer = buffers.getBuffer(RenderType.solid());
         renderModel(model, pose, consumer, light, overlay);
-        renderModel(models.getModel(LID), pose, consumer, light, overlay);
         final float cover = crucible.getLidProgress(partialTick);
-        if (cover > 0)
+        for (int i = 0; i < MOVING.length; i++)
         {
+            final float[] track = LargeCrucibleMotion.TRACKS[i];
+            final int last = (track.length - 2) / 3 - 1;
+            final float frame = cover * last;
+            final int start = Math.min((int) frame, last - 1);
+            final float fraction = frame - start;
+            final int k = 2 + start * 3;
             pose.pushPose();
-            pose.translate(0, 0, unit(-17 * cover));
-            renderModel(models.getModel(LID_EXTENSION), pose, consumer, light, overlay);
+            pose.translate(0, unit(Mth.lerp(fraction, track[k], track[k+3])),
+                unit(Mth.lerp(fraction, track[k+1], track[k+4])));
+            pose.mulPose(Axis.XP.rotationDegrees(Mth.lerp(fraction, track[k+2], track[k+5])));
+            pose.translate(0, unit(-track[0]), unit(-track[1]));
+            renderModel(models.getModel(MOVING[i]), pose, consumer, light, overlay);
             pose.popPose();
         }
         renderFluid(crucible, partialTick, pose, buffers);
@@ -105,7 +113,7 @@ public final class LargeCrucibleRenderer implements BlockEntityRenderer<LargeCru
         if (!contents.isEmpty())
         {
             final float fill = Mth.clamp(contents.getAmount() / (float) LargeCrucibleBlockEntity.VISUAL_CAPACITY, 0, 1);
-            fluidSurface(contents, pose, buffers, -15.5f, -15.5f, 31, 31, 40.05f + fill * 2.8f);
+            fluidSurface(contents, pose, buffers, -13f, -13f, 26, 26, 37f + fill * 2.7f);
         }
         final FluidStack outflow = crucible.getVisualOutflow();
         if (outflow.isEmpty() || crucible.getLevel() == null) return;
@@ -119,12 +127,12 @@ public final class LargeCrucibleRenderer implements BlockEntityRenderer<LargeCru
         final int color = extensions.getTintColor(outflow) | 0xff000000;
         final float time = ((crucible.getLevel().getGameTime() % 240) + partialTick) / 12f;
         final float radius = 0.83f + 0.09f * Mth.sin(time * Mth.TWO_PI);
-        final float lipHeight = 25.85f;
+        final float lipHeight = 24.95f;
         final float lipDepth = -32.8f;
         final float bend = 1.3f;
         final float bendY = lipHeight - bend;
         final float bendZ = lipDepth + bend;
-        flowSection(pose.last(), vertices, sprite, color, time, radius, 0, lipHeight, -27.55f, lipHeight, bendZ);
+        flowSection(pose.last(), vertices, sprite, color, time, radius, 0, 27.25f, -23.5f, lipHeight, bendZ);
         FlowRing previous = new FlowRing(lipHeight, bendZ, 1, 0);
         for (int step = 1; step <= 6; step++)
         {
@@ -134,7 +142,7 @@ public final class LargeCrucibleRenderer implements BlockEntityRenderer<LargeCru
             flowStrip(pose.last(), vertices, sprite, color, time, radius, 5 + step, previous, next);
             previous = next;
         }
-        flowSection(pose.last(), vertices, sprite, color, time, radius, 12, bendY, lipDepth, 14f, lipDepth);
+        flowSection(pose.last(), vertices, sprite, color, time, radius, 12, bendY, lipDepth, 8f, lipDepth);
     }
 
     private static void fluidSurface(FluidStack fluid, PoseStack pose, MultiBufferSource buffers,

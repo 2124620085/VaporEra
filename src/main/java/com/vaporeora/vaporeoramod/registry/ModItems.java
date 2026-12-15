@@ -1,5 +1,6 @@
 package com.vaporeora.vaporeoramod.registry;
 
+import com.vaporeora.vaporeoramod.content.DebugToolItem;
 import com.vaporeora.vaporeoramod.content.agriculture.pond.StarvedAlgaeItem;
 import com.vaporeora.vaporeoramod.content.agriculture.pond.PondFishRoeItem;
 import com.vaporeora.vaporeoramod.content.agriculture.pond.PondFishSpecies;
@@ -264,6 +265,13 @@ public final class ModItems
         () -> new SmokeBlockItem(ModBlocks.ELECTRIC_GREENHOUSE_CONTROLLER.get(), new Item.Properties(),
             "tooltip.vaporeora.electric_greenhouse_controller")
     );
+    public static final DeferredItem<DebugToolItem> DEBUG_FAMILIARITY = ITEMS.register("debug_familiarity", () -> new DebugToolItem(DebugToolItem.Action.FAMILIARITY));
+    public static final DeferredItem<DebugToolItem> DEBUG_HARVEST = ITEMS.register("debug_harvest", () -> new DebugToolItem(DebugToolItem.Action.HARVEST));
+    public static final DeferredItem<DebugToolItem> DEBUG_COMPOST_FAILURE = ITEMS.register("debug_compost_failure", () -> new DebugToolItem(DebugToolItem.Action.COMPOST_FAILURE));
+    public static final DeferredItem<DebugToolItem> DEBUG_FISH_BATCH = ITEMS.register("debug_fish_batch", () -> new DebugToolItem(DebugToolItem.Action.FISH_BATCH));
+    public static final DeferredItem<DebugToolItem> DEBUG_ALGAE_GROWTH = ITEMS.register("debug_algae_growth", () -> new DebugToolItem(DebugToolItem.Action.ALGAE_GROWTH));
+    public static final DeferredItem<DebugToolItem> DEBUG_POND_WATER = ITEMS.register("debug_pond_water", () -> new DebugToolItem(DebugToolItem.Action.POND_WATER));
+
     public static final DeferredItem<SmokeBlockItem> CREATIVE_ENERGY = ITEMS.register(
         "creative_energy",
         () -> new SmokeBlockItem(ModBlocks.CREATIVE_ENERGY.get(), new Item.Properties(),

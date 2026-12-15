@@ -12,7 +12,8 @@ public enum ConvertingFurnaceStatus
     MISSING_FLUX,
     OUTPUT_FULL,
     RUNNING,
-    READY;
+    READY,
+    INCOMPLETE;
 
     public String translationKey()
     {

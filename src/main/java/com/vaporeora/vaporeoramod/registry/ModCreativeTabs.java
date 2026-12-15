@@ -109,6 +109,12 @@ public final class ModCreativeTabs
             output.accept(ModItems.MECHANICAL_HAMMER.get());
             output.accept(ModItems.GREENHOUSE_CONTROLLER.get());
             output.accept(ModItems.ELECTRIC_GREENHOUSE_CONTROLLER.get());
+            output.accept(ModItems.DEBUG_FAMILIARITY.get());
+            output.accept(ModItems.DEBUG_HARVEST.get());
+            output.accept(ModItems.DEBUG_COMPOST_FAILURE.get());
+            output.accept(ModItems.DEBUG_FISH_BATCH.get());
+            output.accept(ModItems.DEBUG_ALGAE_GROWTH.get());
+            output.accept(ModItems.DEBUG_POND_WATER.get());
             output.accept(ModItems.CREATIVE_ENERGY.get());
             output.accept(ModItems.GREENHOUSE_PORT.get());
             output.accept(ModItems.FIREBOX.get());

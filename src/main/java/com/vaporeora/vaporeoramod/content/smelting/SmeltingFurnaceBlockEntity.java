@@ -31,10 +31,10 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
- * The lower half of the two-block smelting furnace.
+ * Controller of the 3x3x4 smelting furnace.
  *
  * Reduces oxides/calcines/blooms into solid sponge metals, mattes or fumes with
- * charcoal powder and flux. It no longer stores or pushes molten metal; sponge
+ * charcoal powder and flux. Only slag recycling pushes molten metal; sponge
  * metals are melted later in a TFC crucible. The block still provides waste heat
  * to adjacent crucibles.
  */
@@ -58,7 +58,11 @@ public class SmeltingFurnaceBlockEntity extends BlockEntity implements MenuProvi
         {
             if (slot == SLOT_INPUT)
             {
-                progress = 0;
+                ItemStack input = getStackInSlot(slot);
+                if (input.getCount() < batchSize || !ItemStack.isSameItemSameComponents(input, batchInput))
+                {
+                    progress = 0;
+                }
             }
             setChanged();
         }
@@ -83,6 +87,11 @@ public class SmeltingFurnaceBlockEntity extends BlockEntity implements MenuProvi
         }
     };
 
+    private ItemStack batchInput = ItemStack.EMPTY;
+    private int batchSize;
+    private net.minecraft.world.item.crafting.Recipe<?> batchRecipe;
+    private String pendingMetal = "";
+    private int pendingMb;
     private int progress;
     private float temperature;
     private SmeltingFurnaceStatus status = SmeltingFurnaceStatus.IDLE;
@@ -99,15 +108,37 @@ public class SmeltingFurnaceBlockEntity extends BlockEntity implements MenuProvi
             return;
         }
 
+        if (level.getGameTime() % 20 == 0) ensureTopMarker();
+        if (!FurnaceFootprint.SMELTING.isComplete(level, worldPosition))
+        {
+            status = SmeltingFurnaceStatus.INCOMPLETE;
+            setActiveState(false);
+            temperature = Math.max(0f, temperature - Config.SMELTING_COOL_RATE.get().floatValue());
+            if (level.getGameTime() % 20 == 0) setChanged();
+            return;
+        }
+        // Finish the paid batch before accepting more work, even after a reload.
+        if (pendingMb > 0)
+        {
+            pendingMb -= pushMetalToCrucible(pendingMetal, pendingMb);
+            status = SmeltingFurnaceStatus.NO_CRUCIBLE;
+            updateTemperature(getAirTier(), false);
+            setActiveState(temperature > 200f);
+            provideHeatToCrucibles();
+            setChanged();
+            return;
+        }
         final int airTier = getAirTier();
         final ItemStack input = inventory.getStackInSlot(SLOT_INPUT);
         final SlagRecyclingRecipe slagRecipe = SlagRecyclingRecipe.find(level, input);
         if (slagRecipe != null)
         {
+            trackBatch(input, slagRecipe, slagRecipe.getInputCount());
             tickSlagRecycling(airTier, input, slagRecipe);
             return;
         }
         final SmeltingRecipe recipe = SmeltingRecipe.find(level, input);
+        trackBatch(input, recipe, recipe == null ? 0 : recipe.getInputCount());
 
         final boolean airOk = recipe != null && airTier >= recipe.getMinAirTier();
         final boolean hasMaterials = recipe != null
@@ -145,7 +176,6 @@ public class SmeltingFurnaceBlockEntity extends BlockEntity implements MenuProvi
 
         if (level.getGameTime() % 20 == 0)
         {
-            ensureTopMarker();
             setChanged();
         }
     }
@@ -191,7 +221,6 @@ public class SmeltingFurnaceBlockEntity extends BlockEntity implements MenuProvi
 
         if (level.getGameTime() % 20 == 0)
         {
-            ensureTopMarker();
             setChanged();
         }
     }
@@ -225,10 +254,10 @@ public class SmeltingFurnaceBlockEntity extends BlockEntity implements MenuProvi
     private void finishSlagRecycling(SlagRecyclingRecipe recipe, ItemStack input, int metalMb)
     {
         final String metal = SmelterSlagItem.metal(input);
-        if (!pushMetalToCrucible(metal, metalMb))
-        {
-            return;
-        }
+        final int filled = pushMetalToCrucible(metal, metalMb);
+        if (filled == 0) return;
+        pendingMetal = metal;
+        pendingMb = metalMb - filled;
         inventory.extractItem(SLOT_INPUT, recipe.getInputCount(), false);
         consume(SLOT_REDUCTANT, recipe.getReductant(), recipe.getReductantCount());
         consume(SLOT_FLUX, recipe.getFlux(), recipe.getFluxCount());
@@ -245,7 +274,7 @@ public class SmeltingFurnaceBlockEntity extends BlockEntity implements MenuProvi
         }
         for (Direction direction : Direction.values())
         {
-            if (!(level.getBlockEntity(FurnaceFootprint.adjacentPort(level, worldPosition, direction, 0)) instanceof CrucibleBlockEntity crucible))
+            if (!(level.getBlockEntity(FurnaceFootprint.adjacentPort(level, worldPosition, direction, direction == Direction.UP ? 1 : 0)) instanceof CrucibleBlockEntity crucible))
             {
                 continue;
             }
@@ -259,16 +288,16 @@ public class SmeltingFurnaceBlockEntity extends BlockEntity implements MenuProvi
         return false;
     }
 
-    private boolean pushMetalToCrucible(String metal, int amount)
+    private int pushMetalToCrucible(String metal, int amount)
     {
         final Fluid fluid = SlagMetals.fluid(metal);
         if (fluid == null || amount <= 0)
         {
-            return false;
+            return 0;
         }
         for (Direction direction : Direction.values())
         {
-            if (!(level.getBlockEntity(FurnaceFootprint.adjacentPort(level, worldPosition, direction, 0)) instanceof CrucibleBlockEntity crucible))
+            if (!(level.getBlockEntity(FurnaceFootprint.adjacentPort(level, worldPosition, direction, direction == Direction.UP ? 1 : 0)) instanceof CrucibleBlockEntity crucible))
             {
                 continue;
             }
@@ -285,10 +314,21 @@ public class SmeltingFurnaceBlockEntity extends BlockEntity implements MenuProvi
             final int filled = handler.fill(new FluidStack(fluid, amount), IFluidHandler.FluidAction.EXECUTE);
             if (filled > 0)
             {
-                return true;
+                return Math.min(filled, amount);
             }
         }
-        return false;
+        return 0;
+    }
+
+    private void trackBatch(ItemStack input, net.minecraft.world.item.crafting.Recipe<?> recipe, int count)
+    {
+        if (batchRecipe != null && batchRecipe != recipe || !ItemStack.isSameItemSameComponents(input, batchInput))
+        {
+            progress = 0;
+            batchInput = input.copyWithCount(1);
+        }
+        batchRecipe = recipe;
+        batchSize = count;
     }
 
     private void updateTemperature(int airTier, boolean wantsToRun)
@@ -601,6 +641,11 @@ public class SmeltingFurnaceBlockEntity extends BlockEntity implements MenuProvi
         {
             return;
         }
+        if (pendingMb > 0)
+        {
+            Block.popResource(level, worldPosition, SmelterSlagItem.create(pendingMetal, pendingMb, "remainder"));
+            pendingMb = 0;
+        }
         for (int i = 0; i < inventory.getSlots(); i++)
         {
             final ItemStack stack = inventory.getStackInSlot(i);
@@ -638,6 +683,9 @@ public class SmeltingFurnaceBlockEntity extends BlockEntity implements MenuProvi
     {
         super.saveAdditional(tag, registries);
         tag.putInt("Progress", progress);
+        tag.putInt("BatchSize", batchSize);
+        tag.putString("PendingMetal", pendingMetal);
+        tag.putInt("PendingMb", pendingMb);
         tag.putFloat("Temperature", temperature);
         tag.put("Inventory", inventory.serializeNBT(registries));
     }
@@ -652,5 +700,10 @@ public class SmeltingFurnaceBlockEntity extends BlockEntity implements MenuProvi
         {
             inventory.deserializeNBT(registries, tag.getCompound("Inventory"));
         }
+        batchInput = inventory.getStackInSlot(SLOT_INPUT).copyWithCount(1);
+        batchSize = tag.getInt("BatchSize");
+        pendingMetal = tag.getString("PendingMetal");
+        pendingMb = Math.max(0, tag.getInt("PendingMb"));
+        batchRecipe = null;
     }
 }
